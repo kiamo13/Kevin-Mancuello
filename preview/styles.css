@@ -1620,8 +1620,7 @@ html.is-lite #avatar-mount{filter:none}
     html:not(.is-lite) .about-portrait{animation:about-sube linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   }
 }
-#fluid-cursor{transition:opacity .35s ease}
-.luz-en-retrato #fluid-cursor{opacity:0}
+.luz-en-retrato #fluid-cursor{opacity:0;transition:opacity .35s ease}
 @keyframes about-sube{from{transform:translateY(96px)}to{transform:none}}
 
 /* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
