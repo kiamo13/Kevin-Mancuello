@@ -15,6 +15,12 @@ body{--at-rojo:#9a0033;--at-sombra:#b30a41;--at-luz:#f6be42;--violet:#9a0033}
 .at-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
 .at-cielo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:32px;margin-top:40px}
 .at-dibujo{width:calc(var(--u)*var(--w));aspect-ratio:var(--w)/var(--h);background:var(--at-luz);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.at-varita{--m:url(../assets/casos/atlas/trazo-varita.svg)}
+.at-manta{--m:url(../assets/casos/atlas/trazo-manta.svg)}
+.at-bloques{--m:url(../assets/casos/atlas/trazo-bloques.svg)}
+.at-cohete{--m:url(../assets/casos/atlas/trazo-cohete.svg)}
+.at-estrellas{--m:url(../assets/casos/atlas/trazo-estrellas.svg)}
+.at-haz b{--m:url(../assets/casos/atlas/trazo-linterna.svg)}
 .at-haz{display:none}
 
 .at-paso.is-live{height:340vh}

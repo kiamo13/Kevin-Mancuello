@@ -5,7 +5,7 @@
   const robot=paso.querySelector('.tg-robot'),ecos=paso.querySelectorAll('.tg-eco'),logo=paso.querySelector('.tg-logo');
   const video=document.createElement('video');
   video.className='tg-video';video.muted=video.loop=video.playsInline=true;video.preload='none';
-  video.src='../assets/video/melvi_loop.mp4';video.setAttribute('aria-hidden','true');video.tabIndex=-1;
+  video.src=(document.documentElement.lang==='en'?'../../':'../')+'assets/video/melvi_loop.mp4';video.setAttribute('aria-hidden','true');video.tabIndex=-1;
   video.addEventListener('playing',()=>robot.classList.add('is-rodando'));
   robot.append(video);
   paso.classList.add('is-live');
