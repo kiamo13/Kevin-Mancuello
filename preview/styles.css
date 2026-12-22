@@ -1582,19 +1582,45 @@ html.is-lite #avatar-mount{filter:none}
 .reel-play:hover{background:var(--paper)}
 .reel-play:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
 
-/* Sobre mí: nombre arriba a la izquierda, áreas y herramientas debajo; el texto ocupa la derecha */
-@media(min-width:1001px){
-  .about-section{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(88px,9vw,136px);min-height:0}
-  .about-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto auto auto 1fr;gap:0 7vw;align-items:start;padding:clamp(48px,5vw,72px) 0 0}
-  .about-heading{grid-column:1;grid-row:1/3}
-  .about-heading h2{font-size:clamp(92px,9.7vw,164px);line-height:.82}
-  .about-text{display:contents}
-  .about-lead{grid-column:2;grid-row:1;margin:0}
-  .about-text>p:not(.about-lead){grid-column:2;grid-row:2;margin-top:32px;font-size:17px;line-height:1.6}
-  .about-link{grid-column:2;grid-row:3;justify-self:start;margin-top:32px}
-  .about-tags{grid-column:1;grid-row:3;align-self:end}
-  .about-tools{grid-column:1;grid-row:4}
+/* Sobre mí: retrato grande con el nombre por delante, a la altura del pecho; texto a la derecha.
+   En escritorio la foto se apoya en el borde de Mi recorrido; en móvil termina en la base de MANCUELLO */
+.about-heading{position:relative;z-index:1}
+.about-portrait{position:absolute;z-index:0;object-fit:cover;object-position:50% 0}
+@media(max-width:1000px){
+  .about-section{--about-aire:min(56vw,300px);--about-nombre:clamp(78px,17vw,120px);padding-bottom:88px}
+  .about-layout{display:block;padding:24px 0 0}
+  .about-heading h2{font-size:var(--about-nombre)}
+  .about-heading{padding-top:var(--about-aire)}
+  .about-text{padding-top:32px}
+  .about-portrait{top:24px;left:0;width:min(100%,520px);height:calc(var(--about-aire) + 1.65 * var(--about-nombre))}
 }
+@media(max-width:680px){.about-section{--about-nombre:20vw}}
+/* herramientas: placas de un color; cinco por fila dejan libre el lugar del botón de menú */
+.about-tools{display:grid;grid-template-columns:repeat(5,40px);gap:10px}
+.about-tools-label{grid-column:1/-1}
+.about-tools img{width:40px;height:40px;border-radius:0}
+@media(min-width:1440px){.about-tools{grid-template-columns:repeat(9,36px);gap:7px}.about-tools img{width:36px;height:36px}}
+@media(min-width:1001px){
+  .about-section{--about-pb:clamp(88px,7vw,120px);--about-foto:clamp(440px,48vw,690px);padding-top:clamp(56px,6vw,88px);padding-bottom:var(--about-pb);min-height:0}
+  .about-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:minmax(calc(var(--about-foto) * .6 + 24vw),auto);gap:0 7vw;align-items:start;padding:clamp(40px,4vw,56px) 0 0}
+  .about-heading{grid-column:1;grid-row:1;align-self:end;display:flex;flex-direction:column-reverse;gap:16px}
+  .about-signature{margin:0}
+  .about-text{grid-column:2;grid-row:1;max-width:none;padding:0}
+  .about-lead{font-size:clamp(28px,2.4vw,40px);margin:0}
+  .about-text>p:not(.about-lead){margin-top:32px;font-size:17px;line-height:1.6}
+  .about-tags{margin-top:32px}
+  .about-tools{margin-top:24px}
+  .about-portrait{grid-column:1/2;grid-row:1/2;left:0;right:0;bottom:calc(var(--about-pb) * -1);width:var(--about-foto);height:calc(100% + var(--about-pb) + 16px);max-height:calc(var(--about-foto) * 1.35);margin:0 auto}
+}
+
+.about-link{margin:32px 8px 0 0}
+/* al entrar, la foto sube detrás del nombre: da profundidad sin mover el texto */
+@media(min-width:1001px) and (prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    html:not(.is-lite) .about-portrait{animation:about-sube linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+}
+@keyframes about-sube{from{transform:translateY(96px)}to{transform:none}}
 
 /* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
 .services-list{display:block;border-bottom:1px solid rgba(244,242,237,.22)}
