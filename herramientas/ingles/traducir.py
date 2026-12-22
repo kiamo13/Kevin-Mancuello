@@ -41,6 +41,7 @@ def pagina(rel):
         s=re.sub(r'(href|src|poster|data-boceto|data-relieve)="(assets/|favicon\.svg|styles\.css|script\.js|personaje\.js|retrato-luz\.js|sitemap\.xml)',r'\1="../\2',s)
         s=s.replace('es_PY','en_US').replace('"jobTitle": "Diseñador Visual Sénior"','"jobTitle": "Senior Visual Designer"')
         s=s.replace('"Diseño Visual","Branding","Packaging","Ilustración Digital","Diseño de Personajes","Motion Design","Modelado 3D"','"Visual Design","Branding","Packaging","Digital Illustration","Character Design","Motion Design","3D Modeling"')
+    s=s.replace('CV_Kevin-Mancuello.pdf','CV_Kevin-Mancuello_EN.pdf')   # el CV también tiene versión en inglés
     aqui=BASE+('' if rel=='index.html' else rel);alla=BASE+'en/'+('' if rel=='index.html' else rel)
     s=s.replace(f'rel="canonical" href="{aqui}"',f'rel="canonical" href="{alla}"').replace(f'property="og:url" content="{aqui}"',f'property="og:url" content="{alla}"')
     # el cambio de idioma apunta a la misma página en español
