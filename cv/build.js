@@ -4,7 +4,8 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const out=path.resolve(process.argv[2]||path.join(__dirname,'../preview/assets/cv/CV_Kevin-Mancuello.pdf'));
 
 // El personaje se toma de personaje.js: si cambia en el sitio, cambia en el CV.
-const js=fs.readFileSync(path.join(__dirname,'../preview/personaje.js'),'utf8');
+// PERSONAJE=ruta permite usar otra versión del archivo antes de que se publique.
+const js=fs.readFileSync(process.env.PERSONAJE||path.join(__dirname,'../preview/personaje.js'),'utf8');
 const dibujo=js.slice(js.indexOf('const C={'),js.indexOf("const NS='http"));
 
 (async()=>{
