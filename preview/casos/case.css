@@ -1,10 +1,10 @@
 /* Páginas de caso — Kevin Mancuello Portfolio
-   Mismo sistema que el inicio: violeta (plum), ácido, papel; Space Grotesk + DM Mono.
+   Mismo sistema que el inicio: violeta (plum), ácido, papel; Boldonse, Hanken Grotesk y DM Mono.
    Grilla de 12 columnas, margen lateral clamp(20px, 5vw, 76px), espacios en múltiplos de 8. */
 :root{
   --plum:#231f46;--paper:#f4f2ed;--paper-2:#e9e6df;--ink:#231f46;--muted:#5e5a78;
   --acid:#84ff00;--violet:#6e3fff;--coral:#ff5733;--line:rgba(35,31,70,.16);
-  --display:"Space Grotesk",Arial,sans-serif;--mono:"DM Mono",ui-monospace,monospace;
+  --display:"Hanken Grotesk",Arial,sans-serif;--titular:"Boldonse KM","Arial Black",sans-serif;--mono:"DM Mono",ui-monospace,monospace;
   --gut:clamp(20px,5vw,76px);--gap:clamp(12px,1.4vw,24px);--r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -317,3 +317,8 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 ::view-transition-group(km-pieza){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* v151 — titulares en Boldonse (ver el final de styles.css) */
+@font-face{font-family:"Boldonse KM";src:url("../assets/fonts/boldonse-km.woff2") format("woff2");font-weight:400 900;font-display:swap}
+.cs-hero h1,.cs-nextcase strong{font-family:var(--titular);font-weight:400;letter-spacing:-.012em}
+.cs-hero h1{line-height:1}
