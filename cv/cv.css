@@ -1,0 +1,42 @@
+/* CV de Kevin Mancuello: una página A4. Mismos colores y tipografías que preview/styles.css */
+@font-face{font-family:"Boldonse";src:url(fonts/boldonse-km.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"DM Mono";src:url(fonts/DMMono-400.woff2) format("woff2");font-weight:400}
+@page{size:A4;margin:0}
+:root{--hero:"Boldonse",sans-serif;--texto:"Hanken Grotesk",sans-serif;--dato:"DM Mono",monospace;
+  --ink:#231F46;--violet:#6E3FFF;--lime:#84FF00;--paper:#F4F2ED;--m:12mm;--g:6mm}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{position:relative;width:210mm;height:297mm;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:400 9.6pt/1.38 var(--texto);font-variant-ligatures:none}
+a{color:inherit;text-decoration:none}
+address{font-style:normal}
+ul{list-style:none}
+b{font-weight:600}
+p,li{text-wrap:pretty}
+.cierra{margin-left:.07em}
+.junto{white-space:nowrap}
+
+header{padding:12mm var(--m) 8mm;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g)}
+h1{grid-column:1/-1;font:400 84pt/.74 var(--hero);letter-spacing:-.012em;word-spacing:.09em;text-transform:uppercase;white-space:nowrap;margin:0 0 6.5mm -.7mm}
+.cargo{grid-column:1;font-size:17pt;font-weight:700;letter-spacing:-.03em;line-height:1}
+.areas{grid-column:1;font-size:10.4pt;line-height:1.36;margin-top:1.4mm}
+header address{padding-top:4mm;grid-column:1;grid-row:4;display:grid;gap:.8mm;align-content:end;font:400 8.4pt/1.2 var(--dato)}
+.intro{grid-column:2;grid-row:2/5;font-size:10.4pt;line-height:1.36}
+.boton{display:inline-block;margin-top:3.4mm;padding:2mm 4mm;border-radius:9mm;background:var(--ink);color:var(--lime);font:400 8.4pt/1.2 var(--dato)}
+
+main{flex:1;padding:0 var(--m);display:flex;flex-direction:column}
+h2{font-size:12pt;font-weight:700;letter-spacing:-.025em;line-height:1}
+main h2{color:var(--violet);margin-bottom:4mm}
+article{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--g);padding:3.4mm 0 3.8mm;border-top:.3mm solid var(--ink)}
+h3{font-size:20pt;font-weight:700;letter-spacing:-.035em;line-height:1}
+.rol,.fecha{display:inline-block;margin-top:2mm;line-height:1.2}
+.rol{font-weight:600;color:var(--violet);margin-right:2.4mm}
+.fecha{font:400 8pt/1.2 var(--dato)}
+li+li{margin-top:.9mm}
+
+aside{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);padding:6mm var(--m) 7mm;background:var(--ink);color:var(--paper);font-size:8.6pt}
+aside h2{color:var(--lime);margin-bottom:2.2mm}
+aside p+p{margin-top:1.4mm}
