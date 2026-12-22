@@ -1,4 +1,4 @@
-/* Personaje del sitio (v68, provisorio): menú de 3 manos y caminante de Sobre mí.
+/* Personaje del sitio : menú de 3 manos y Kevin caminando en Mi recorrido.
    Vectores del portfolio interactivo: rig de manos (web/rig.js) e ilustraciones (web/illus.js). */
 (()=>{
 'use strict';
@@ -197,54 +197,87 @@ function svgFace(){
  <path class="m m3" d="M-40,108 C-20,106 4,100 30,92" stroke="${C.deep}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
 }
 
-/* ---------- PERSONA CAMINANDO (cadera en 0,0, mira a la derecha) ---------- */
-function svgWalker(){
- const leg=(id,col,colD)=>`<g class="${id}">
-   <path d="M0,0 L0,120" stroke="${col}" stroke-width="46" stroke-linecap="round"/>
-   <path d="M-14,10 L-14,110" stroke="${colD}" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+/* ---------- KEVIN CAMINANDO (cadera en 0,0, mira a la derecha) ----------
+   Dibujado sobre sus fotos de perfil, con la paleta y los recursos del avatar.
+   age: 0 estudiante, sin barba y con mochila · 1 hoy · 2 más adelante, con canas, anteojos y cárdigan.
+   Suela en y=258. La cabeza se dibuja en su propia grilla (cuello en 260,700) y se escala al cuerpo. */
+function svgWalker(age=1){
+ const W={hair:'#431B58',hairM:'#6A25A3',line:'#FFFFFF',skin:'#F8A67D',skinM:'#F2946B',skinD:'#ED8262',light:'#FFCCB6',iris:'#473524',
+  tee:'#F4F2ED',teeD:'#D5CFEA',seam:'#B9AEE6',band:'#5A46D6',bandD:'#4434AE',jeans:'#4639A8',jeansD:'#372C8C',shoe:'#FF5733',shoeD:'#D8431F',knit:'#FF5733',knitB:'#EC4A27',knitD:'#C93C1A',brow:'#431B58'};
+ if(age===2)Object.assign(W,{hair:'#A79FC0',hairM:'#C6C0D8',brow:'#8B82A8'});
+ const striped=age>0;
+ const leg=(id,col,sh,shoe)=>`<g class="${id}">
+   <path d="M-44,-12 C-46,40 -33,86 -27,120 A27,27 0 0 0 27,120 C32,84 42,40 40,-12 Z" fill="${col}"/>
    <g class="${id}k" transform="translate(0,120)">
-    <path d="M0,0 L0,112" stroke="${col}" stroke-width="42" stroke-linecap="round"/>
-    <rect x="-23" y="96" width="46" height="16" rx="6" fill="${colD}"/>
     <g transform="translate(0,122)">
-     <path d="M-26,-16 C-26,-38 22,-40 46,-12 C52,-4 50,6 44,8 L-26,8 Z" fill="${C.coral}"/>
-     <path d="M-6,-30 l10,8 M6,-32 l10,8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-     <rect x="-28" y="4" width="78" height="11" rx="5" fill="#fff"/><rect x="-28" y="12" width="78" height="4" rx="2" fill="${C.whiteD}"/>
-    </g></g></g>`;
- const arm=(id)=>`<g class="${id}">
-   <path d="M0,0 L0,92" stroke="${C.skin}" stroke-width="30" stroke-linecap="round"/>
-   <path d="M-8,-6 L-8,40 C-8,52 24,52 24,40 L24,-6 Z" fill="${C.white}" transform="translate(-8 0)"/>
-   <rect x="-16" y="36" width="32" height="9" rx="4" fill="${C.trim}"/>
-   <g class="${id}e" transform="translate(0,92)">
-    <path d="M0,0 L0,74" stroke="${C.skin}" stroke-width="27" stroke-linecap="round"/>
-    <path d="M-14,70 C-16,96 18,100 18,78 C18,66 8,62 0,64 Z" fill="${C.skin}"/>
-    <path d="M10,72 C20,74 22,86 14,90" stroke="${C.skinD}" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <path d="M-24,-26 L18,-26 C24,-12 46,-10 56,2 L56,8 L-27,8 C-30,-4 -28,-16 -24,-26 Z" fill="${shoe}"/>
+     <path d="M20,-17 l-9,7 M29,-11 l-8,7" stroke="${W.tee}" stroke-width="4" stroke-linecap="round"/>
+     <path d="M-29,4 L57,4 C61,8 60,16 55,16 L-27,16 C-31,16 -31,8 -29,4 Z" fill="${W.tee}"/>
+    </g>
+    <path d="M-27,0 A27,27 0 0 1 27,0 C28,34 24,70 23,102 L-25,102 C-31,66 -30,34 -27,0 Z" fill="${col}"/>
+    <path d="M-27,90 L25,90 L25,105 L-27,105 Z" fill="${sh}"/>
    </g></g>`;
+ const arm=(id,far)=>{
+  const sk=far?W.skinD:W.skin,ln=far?'#D96E4F':W.skinD,long=age===2,cl=long?(far?W.knitD:W.knit):(far?W.teeD:W.tee),bd=far?W.bandD:W.band;
+  return `<g class="${id}">
+   <path d="${long?'M-28,-2 C-26,-28 26,-28 30,-2 L20,86 A20,20 0 0 1 -20,86 Z':'M-23,0 L-20,86 A20,20 0 0 0 20,86 L24,0 Z'}" fill="${long?cl:sk}"/>
+   <g class="${id}e" transform="translate(0,86)">
+    <path d="M-13,62 C-19,78 -18,96 -10,106 C-3,114 13,112 17,101 C20,90 18,76 14,62 Z" fill="${sk}"/>
+    <path d="M8,66 C20,71 26,83 24,94 C23,100 15,100 14,94 L8,84 Z" fill="${sk}"/>
+    <path d="M9,82 C12,86 13,90 14,95 M-7,101 L-5,91 M3,104 L4,95" stroke="${ln}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-20,0 A20,20 0 0 1 20,0 C21,28 17,48 14,70 L-13,70 C-17,48 -22,28 -20,0 Z" fill="${long?cl:sk}"/>
+    ${long?`<path d="M-17,60 L17,60 L16,74 L-16,74 Z" fill="${far?'#B83616':W.knitD}"/>`:''}
+    ${far&&age===1?`<path d="M-17,52 L17,52 L16,61 L-16,61 Z" fill="${W.hair}"/><path d="M-6,48 L9,48 L9,65 L-6,65 Z" fill="${W.hairM}"/>`:''}
+   </g>
+   ${long?'':`<path d="M-30,-2 C-28,-30 28,-30 32,-2 L30,56 L-28,56 Z" fill="${cl}"/>
+   ${striped?`<path d="M-30,-7 L32,-7 L31,12 L-29,12 Z M-29,31 L30,31 L30,47 L-28,47 Z" fill="${bd}"/>`:`<path d="M-28,46 L30,46 L30,56 L-28,56 Z" fill="${bd}"/>`}`}
+   ${far||long?'':`<path d="M-26.5,56 L-28.3,-2 C-26,-18 -12,-21.5 1,-21.5 M30.3,-2 L28.3,56" stroke="${W.seam}" stroke-width="3.5" fill="none"/>`}
+  </g>`;};
+ const TORSO='M-26,-226 C-56,-216 -68,-180 -66,-132 C-64,-92 -56,-56 -58,14 C-20,22 24,22 58,12 C70,-28 74,-62 67,-96 C61,-130 58,-160 48,-190 C43,-208 34,-220 22,-228 Z';
+ const stripe=y=>`<path d="M-80,${y} C-30,${y+9} 30,${y+9} 90,${y-3} L90,${y+17} C30,${y+29} -30,${y+29} -80,${y+20} Z" fill="${W.band}"/>`;
+ const torso=`<g class="torso">
+  <path d="M-52,-20 L48,-20 L44,14 L-48,14 Z" fill="${W.jeans}"/>
+  ${age===0?`<path d="M-50,-206 C-92,-208 -112,-184 -112,-150 L-112,-62 C-112,-44 -100,-36 -84,-36 L-52,-36 Z" fill="${W.band}"/><path d="M-112,-104 L-60,-104 L-60,-36 L-84,-36 C-100,-36 -112,-44 -112,-62 Z" fill="${W.bandD}"/><path d="M-102,-122 L-72,-122" stroke="${W.tee}" stroke-width="5" stroke-linecap="round"/>`:''}
+  <clipPath id="wk-torso"><path d="${TORSO}"/></clipPath>
+  <path d="${TORSO}" fill="${W.tee}"/>
+  <g clip-path="url(#wk-torso)">
+   ${striped?[-206,-166,-126,-86,-46,-6].map(stripe).join(''):`<path d="M34,-230 C60,-150 58,-60 40,30 L90,30 L90,-230 Z" fill="${W.teeD}"/>`}
+   ${age===2?`<path d="M-90,-240 L10,-240 C34,-190 30,-90 22,40 L-90,40 Z" fill="${W.knitB}"/><path d="M10,-240 C34,-190 30,-90 22,40 L34,40 C42,-90 46,-190 22,-240 Z" fill="${W.knitD}"/>`:''}
+  </g>
+  ${age===2?'':`<path d="M-34,-219 C-14,-203 14,-201 34,-211" stroke="${W.bandD}" stroke-width="11" fill="none" stroke-linecap="round"/>`}
+  ${age===0?`<path d="M-24,-222 C22,-212 46,-180 38,-136 C32,-104 -10,-84 -64,-80" stroke="${W.bandD}" stroke-width="13" fill="none"/>`:''}
+ </g>`;
+ const beard=age===0?'':`
+  <path d="M236,338 L286,338 L296,402 L322,392 L318,436 L352,430 L362,474 L396,468 L420,506 C438,492 462,470 484,452 C508,428 540,420 562,430 L576,456 L548,454 L508,478 L486,506 L494,534 L532,526 L566,536 C574,580 570,622 546,656 L528,648 L512,674 L486,664 L462,682 L436,668 C360,668 288,622 252,540 C236,470 232,400 236,338 Z" fill="${W.hair}"/>
+  <path d="M300,560 L340,604 M352,548 L388,598 M420,570 L440,612" stroke="${W.hairM}" stroke-width="15" stroke-linecap="round"/>`;
+ const head=`<g class="head" transform="translate(-2,-200) scale(.315) translate(-262,-700)">
+  <path d="M140,440 L300,440 L384,600 C388,640 396,664 410,684 C330,722 200,716 122,664 C142,600 146,520 140,440 Z" fill="${W.skinD}"/>
+  <path d="M180,150 L500,150 C520,190 530,226 532,262 C526,276 526,286 532,298 C552,328 578,352 596,380 C602,398 592,410 574,412 L552,416 C560,430 574,446 574,462 C572,474 562,478 552,480 C566,488 570,502 562,514 C550,522 548,532 556,546 C568,580 560,622 530,644 C480,664 400,656 346,632 C290,606 250,560 240,480 Z" fill="${W.skin}"/>
+  <path d="M500,378 C492,396 506,414 530,412 L552,416 L578,411 C560,404 548,398 540,386 C530,396 512,394 500,378 Z" fill="${W.skinD}"/>
+  <path d="M536,318 C552,340 566,354 578,372" stroke="${W.light}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  ${age===0?`<path d="M240,480 C250,560 290,606 346,632 C400,656 480,664 530,644 C470,640 400,620 356,580 C316,544 286,500 280,440 Z" fill="${W.skinM}"/>`:''}
+  ${beard}
+  <path d="M574,462 C572,474 562,478 552,480 L514,484 C532,466 552,456 574,462 Z M552,480 C566,488 570,502 562,514 C540,512 524,500 514,484 Z" fill="${W.skinD}"/>
+  <path d="M500,472 C512,484 532,484 552,480" stroke="${W.hair}" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M396,316 C404,268 470,252 510,286 L508,330 C480,352 420,348 396,316 Z" fill="${W.skinD}"/>
+  <path d="M404,316 C424,280 476,272 504,296 C510,312 506,326 498,332 C466,344 428,338 404,316 Z" fill="#fff"/>
+  <circle cx="476" cy="308" r="25" fill="${W.iris}"/><circle cx="480" cy="308" r="13" fill="#431B58"/><circle cx="487" cy="299" r="8" fill="#fff"/>
+  <path d="M396,320 C420,276 474,264 510,294" stroke="#431B58" stroke-width="13" fill="none"/>
+  <path d="M414,296 L396,280 M432,282 L420,262" stroke="#431B58" stroke-width="11"/>
+  <path d="M376,254 C420,214 480,212 534,240 L532,270 C484,248 430,250 388,278 Z" fill="${W.brow}"/>
+  <path d="M152,512 L128,516 C104,480 92,430 80,350 C58,280 56,200 96,140 C120,96 170,60 226,48 L220,26 L262,42 C300,28 344,26 380,34 L392,12 L420,42 C470,46 520,62 548,96 L584,92 L562,122 C572,150 566,182 540,206 C544,186 536,176 522,172 C500,184 470,186 444,178 L462,200 C424,204 392,196 372,182 L364,214 L338,212 L330,246 L304,246 L300,284 L284,288 L286,346 L236,346 L214,300 C190,300 160,330 152,380 Z" fill="${W.hair}"/>
+  <path d="M96,300 L116,440 M126,250 L138,330" stroke="${W.hairM}" stroke-width="15" stroke-linecap="round"/>
+  <path d="M214,120 C270,84 320,128 372,104 S470,84 508,120 M176,176 C230,140 280,176 330,150 M300,72 C350,56 392,82 440,72" stroke="${W.line}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M232,318 C200,276 138,292 134,356 C130,410 158,474 198,478 C232,480 240,440 234,410 Z" fill="${W.skinM}"/>
+  <path d="M214,336 C190,310 160,324 158,362 C156,398 172,430 192,436 C184,412 204,396 214,384 Z" fill="${W.skinD}"/>
+  ${age===2?`<rect x="398" y="258" width="122" height="96" rx="30" fill="rgba(255,255,255,.16)" stroke="#6E3FFF" stroke-width="14"/><path d="M398,296 L214,316" stroke="#6E3FFF" stroke-width="14"/>`:''}
+ </g>`;
+ const lean=x=>age===2?`<g transform="rotate(3)">${x}</g>`:x;           // más adelante: apenas encorvado
  return `
- <g class="armB" transform="translate(4,-192)" opacity=".92"><g style="filter:brightness(.88)">${arm('aB')}</g></g>
- <g class="legB">${leg('lB',C.jeansD,'#241E66')}</g>
- <g class="torso">
-  <path d="M-48,-216 C-54,-130 -44,-36 -38,0 L42,0 C48,-40 54,-130 46,-216 C22,-234 -26,-234 -48,-216 Z" fill="${C.white}"/>
-  <path d="M20,-200 C30,-140 30,-60 26,-6 L42,-6 C46,-60 50,-140 46,-210 Z" fill="${C.whiteD}"/>
-  <path d="M-14,-228 C-2,-216 14,-216 26,-228" stroke="${C.trim}" stroke-width="8" fill="none" stroke-linecap="round"/>
-  <path d="M-42,-8 L44,-8" stroke="${C.jeans}" stroke-width="24" stroke-linecap="round"/>
-  <rect x="-6" y="-16" width="16" height="14" rx="3" fill="${C.ferr}"/>
- </g>
- <g class="head" transform="translate(6,-240)">
-  <path d="M-16,4 L-16,-24 L20,-24 L20,4 Z" fill="${C.skinD}"/>
-  <path d="M-52,-100 C-54,-160 54,-162 56,-100 L58,-62 C76,-62 76,-28 56,-26 C48,2 12,10 -14,4 C-42,-4 -54,-42 -52,-100 Z" fill="${C.skin}"/>
-  <path d="M-14,4 C12,10 48,2 56,-26 C60,-42 50,-50 42,-42 C32,-32 10,-34 -4,-46 C-18,-56 -32,-52 -44,-40 C-48,-18 -36,-2 -14,4 Z" fill="${C.beard}"/>
-  <path d="M-30,-20 l4,8 M-12,-8 l2,8 M10,-6 l0,8 M30,-14 l-2,8" stroke="${C.beardL}" stroke-width="3" stroke-linecap="round"/>
-  <path d="M30,-46 C40,-52 52,-52 56,-44 C48,-40 38,-40 30,-46 Z" fill="${C.beard}"/>
-  <path d="M-62,-84 C-78,-160 0,-188 44,-158 C76,-180 98,-136 64,-122 C44,-134 12,-130 -8,-114 C-18,-96 -28,-84 -38,-64 C-50,-62 -60,-72 -62,-84 Z" fill="${C.hair}"/>
-  <path d="M-40,-150 C-20,-168 14,-170 34,-158 M48,-160 C62,-170 78,-164 82,-150" stroke="${C.hairL}" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <path d="M-30,-86 C-46,-92 -48,-56 -30,-52 C-20,-52 -18,-84 -30,-86 Z" fill="${C.skinD}"/>
-  <ellipse cx="34" cy="-84" rx="6" ry="7" fill="${C.eye}"/><circle cx="36" cy="-86" r="2" fill="#fff"/>
-  <path d="M20,-102 C30,-110 44,-110 50,-102" stroke="${C.hair}" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <path d="M54,-76 C68,-60 64,-50 52,-50" stroke="${C.skinDD}" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <ellipse cx="18" cy="-60" rx="10" ry="6" fill="${C.blush}" opacity=".4"/>
- </g>
- <g class="legF">${leg('lF',C.jeans,C.jeansD)}</g>
- <g class="armF" transform="translate(-6,-192)">${arm('aF')}</g>`;
+ ${lean(`<g class="armB" transform="translate(6,-178)">${arm('aB',true)}</g>`)}
+ <g class="legB">${leg('lB',W.jeansD,'#2C2375',W.shoeD)}</g>
+ <g class="legF">${leg('lF',W.jeans,W.jeansD,W.shoe)}</g>
+ ${lean(`${torso}${head}<g class="armF" transform="translate(-8,-178)">${arm('aF',false)}</g>`)}`;
 }
 
 /* ---------- MANO QUE ALCANZA (muñeca en 0,0, palma hacia el frente) ---------- */
@@ -385,34 +418,24 @@ function sceneBtn(S){                               // la mano oprime el botón 
 })();
 
 /* ---------- Sobre mí: el personaje camina mientras deslizás y pasa de joven a viejo ---------- */
-function walkerAge(age){
- let s=svgWalker();
- if(age===0){                                    // 2015: sin barba ni bigote
-  s=s.replace(new RegExp(`<path [^>]*fill="${C.beard}"/>`,'g'),'').replace(new RegExp(`<path [^>]*stroke="${C.beardL}"[^>]*/>`,'g'),'');
- }
- if(age===2){                                    // más adelante: canas, anteojos y un poco encorvado
-  s=s.split(C.hairL).join('#CFC9DD').split(C.hair).join('#A7A0BA').split(C.beardL).join('#C2BCD1').split(C.beard).join('#8F88A5');
-  s=s.replace(/(<ellipse cx="18" cy="-60"[^>]*\/>)/,`$1<circle cx="34" cy="-84" r="15" fill="rgba(255,255,255,.18)" stroke="${C.deep}" stroke-width="4"/><path d="M49,-86 L58,-88 M19,-86 L-8,-92" stroke="${C.deep}" stroke-width="4" stroke-linecap="round"/>`);
-  const iLB=s.indexOf('<g class="legB">'),iT=s.indexOf('<g class="torso">'),iLF=s.indexOf('<g class="legF">'),iAF=s.indexOf('<g class="armF"');
-  const lean=x=>`<g transform="rotate(3)">${x}</g>`;
-  s=lean(s.slice(0,iLB))+s.slice(iLB,iT)+lean(s.slice(iT,iLF))+s.slice(iLF,iAF)+lean(s.slice(iAF));
- }
- return s;
-}
 (()=>{
  /* «Mi recorrido»: escena fija mientras se desliza. El personaje camina de izquierda a derecha sobre una
-    línea con 6 hitos; arriba, el título grande del hito; abajo, su descripción. La edad sale del hito. */
+    línea con un punto por hito; arriba, el título grande del hito; abajo, su descripción. La edad sale del hito. */
  const sec=document.getElementById('recorrido');
  if(!sec)return;
  const steps=[...sec.querySelectorAll('.journey-steps li')],marks=[...sec.querySelectorAll('.journey-line i')];
  const walker=sec.querySelector('.journey-walker'),wk=sec.querySelector('.wk'),road=sec.querySelector('.journey-road'),count=sec.querySelector('.journey-count b');
- const WP=[{lF:24,lB:-24,kF:4,kB:30,aF:-26,aB:26,y:0},{lF:0,lB:0,kF:0,kB:0,aF:0,aB:0,y:-10},{lF:-24,lB:24,kF:30,kB:4,aF:26,aB:-26,y:0}];
- const CYCLE=[0,1,2,1],N=steps.length;
+ // paso, cruce, paso contrario, cruce contrario. l=cadera, k=rodilla, a=hombro, e=codo; y apoya la suela en la línea
+ const WP=[
+  {lF:-24,kF:6,lB:20,kB:24,aF:24,eF:-10,aB:-24,eB:-30,y:6},
+  {lF:-2,kF:4,lB:-10,kB:52,aF:2,eF:-16,aB:-4,eB:-18,y:-2},
+  {lF:20,kF:24,lB:-24,kB:6,aF:-24,eF:-30,aB:24,eB:-10,y:6},
+  {lF:-10,kF:52,lB:-2,kB:4,aF:-4,eF:-18,aB:2,eB:-16,y:-2}];
+ const STAND={lF:0,kF:0,lB:0,kB:0,aF:0,eF:-10,aB:0,eB:-10,y:0},N=steps.length;
  let age=-1,cur=-1,raf=0;
- const pose=f=>{const P=WP[f],q=c=>wk.querySelector(c);if(!q('.legF'))return;
-  q('.legF').setAttribute('transform',`rotate(${P.lF})`);q('.legB').setAttribute('transform',`rotate(${P.lB})`);
-  q('.lFk').setAttribute('transform',`translate(0,120) rotate(${-P.kF})`);q('.lBk').setAttribute('transform',`translate(0,120) rotate(${-P.kB})`);
-  q('.armF').setAttribute('transform',`translate(-6,-192) rotate(${P.aF})`);q('.armB').setAttribute('transform',`translate(4,-192) rotate(${P.aB})`);
+ const pose=P=>{const rot=(c,xy,a)=>wk.querySelector(c).setAttribute('transform',`translate(${xy}) rotate(${a})`);if(!wk.querySelector('.legF'))return;
+  rot('.legF','0,0',P.lF);rot('.legB','0,0',P.lB);rot('.lFk','0,120',P.kF);rot('.lBk','0,120',P.kB);
+  rot('.armF','-8,-178',P.aF);rot('.armB','6,-178',P.aB);rot('.aFe','0,86',P.eF);rot('.aBe','0,86',P.eB);
   wk.setAttribute('transform',`translate(0 ${P.y})`)};
  const update=()=>{
   raf=0;
@@ -423,11 +446,11 @@ function walkerAge(age){
    cur=i;steps.forEach((s,k)=>s.classList.toggle('is-on',k===i));marks.forEach((m,k)=>m.classList.toggle('is-on',k<=i));
    if(count)count.textContent=String(i+1).padStart(2,'0');
    const a=+steps[i].dataset.age;
-   if(a!==age){age=a;wk.innerHTML=walkerAge(a);}
+   if(a!==age){age=a;wk.innerHTML=svgWalker(a);}
   }
   const track=road.clientWidth-walker.offsetWidth;
   walker.style.transform=`translateX(${(p*Math.max(0,track)).toFixed(1)}px)`;
-  pose(reduced?1:CYCLE[Math.floor(window.scrollY/(age===2?90:60))%4]);
+  pose(reduced?STAND:WP[Math.floor(window.scrollY/(age===2?90:60))%4]);
  };
  const req=()=>{if(!raf)raf=requestAnimationFrame(update)};
  window.addEventListener('scroll',req,{passive:true});
