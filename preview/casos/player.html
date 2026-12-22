@@ -16,7 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css?v=20261222-151">
+  <link rel="stylesheet" href="player.css?v=20261222-175">
   <script src="case.js?v=20261222-135" defer></script>
+  <script src="player.js?v=20261222-175" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#caso">Saltar al caso</a>
@@ -57,6 +59,24 @@
       <div class="cs-cols">
         <div><h2>Todo lo visual, para salir a la venta</h2></div>
         <div><p class="cs-text">El cliente ya tenía el nombre y los productos definidos. Mi trabajo fue desarrollar la identidad y sus aplicaciones para presentar la línea en el punto de venta y en digital.</p></div>
+      </div>
+    </section>
+
+    <section class="pl-paso" aria-label="Cómo se forma el símbolo de Player">
+      <div class="pl-escena">
+        <div class="pl-marca">
+          <svg class="pl-simbolo" viewBox="0 0 106 130" aria-hidden="true">
+            <mask id="pl-mascara" maskUnits="userSpaceOnUse" x="-20" y="-20" width="150" height="170"><rect x="-20" y="-20" width="150" height="170" fill="#fff"/><circle class="pl-corte" cx="35" cy="98" r="43.5" fill="#000"/></mask>
+            <g mask="url(#pl-mascara)" fill="none" stroke="#fff" stroke-width="22">
+              <circle class="pl-pista" cx="53" cy="53" r="42"/>
+              <circle class="pl-arco" cx="53" cy="53" r="42" pathLength="100" transform="rotate(112 53 53)"/>
+            </g>
+            <circle class="pl-bola" cx="35" cy="98" r="31" fill="#fff"/>
+          </svg>
+          <img class="pl-nombre" src="../assets/casos/player/logotipo.svg" alt="Player" width="698" height="135">
+        </div>
+        <div class="pl-frases"><p>Un auricular.</p><p>Una letra P.</p><p>Una marca.</p></div>
+        <span class="pl-carga" aria-hidden="true"></span>
       </div>
     </section>
 
