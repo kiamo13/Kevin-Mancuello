@@ -1,14 +1,14 @@
 /* CV de Kevin Mancuello: A4, dos páginas. Mismos colores, tipografías y radio que preview/styles.css */
-@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-500.woff2) format("woff2");font-weight:500}
-@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-600.woff2) format("woff2");font-weight:600}
-@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Boldonse";src:url(fonts/boldonse-km.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk-700.woff2) format("woff2");font-weight:700}
 @font-face{font-family:"DM Mono";src:url(fonts/DMMono-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"DM Mono";src:url(fonts/DMMono-500.woff2) format("woff2");font-weight:500}
 @page{size:A4;margin:0}
 :root{
   /* Tipografías: se cambian acá y en los @font-face */
-  --hero:"Space Grotesk",sans-serif;--texto:"Space Grotesk",sans-serif;--dato:"DM Mono",monospace;
+  --hero:"Boldonse",sans-serif;--texto:"Hanken Grotesk",sans-serif;--dato:"DM Mono",monospace;
   --ink:#231F46;--violet:#6E3FFF;--coral:#FF5733;--lime:#84FF00;--yellow:#FFE600;--paper:#F4F2ED;--r:5mm;--col:36mm;--m:11mm}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -16,24 +16,24 @@ body{font:400 8.4pt/1.31 var(--texto);color:var(--ink);font-variant-ligatures:no
 a{color:inherit;text-decoration:none}
 address{font-style:normal}
 ul{list-style:none}
-b{font-weight:600}
+b{font-weight:600;font-kerning:none}
 .hoja{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--paper);break-after:page}
 .hoja:last-child{break-after:auto}
 
 /* Página 1: el índigo baja de la portada y sostiene al personaje, que crece con cada trabajo */
 .uno{display:flex;flex-direction:column}
-header{position:relative;height:87mm;flex:none;background:var(--ink);color:var(--paper)}
-h1,.titular,footer h2{font-family:var(--hero)}
+header{position:relative;height:94mm;flex:none;background:var(--ink);color:var(--paper)}
+h1,.titular,footer h2{font-family:var(--hero);font-weight:400!important;letter-spacing:-.012em!important}
 h1{position:absolute;left:var(--m);top:9mm;font-size:0;font-weight:700;text-transform:uppercase}
-h1 span{display:block;letter-spacing:-.065em;line-height:.74;white-space:nowrap}
-.kevin{font-size:98pt;color:var(--lime);margin-left:-1.6mm}
-.mancuello{font-size:80pt;margin-top:3mm}
-.avatar{position:absolute;right:15mm;top:7mm;height:46mm}
+h1 span{display:block;line-height:.74;white-space:nowrap}
+.kevin{font-size:108pt;color:var(--lime);margin-left:-1.1mm}
+.mancuello{font-size:89pt;margin-top:3mm;margin-left:-.7mm}
+.avatar{position:absolute;right:15mm;top:8mm;height:48mm}
 .avatar svg{height:100%;width:auto;display:block}
 /* el SVG trae todos los gestos superpuestos: queda el de ojos abiertos */
 .avatar :is(#ojos_sonrientes,#cara_ojos_abiertos_neutro_copia,#cabello-parpadeo,#cabello-frame3){display:none}
 .cargo{position:absolute;left:var(--m);bottom:13mm;font-size:13pt;font-weight:700;line-height:.98;letter-spacing:-.04em;word-spacing:.1em;text-transform:uppercase}
-.perfil{position:absolute;left:69mm;right:var(--m);bottom:12.6mm;font-size:9pt;line-height:1.38}
+.perfil{position:absolute;left:69mm;right:22mm;bottom:12.6mm;font-size:9pt;line-height:1.38}
 header address{position:absolute;left:var(--m);right:var(--m);bottom:5mm;display:flex;justify-content:space-between;font:400 7.4pt/1 var(--dato)}
 header address a:first-child{color:var(--lime)}
 
@@ -43,13 +43,13 @@ article{display:grid;grid-template-columns:var(--col) 53mm 1fr;flex:1 0 auto;pad
 article+article .puesto,article+article ul{border-top:.25mm solid rgba(35,31,70,.28)}
 article+article figure{border-top:.25mm solid rgba(244,242,237,.25)}
 figure{position:relative;overflow:hidden}
-figure svg{position:absolute;left:9mm;bottom:0;height:21.5mm}
+figure svg{position:absolute;left:9mm;bottom:0;height:20mm}
 .puesto{padding:2.8mm 0 2.4mm 0;margin-left:5mm}
 article ul{padding:2.9mm 0 2.5mm}
 h3{font-size:11.4pt;font-weight:700;letter-spacing:-.025em;line-height:1.08}
 .rol{font-weight:500;color:var(--violet);line-height:1.2;margin-top:1mm}
 .fecha{font:400 7.2pt/1.2 var(--dato);margin-top:1.2mm}
-article li{text-wrap:pretty}
+.perfil,.p p,aside p,article li{text-wrap:pretty}
 li+li{margin-top:.55mm}
 
 aside{position:relative;flex:none;display:grid;grid-template-columns:1.62fr 1.1fr 1.2fr .66fr;gap:7mm;padding:5mm var(--m) 7mm;background:var(--ink);color:var(--paper);font-size:8pt;line-height:1.34}
@@ -58,10 +58,10 @@ aside p+p{margin-top:1.1mm}
 
 /* Página 2 */
 .dos{padding:12mm var(--m) 0}
-.titular{font-size:101pt;font-weight:700;letter-spacing:-.065em;line-height:.74;text-transform:uppercase;margin:0 0 8mm -1.4mm}
+.titular{font-size:122pt;font-weight:700;letter-spacing:-.065em;line-height:.74;text-transform:uppercase;margin:0 0 8mm -1.4mm}
 .grilla{display:grid;grid-template-columns:1fr 34mm 57mm 41mm;gap:5.5mm 4.5mm}
 .p{display:block}
-.p .img{display:block;height:60mm;border-radius:var(--r);overflow:hidden}
+.p .img{display:block;height:58mm;border-radius:var(--r);overflow:hidden}
 .p img{width:100%;height:100%;object-fit:cover;display:block}
 .p:not(.etidol):not(.mariano) h3{white-space:nowrap}
 .p h3{margin-top:2.2mm}
@@ -72,14 +72,15 @@ aside p+p{margin-top:1.1mm}
 .melvi .img{background:var(--ink)}
 .melvi img{object-fit:contain;transform:scale(1.12)}
 .atlas img{object-position:50% 60%}
-.clientes{position:absolute;left:0;right:0;bottom:0;height:90mm;background:var(--ink);color:var(--paper);padding:6mm var(--m)}
+.clientes{position:absolute;left:0;right:0;bottom:0;height:87mm;background:var(--ink);color:var(--paper);padding:6mm var(--m)}
 .clientes h2{font-size:11.4pt;font-weight:700;letter-spacing:-.025em;line-height:1;color:var(--lime)}
 .clientes div{display:flex;align-items:center;justify-content:space-between;margin-top:4mm}
 .clientes img{height:5.4mm;width:auto;display:block}
 .clientes .alto{height:9mm}.clientes .bajo{height:4mm}
 footer{position:absolute;left:0;right:0;bottom:0;height:60mm;background:var(--lime);border-radius:8mm 8mm 0 0;padding:10mm var(--m)}
-footer h2{font-size:92pt;font-weight:700;letter-spacing:-.065em;line-height:.74;text-transform:uppercase;margin-left:-1.2mm}
+footer h2{font-size:104pt;font-weight:700;letter-spacing:-.065em;line-height:.74;text-transform:uppercase;margin-left:-1.2mm}
 footer address{position:absolute;left:var(--m);bottom:9mm;display:grid;grid-template-columns:auto auto;gap:2.2mm 9mm;font:400 8pt/1 var(--dato)}
 .qr{position:absolute;right:var(--m);bottom:9mm;width:23mm;height:23mm}
 .qr svg{width:100%;height:100%;display:block}
 .junto{white-space:nowrap}
+.cierra{margin-left:.14em}
