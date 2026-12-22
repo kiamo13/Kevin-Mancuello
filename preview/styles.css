@@ -1605,7 +1605,7 @@ html.is-lite #avatar-mount{filter:none}
   .about-tags{margin-top:32px}
   .about-tools{margin-top:24px}
   .about-link{margin-top:32px}
-  .about-portrait{position:absolute;grid-column:1/2;grid-row:2/3;left:0;right:0;bottom:calc(var(--about-pb) * -1);width:var(--about-foto);height:calc(100% + var(--about-pb) - 40px);max-height:calc(var(--about-foto) * 1.2);object-fit:cover;object-position:50% 0;margin:0 auto}
+  .about-portrait{position:absolute;grid-column:1/2;grid-row:2/3;left:0;right:0;bottom:calc(var(--about-pb) * -1);width:var(--about-foto);height:calc(100% + var(--about-pb) - 40px);max-height:calc(var(--about-foto) * 1.13);object-fit:cover;object-position:50% 0;margin:0 auto}
 }
 
 /* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
