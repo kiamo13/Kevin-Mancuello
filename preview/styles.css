@@ -1623,3 +1623,10 @@ html.is-lite #avatar-mount{filter:none}
 ::view-transition-group(km-pieza){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* v136 — Todegol se presenta con Melvi sobre su azul */
+.visual-todegol video.project-img{background:#0C1636}
+/* v136 — «MÁS ADELANTE» entra completo; una sola línea entre PROYECTOS y la primera disciplina */
+@media(min-width:681px){.journey-steps h3{font-size:clamp(64px,13.4vw,236px)}}
+@media(min-width:861px){.works-heading+.discipline{border-top:0;margin-top:16px}}
+@media(max-width:860px){.works-heading+.discipline{margin-top:0}.works-heading+.discipline .discipline-top{border-top:0}}
