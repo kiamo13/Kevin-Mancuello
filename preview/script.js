@@ -1,3 +1,26 @@
+// v135 — tarjetas con proceso: cada boceto se monta sobre la pieza final, con un botón para verlo entero
+// (toque, teclado o movimiento reducido). Con mouse, además, lo descubre el fluido del cursor.
+(()=>{
+  document.querySelectorAll('.project-visual[data-boceto]').forEach(visual=>{
+    const item=visual.closest('.project-item'),title=item.querySelector('h4').textContent;
+    const img=new Image();
+    img.className='project-sketch';img.alt='';img.decoding='async';
+    img.style.objectPosition=visual.dataset.bocetoPos||'';
+    visual.appendChild(img);
+    visual.dataset.fluid='tinta';visual.dataset.fluidColor='#84FF00';
+    const button=document.createElement('button');
+    button.type='button';button.className='project-toggle';
+    const label=on=>{button.textContent=on?'Ver final':'Ver boceto';button.setAttribute('aria-label',(on?'Ver la pieza final de ':'Ver el boceto de ')+title);};
+    label(false);
+    button.addEventListener('click',()=>label(visual.classList.toggle('is-boceto')));
+    item.appendChild(button);
+    // recortado a cero, loading="lazy" no lo pide nunca: se carga cuando la tarjeta está cerca
+    const load=()=>{if(!img.src)img.src=visual.dataset.boceto;};
+    button.addEventListener('click',load);
+    if('IntersectionObserver' in window)new IntersectionObserver((es,io)=>{if(es.some(e=>e.isIntersecting)){load();io.disconnect();}},{rootMargin:'300px'}).observe(visual);
+    else load();
+  });
+})();
 (()=>{
   const root=document.documentElement;
   const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
@@ -554,12 +577,17 @@
   // v77 — cada zona de la página elige cómo se comporta el fluido (atributos data-fluid y data-fluid-color)
   let fluidMode={m:'negativo',c:'#FFFFFF',r:255,g:255,b:255};
   const FLUID_BLEND={negativo:'difference',tinta:'multiply',contorno:'normal'};
+  // el enlace de la tarjeta cubre la pieza, así que la zona del boceto se busca por posición
+  function sketchZoneAt(x,y){
+    for(const s of sketchLayers){const r=s.canvas.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return s.canvas.parentNode;}
+    return null;
+  }
   function setFluidMode(x,y){
-    const el=document.elementFromPoint(x,y),z=el&&el.closest('[data-fluid]');
+    const el=document.elementFromPoint(x,y),z=el&&(sketchZoneAt(x,y)||el.closest('[data-fluid]'));
     const m=z?z.dataset.fluid:'negativo',c=(z&&z.dataset.fluidColor)||'#FFFFFF';
     if(m===fluidMode.m&&c===fluidMode.c)return;
     const n=parseInt(c.slice(1),16);
-    fluidMode={m,c,r:n>>16&255,g:n>>8&255,b:n&255};
+    fluidMode={m,c,sketch:!!(z&&z.dataset.boceto),r:n>>16&255,g:n>>8&255,b:n&255};
     if(fluidCanvas)fluidCanvas.style.mixBlendMode=FLUID_BLEND[m]||'difference';
   }
 
@@ -749,7 +777,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     fluidPrevious={...fluidCurrent};
 
     // empuje del cursor: cada tramo del recorrido inyecta velocidad y tinta a lo largo del camino
-    const cp=cellPx(),rCells=clamp(40/cp,3,12);
+    const cp=cellPx(),rCells=clamp((fluidMode.sketch?76:40)/cp,3,12);   // sobre un boceto la mancha es más grande: hay dibujo para leer
     for(const s of fluidPendingSplats){
       const len=Math.hypot(s.dx,s.dy),steps=Math.max(1,Math.min(16,Math.ceil(len/(cp*1.5))));
       const fx=s.dx/cp*.22/steps,fy=s.dy/cp*.22/steps;
@@ -803,6 +831,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   }
   function fluidFrameEnd(){
     composeFaceRaster();
+    composeSketches();
     if(fluidAlive||fluidActive){
       fluidCanvas.classList.add('is-active');
       fluidRaf=requestAnimationFrame(renderFluidCursor);
@@ -812,6 +841,35 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
       gU.fill(0);gV.fill(0);
       fluidInitialized=false;fluidLastFrame=0;fluidVisualScale=0;
       composeFaceRaster();
+      composeSketches();
+    }
+  }
+
+  /* v135 — rayos X en las tarjetas: la misma mancha que muestra el cráneo del avatar deja ver el boceto del proyecto.
+     Se recorta con los píxeles del fluido en el mismo fotograma, igual que composeFaceRaster(). */
+  const sketchLayers=[...document.querySelectorAll('.project-visual[data-boceto]')].map(visual=>{
+    const canvas=document.createElement('canvas'),img=visual.querySelector('.project-sketch');
+    canvas.className='project-xray';canvas.setAttribute('aria-hidden','true');
+    if(img)img.after(canvas);else visual.appendChild(canvas);
+    const [px,py]=(visual.dataset.bocetoPos||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
+    return {canvas,ctx:canvas.getContext('2d'),img,px,py,on:false};
+  });
+  function composeSketches(){
+    for(const s of sketchLayers){
+      const r=s.canvas.getBoundingClientRect();
+      const near=fluidAlive&&s.img&&s.img.complete&&s.img.naturalWidth&&r.width>1&&r.bottom>0&&r.top<window.innerHeight&&
+        fluidBox.x1>r.left-20&&fluidBox.x0<r.right+20&&fluidBox.y1>r.top-20&&fluidBox.y0<r.bottom+20;
+      if(!near){if(s.on){s.on=false;s.ctx.clearRect(0,0,s.canvas.width,s.canvas.height);}continue;}
+      s.on=true;
+      const dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+      if(s.canvas.width!==w||s.canvas.height!==h){s.canvas.width=w;s.canvas.height=h;}
+      const iw=s.img.naturalWidth,ih=s.img.naturalHeight,k=Math.max(w/iw,h/ih);
+      const c=s.ctx;
+      c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);
+      c.drawImage(s.img,(w-iw*k)*s.px,(h-ih*k)*s.py,iw*k,ih*k);
+      c.globalCompositeOperation='destination-in';
+      const src=fluidGL?fluidCanvas:fluidBlur,fx=src.width/Math.max(1,window.innerWidth),fy=src.height/Math.max(1,window.innerHeight);
+      c.drawImage(src,r.left*fx,r.top*fy,r.width*fx,r.height*fy,0,0,w,h);
     }
   }
 
@@ -998,3 +1056,27 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
 
 // v123 — pausa de la cinta de clientes con toque o teclado
 (()=>{const c=document.querySelector('.clients');if(!c)return;const t=()=>c.classList.toggle('is-paused');c.addEventListener('click',t);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});})();
+
+// v135 — reel: un botón propio en lugar del control chico del navegador; al tocarlo aparecen los controles
+(()=>{
+  const video=document.querySelector('.motion-reel video');
+  if(!video)return;
+  const frame=document.createElement('div'),play=document.createElement('button');
+  frame.className='reel-frame';video.before(frame);frame.append(video,play);
+  play.type='button';play.className='reel-play';play.textContent='Ver reel · 57 s';
+  video.controls=false;
+  const start=()=>{video.controls=true;play.hidden=true;video.play().catch(()=>{});};
+  play.addEventListener('click',()=>{start();video.focus({preventScroll:true});});
+  video.addEventListener('click',()=>{if(!play.hidden)start();});
+})();
+
+// v135 — de la tarjeta al caso: la pieza elegida viaja hasta la portada (View Transitions; sin soporte, navega normal)
+(()=>{
+  const clear=()=>document.querySelectorAll('.is-leaving').forEach(v=>v.classList.remove('is-leaving'));
+  document.querySelectorAll('.project-cover,.project-link').forEach(link=>link.addEventListener('click',e=>{
+    clear();
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    link.closest('.project-item').querySelector('.project-visual,.motion-trio')?.classList.add('is-leaving');
+  }));
+  window.addEventListener('pageshow',clear);
+})();

@@ -21,3 +21,10 @@
   const t=document.createElement('div');t.className='mail-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');document.body.appendChild(t);let tm=0;
   links.forEach(a=>a.addEventListener('click',()=>{const m=a.getAttribute('href').slice(7).split('?')[0];const show=s=>{t.textContent=s;t.classList.add('is-on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('is-on'),3200)};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(m).then(()=>show('Mail copiado: '+m),()=>show(m));else show(m);}));
 })();
+// v135 — al ir al siguiente caso, su pieza viaja hasta la portada nueva (sin soporte, navega normal)
+(()=>{
+  const next=document.querySelector('.cs-nextcase');if(!next)return;
+  const set=on=>{document.body.classList.toggle('is-leaving',on);next.classList.toggle('is-going',on);};
+  next.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey)set(true);});
+  window.addEventListener('pageshow',()=>set(false));
+})();
