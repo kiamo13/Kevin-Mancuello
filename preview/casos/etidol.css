@@ -33,12 +33,27 @@ body{--et-azul:#0978c0;--et-naranja:#e3631f;--violet:#0868a8}
 .et-paso.is-live{height:280vh}
 .is-live .et-escena{position:sticky;top:0;display:block;height:100vh;height:100svh;overflow:hidden}
 .is-live .et-capa{position:absolute;inset:0;padding:0}
-.is-live .et-titulo{position:absolute;left:var(--gut);top:50%;width:52vw;transform:translateY(-50%);font-size:clamp(56px,7.6vw,136px)}
+.is-live .et-titulo{position:absolute;left:var(--gut);top:50%;width:52vw;transform:translateY(-50%);font-size:clamp(48px,7.6vw,136px)}
 .is-live .et-nota{position:absolute;left:var(--gut);bottom:clamp(28px,5vw,64px);margin:0}
 .is-live .et-capa img{position:absolute;right:8vw;bottom:4vh;height:calc(100vh - 80px - 8vh);height:calc(100svh - 80px - 8vh);margin:0}
-@media(max-width:860px){
+@media(max-width:860px) and (orientation:portrait){
   .is-live .et-titulo{top:96px;width:auto;right:var(--gut);transform:none;font-size:clamp(36px,11.4vw,72px)}
   .is-live .et-capa img{right:auto;left:50%;transform:translateX(-50%);bottom:72px;height:calc(100svh - 280px)}
   .is-live .et-nota{bottom:28px}
 }
 .et-paso+.cs-section{padding-top:clamp(48px,6vw,96px)}
+
+/* cierre: los tres lugares donde salió la campaña */
+.et-salida{margin-top:clamp(56px,7vw,112px);padding:clamp(56px,7vw,112px) var(--gut);background:var(--et-azul);color:#fff}
+.et-salida .cs-label{color:#fff}
+.et-salida ul{list-style:none;margin:20px 0 28px}
+.et-salida li{font:400 clamp(34px,5vw,84px)/1.14 var(--titular);letter-spacing:-.012em;text-wrap:balance}
+.et-salida li+li{border-top:2px solid rgba(255,255,255,.35)}
+.et-salida li{padding:.14em 0 .2em}
+.et-salida .cs-text{color:#fff}
+.et-salida+.cs-credits{border-top:0;margin-top:clamp(40px,5vw,72px)}
+/* filmado con el celular: tamaño contenido, sin agrandarlo */
+.et-salida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,5vw,88px);align-items:center}
+.et-salida video{width:100%;height:auto;border-radius:var(--r)}
+.et-salida figcaption{margin-top:10px;font:500 13px var(--mono);letter-spacing:.04em}
+@media(max-width:860px){.et-salida{grid-template-columns:minmax(0,1fr)}.et-salida figure{max-width:400px}}

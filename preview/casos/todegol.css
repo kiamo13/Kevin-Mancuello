@@ -1,0 +1,63 @@
+/* Todegol — el caso toma el azul de la marca, la luz cian de Melvi y la idea del logo: un contenedor que crece.
+   Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--tg-marino:#0c173d;--tg-azul:#2304b9;--tg-cian:#10efe9;--violet:#2304b9}
+
+/* apertura: contenedores concéntricos detrás de Melvi, como en la animación del logo */
+.cs-hero.has-art{background:linear-gradient(180deg,var(--tg-azul),var(--tg-marino) 92%)}
+.cs-hero.has-art::before{content:"";position:absolute;right:calc(var(--gut) + 6vw);top:22%;width:22vw;height:22vw;border-radius:5vw;
+  box-shadow:0 0 0 4vw rgba(255,255,255,.05),0 0 0 9vw rgba(255,255,255,.045),0 0 0 16vw rgba(255,255,255,.04),0 0 0 26vw rgba(255,255,255,.03)}
+.cs-hero.has-art>*{position:relative}
+.cs-hero.has-art>.cs-hero-art{position:absolute}
+.cs-hero .cs-over,.cs-hero h1 span{color:var(--tg-cian)}
+.cs-hero .cs-meta dt{color:#d5dcff}
+@media(max-width:1000px){
+  .cs-hero.has-art{display:flex;flex-direction:column}
+  .cs-hero.has-art>.cs-hero-art{display:block;position:relative;right:auto;top:auto;order:1;width:min(84vw,440px);margin:16px auto 0}
+  .cs-hero.has-art>.cs-meta{order:2;margin-top:24px}
+  .cs-hero.has-art::before{right:auto;left:50%;top:44%;width:44vw;height:44vw;margin-left:-22vw;border-radius:10vw}
+}
+.cs-feature{margin:0;padding:0;background:var(--tg-marino)}
+.cs-feature video{border-radius:0;background:var(--tg-marino)}
+.cs-dark{background:var(--tg-marino)}
+
+/* del boceto a Melvi. Sin JS o con movimiento reducido: las dos versiones, una al lado de la otra */
+.tg-paso{margin-top:clamp(56px,7vw,112px)}
+.tg-escena{display:grid;grid-template-columns:1fr 1fr}
+.tg-capa{position:relative;padding:clamp(32px,5vw,76px) var(--gut) clamp(24px,3vw,48px)}
+.tg-lapiz{background:#fff;color:var(--ink)}
+.tg-robot{background:var(--tg-marino);color:#fff}
+.tg-titulo{font:400 clamp(36px,6.4vw,108px)/1.02 var(--titular);letter-spacing:-.012em}
+.tg-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
+.tg-dibujo,.tg-melvi{display:block;width:auto;height:min(68vh,760px);margin:24px auto 0;object-fit:contain}
+.tg-dibujo{aspect-ratio:846/1110;object-fit:cover;object-position:50% 0}
+.tg-eco,.tg-logo{display:none}
+.tg-paso:not(.is-live) .tg-robot .tg-titulo{visibility:hidden}
+@media(max-width:860px){.tg-escena{grid-template-columns:1fr}.tg-paso:not(.is-live) .tg-robot .tg-titulo{display:none}}
+
+/* con JS: el contenedor del logo crece con el scroll hasta ser el mundo de Melvi */
+.tg-paso.is-live{height:300vh}
+.is-live .tg-escena{position:sticky;top:0;display:block;height:100vh;height:100svh;overflow:hidden}
+.is-live .tg-capa,.is-live .tg-eco{position:absolute;inset:0;display:block;padding:0;isolation:isolate}
+.is-live .tg-eco:nth-of-type(2){background:#dfe6ff}
+.is-live .tg-eco:nth-of-type(3){background:var(--tg-azul)}
+.is-live .tg-texto{position:absolute;left:var(--gut);top:46%;z-index:1;width:48vw;transform:translateY(-50%)}
+.is-live .tg-titulo{font-size:clamp(44px,6.6vw,120px)}
+.is-live .tg-dibujo,.is-live .tg-melvi,.is-live .tg-video{position:absolute;right:calc(26vw - var(--w)/2);top:calc(50% + 34px);transform:translateY(-50%);margin:0}
+.is-live .tg-dibujo{--w:calc((100svh - 130px)*.762);height:calc(100svh - 130px);width:var(--w)}
+.is-live .tg-melvi{--w:calc(100svh - 110px);height:var(--w);width:var(--w)}
+.is-live .tg-video{--w:calc((100svh - 110px)*1.6667);height:calc(100svh - 110px);width:var(--w);max-width:none;opacity:0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.is-live .tg-robot.is-rodando .tg-video{opacity:1}.is-live .tg-robot.is-rodando .tg-melvi{opacity:0}
+.is-live .tg-logo{position:absolute;display:grid;place-items:center;left:var(--gut);bottom:clamp(28px,5vw,64px);width:236px;height:80px}
+.tg-logo img{width:164px;height:auto}
+@media(max-width:860px) and (orientation:portrait){
+  .is-live .tg-texto{top:96px;right:var(--gut);width:auto;transform:none}
+  .is-live .tg-titulo{font-size:clamp(34px,10.4vw,68px)}
+  .is-live .tg-nota{margin-top:10px}
+  .is-live .tg-dibujo,.is-live .tg-melvi,.is-live .tg-video{right:auto;left:50%;top:auto;bottom:112px;transform:translateX(-50%)}
+  .is-live .tg-dibujo{--w:calc((100svh - 390px)*.762);height:calc(100svh - 390px)}
+  .is-live .tg-melvi{--w:min(100vw,calc(100svh - 360px))}
+  .is-live .tg-video{--w:183vw;height:110vw;bottom:calc(50svh - 62vw)}
+  .is-live .tg-logo{left:50%;bottom:20px;width:200px;height:68px;margin-left:-100px}
+  .tg-logo img{width:138px}
+}
