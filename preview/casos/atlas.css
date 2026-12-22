@@ -1,0 +1,51 @@
+/* Atlas: el caso toma el rojo de la animación, el trazo amarillo y la linterna que ilumina un universo.
+   Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--at-rojo:#9a0033;--at-sombra:#b30a41;--at-luz:#f6be42;--violet:#9a0033}
+.cs-hero,.cs-feature{background:var(--at-rojo)}
+.cs-hero .cs-over,.cs-hero h1 span,.cs-feature .cs-feature-note b{color:var(--at-luz)}
+.cs-hero .cs-meta dt{color:#ffd3dd}
+.cs-feature .cs-feature-note{color:#ffe9ee}
+/* el video tiene el mismo rojo que la página: va sin marco */
+.cs-feature video{border-radius:0;background:var(--at-rojo)}
+
+/* la linterna. Sin JS o con movimiento reducido: todos los dibujos encendidos */
+.at-paso{margin-top:clamp(56px,7vw,112px);background:var(--at-rojo);color:#fff}
+.at-escena{--u:min(.048vw,.082vh);--u:min(.048vw,.082svh);position:relative;overflow:hidden;padding:clamp(48px,6vw,96px) var(--gut)}
+.at-titulo{font:400 clamp(36px,5.6vw,96px)/1.02 var(--titular);letter-spacing:-.012em;text-wrap:balance}
+.at-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
+.at-cielo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:32px;margin-top:40px}
+.at-dibujo{width:calc(var(--u)*var(--w));aspect-ratio:var(--w)/var(--h);background:var(--at-luz);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.at-varita{--m:url(../assets/casos/atlas/trazo-varita.svg)}
+.at-manta{--m:url(../assets/casos/atlas/trazo-manta.svg)}
+.at-bloques{--m:url(../assets/casos/atlas/trazo-bloques.svg)}
+.at-cohete{--m:url(../assets/casos/atlas/trazo-cohete.svg)}
+.at-estrellas{--m:url(../assets/casos/atlas/trazo-estrellas.svg)}
+.at-haz b{--m:url(../assets/casos/atlas/trazo-linterna.svg)}
+.at-haz{display:none}
+
+.at-paso.is-live{height:340vh}
+.is-live .at-escena{position:sticky;top:0;height:100vh;height:100svh;padding:0}
+.is-live .at-texto{position:absolute;left:var(--gut);top:50%;z-index:2;width:33vw;transform:translateY(-50%)}
+.is-live .at-cielo{position:absolute;inset:0;display:block;margin:0}
+.is-live .at-dibujo{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:var(--at-sombra);transition:background-color .3s}
+.is-live .at-dibujo.is-on{background:var(--at-luz);animation:at-trazo .5s steps(1,end) infinite}
+/* la línea respira en dos cuadros, como el dibujo a mano */
+@keyframes at-trazo{50%{transform:translate(-50%,-50%) rotate(1.1deg)}}
+.is-live .at-estrellas{opacity:0;transform:translate(-50%,-50%) scale(.6);background:var(--at-luz);transition:opacity .25s,transform .5s cubic-bezier(.2,1.5,.4,1)}
+.is-live .at-estrellas.is-on{opacity:1;transform:translate(-50%,-50%);animation:none}
+.is-live .at-haz{display:block;position:absolute;left:var(--px,68%);top:var(--py,94%);width:0;height:0;will-change:transform}
+.at-haz i{position:absolute;bottom:calc(var(--u)*78);left:-60vmax;width:120vmax;height:130vmax;
+  background:radial-gradient(circle at 50% 100%,rgba(246,190,66,.42),rgba(246,190,66,.13) 42%,rgba(246,190,66,0) 72%);
+  clip-path:polygon(calc(50% - var(--u)*44) 100%,calc(50% + var(--u)*44) 100%,68% 0,32% 0)}
+.at-haz b{position:absolute;left:calc(var(--u)*-132);top:calc(var(--u)*-145);width:calc(var(--u)*264);aspect-ratio:210/230;transform:rotate(-38deg);
+  background:var(--at-luz);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+
+@media(max-width:860px) and (orientation:portrait){
+  .at-escena{--u:min(.108vw,.05vh);--u:min(.108vw,.05svh)}
+  .at-titulo{font-size:clamp(34px,10.4vw,68px)}
+  .at-nota{margin-top:10px}
+  .is-live .at-texto{top:92px;right:var(--gut);width:auto;transform:none}
+  .is-live .at-dibujo{left:var(--mx);top:var(--my)}
+  .is-live .at-haz{--px:50%;--py:93%}
+}
+@media(max-height:500px) and (orientation:landscape){.is-live .at-cielo{top:44px}.at-titulo{font-size:34px}.is-live .at-texto{top:58%}.at-nota{margin-top:8px;font-size:16px}}

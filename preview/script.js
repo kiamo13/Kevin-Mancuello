@@ -10,7 +10,7 @@
     visual.dataset.fluid='tinta';visual.dataset.fluidColor='#84FF00';
     const button=document.createElement('button');
     button.type='button';button.className='project-toggle';
-    const label=on=>{button.textContent=on?'Ver final':'Ver boceto';button.setAttribute('aria-label',(on?'Ver la pieza final de ':'Ver el boceto de ')+title);};
+    const label=on=>{const en=document.documentElement.lang==='en';button.textContent=en?(on?'See final':'See sketch'):(on?'Ver final':'Ver boceto');button.setAttribute('aria-label',(en?(on?'See the final piece of ':'See the sketch of '):(on?'Ver la pieza final de ':'Ver el boceto de '))+title);};
     label(false);
     button.addEventListener('click',()=>label(visual.classList.toggle('is-boceto')));
     item.appendChild(button);
@@ -155,7 +155,7 @@
   }
 
   function loadAvatar(){
-    fetch(new URL('assets/avatar.svg?v=20261111-2',document.baseURI),{cache:'no-store'})
+    fetch(new URL((document.documentElement.lang==='en'?'../':'')+'assets/avatar.svg?v=20261111-2',document.baseURI),{cache:'no-store'})
       .then(response=>{
         if(!response.ok)throw new Error('No se pudo cargar el SVG del avatar.');
         return response.text();
@@ -181,7 +181,7 @@
       })
       .catch(error=>{
         console.error(error);
-        mount.innerHTML='<p class="avatar-error">No se pudo cargar el avatar.</p>';
+        mount.innerHTML='<p class="avatar-error">'+(document.documentElement.lang==='en'?'The avatar could not be loaded.':'No se pudo cargar el avatar.')+'</p>';
       });
   }
 
@@ -953,13 +953,13 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     const closeMenu=({restoreFocus=false}={})=>{
       nav.classList.remove('is-open');
       menuButton.setAttribute('aria-expanded','false');
-      menuButton.setAttribute('aria-label','Abrir menú');
+      menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');
       if(restoreFocus)menuButton.focus();
     };
     menuButton.addEventListener('click',()=>{
       const open=nav.classList.toggle('is-open');
       menuButton.setAttribute('aria-expanded',String(open));
-      menuButton.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+      menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
       if(open&&window.matchMedia('(max-width: 680px)').matches){
         const firstLink=nav.querySelector('a');
         if(firstLink)firstLink.focus();
@@ -1049,7 +1049,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   links.forEach(a=>a.addEventListener('click',()=>{
     const mail=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
     const show=msg=>{toast.textContent=msg;toast.classList.add('is-on');clearTimeout(t);t=setTimeout(()=>toast.classList.remove('is-on'),3200);};
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(mail).then(()=>show('Mail copiado: '+mail),()=>show(mail));}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(mail).then(()=>show((document.documentElement.lang==='en'?'Email copied: ':'Mail copiado: ')+mail),()=>show(mail));}
     else show(mail);
   }));
 })();
@@ -1063,7 +1063,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   if(!video)return;
   const frame=document.createElement('div'),play=document.createElement('button');
   frame.className='reel-frame';video.before(frame);frame.append(video,play);
-  play.type='button';play.className='reel-play';play.textContent='Ver reel · 57 s';
+  play.type='button';play.className='reel-play';play.textContent=document.documentElement.lang==='en'?'Watch reel · 57 s':'Ver reel · 57 s';
   video.controls=false;
   const start=()=>{video.controls=true;play.hidden=true;video.play().catch(()=>{});};
   play.addEventListener('click',()=>{start();video.focus({preventScroll:true});});
