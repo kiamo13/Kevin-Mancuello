@@ -14,11 +14,10 @@ const dibujo=js.slice(js.indexOf('const C={'),js.indexOf("const NS='http"));
  await p.goto('file://'+path.join(__dirname,'cv.html'));
  await p.addScriptTag({content:`(()=>{${dibujo};
   document.querySelectorAll('figure[data-etapa]').forEach(f=>{const n=+f.dataset.etapa;
-   f.innerHTML='<svg viewBox="-100 -392 205 280" aria-hidden="true">'+svgWalker(1,f.dataset.ropa,STAND,n).replaceAll('wk-torso','torso'+n)+'</svg>'})})()`});
- await p.evaluate(s=>{document.querySelector('.avatar').innerHTML=s.slice(s.indexOf('<svg'))},fs.readFileSync(path.join(__dirname,'../preview/assets/avatar.svg'),'utf8'));
+   f.insertAdjacentHTML('afterbegin','<svg viewBox="-100 -345 205 233" aria-hidden="true">'+svgWalker(1,f.dataset.ropa,STAND,n).replaceAll('wk-torso','torso'+n)+'</svg>')})})()`});
  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()))});
- const mal=await p.evaluate(()=>[...document.querySelectorAll('.hoja')].filter(h=>h.scrollHeight>h.clientHeight+1).length);
- if(mal){console.error('El contenido no entra en la página');process.exitCode=1}
+ const alto=await p.evaluate(()=>[document.body.scrollHeight,document.body.clientHeight]);
+ if(alto[0]>alto[1]+1){console.error('El contenido no entra en la página',alto);process.exitCode=1}
  await p.pdf({path:out,preferCSSPageSize:true,printBackground:true,tagged:true});
  await b.close();
 })();
