@@ -1254,7 +1254,7 @@ html.is-lite .hands-menu .hand{transition:none}
 .journey-line i.is-on{background:var(--acid);border-color:var(--acid)}
 @media(max-width:680px){
   .journey-steps h3{font-size:clamp(52px,15vw,96px);white-space:normal;text-wrap:balance}
-  .journey-road{height:clamp(170px,30svh,260px);top:52%}
+  .journey-road{height:clamp(170px,30svh,260px);top:46%}
 }
 
 /* v72 — tipografía con intención (A./CHEN): los títulos llenan el ancho, se salen por el borde y se deslizan al bajar */
@@ -1364,7 +1364,7 @@ html.is-lite .clients-track{animation:none}
 /* v97 — tira de herramientas en «Sobre mí» */
 .about-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
 .about-tools-label{flex:0 0 100%;margin:0 0 2px;font:500 11px var(--mono);letter-spacing:.14em;opacity:.7}
-.about-tools img{width:44px;height:44px;object-fit:contain;border-radius:12px;overflow:hidden}
+.about-tools img{width:40px;height:40px;object-fit:contain;border-radius:12px;overflow:hidden}
 @media(max-width:520px){.about-tools img{width:38px;height:38px}}
 
 /* v101 — sin la raya oscura bajo la imagen de cada tarjeta */
