@@ -1063,8 +1063,13 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   if(!video)return;
   const frame=document.createElement('div'),play=document.createElement('button');
   frame.className='reel-frame';video.before(frame);frame.append(video,play);
-  play.type='button';play.className='reel-play';play.textContent='Ver reel · 57 s';
+  play.type='button';play.className='reel-play';play.textContent='Ver reel · 43 s';
   video.controls=false;
+  // v173 — dos composiciones: vertical en el celular, horizontal en el resto (los <source> eligen el video; acá, la portada)
+  const movil=window.matchMedia('(max-width:680px)'),ancha=video.poster;
+  const portada=()=>{video.poster=movil.matches?video.dataset.posterMovil:ancha;};
+  portada();
+  movil.addEventListener('change',()=>{if(!play.hidden){portada();video.load();}});
   const start=()=>{video.controls=true;play.hidden=true;video.play().catch(()=>{});};
   play.addEventListener('click',()=>{start();video.focus({preventScroll:true});});
   video.addEventListener('click',()=>{if(!play.hidden)start();});

@@ -1577,7 +1577,8 @@ html.is-lite #avatar-mount{filter:none}
 
 /* reel */
 .reel-frame{position:relative}
-.reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;padding:0 32px;border:0;border-radius:999px;background:var(--acid);color:var(--plum);font:700 clamp(18px,1.8vw,26px) var(--display);letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.reel-play{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);min-height:64px;padding:0 32px;border:0;border-radius:999px;background:var(--acid);color:var(--plum);font:700 clamp(18px,1.8vw,26px) var(--display);letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+@media(max-width:680px){.motion-reel video{aspect-ratio:9/16}}
 .reel-play[hidden]{display:none}
 .reel-play:hover{background:var(--paper)}
 .reel-play:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
