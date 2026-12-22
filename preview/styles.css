@@ -1595,6 +1595,19 @@ html.is-lite #avatar-mount{filter:none}
   .about-tools{grid-column:1;grid-row:4}
 }
 
+/* Retrato: se apoya en el borde de Mi recorrido, que tapa el corte de la foto */
+.about-portrait{display:block;width:min(100%,360px);height:auto;margin:40px auto 0}
+@media(max-width:1000px){
+  .about-section{padding-bottom:0}
+  .about-layout{padding-bottom:0}
+  .about-text{padding-top:24px}
+  .about-portrait{margin-bottom:-56px}
+}
+@media(min-width:1001px){
+  .about-tags,.about-tools{max-width:clamp(176px,19vw,300px)}
+  .about-portrait{grid-column:1;grid-row:2/5;align-self:end;justify-self:end;width:clamp(300px,33vw,520px);margin:112px 0 calc(clamp(88px,9vw,136px) * -1)}
+}
+
 /* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
 .services-list{display:block;border-bottom:1px solid rgba(244,242,237,.22)}
 .services-list li{position:relative;display:grid;grid-template-columns:48px minmax(0,1.1fr) minmax(0,1fr) clamp(180px,17vw,250px);gap:clamp(16px,3vw,48px);align-items:center;min-height:0;padding:clamp(20px,2vw,32px) 0;border:0;border-top:1px solid rgba(244,242,237,.22);border-radius:0}
