@@ -271,3 +271,49 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 .skip-link:focus{min-height:44px;display:inline-flex;align-items:center;padding:0 16px}
 @media(max-width:680px){.cs-lead{line-height:1.35}}
 .cs-credits{padding-top:16px}
+
+/* ==================================================================
+   v135 — la pieza se ve al entrar, transición desde la portada y vista previa del siguiente caso
+   ================================================================== */
+@media(min-width:1001px){
+  .cs-hero{padding-top:clamp(48px,5vw,80px);padding-bottom:40px}
+  .cs-hero h1{font-size:clamp(72px,9.4vw,160px)}
+  /* pieza apaisada: bajada y ficha comparten fila, así la pieza asoma en la primera pantalla */
+  .cs-hero:not(.has-art){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,72px);align-items:start}
+  .cs-hero:not(.has-art)>.cs-over,.cs-hero:not(.has-art)>h1{grid-column:1/-1}
+  .cs-hero:not(.has-art)>.cs-lead{margin-top:36px;font-size:clamp(20px,1.7vw,26px)}
+  .cs-hero:not(.has-art)>.cs-meta{margin-top:36px;padding-top:0;border-top:0}
+  .cs-hero:not(.has-art) .cs-meta dd{font-size:16px}
+  .cs-hero:not(.has-art) .cs-meta:has(>:nth-child(5)),.cs-hero:not(.has-art) .cs-meta:has(.cs-meta-wide){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-hero:not(.has-art) .cs-meta .cs-meta-wide{grid-column:1/-1}
+  /* pieza vertical o cuadrada: va al costado del título */
+  main:has(>.cs-feature.is-portrait){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  main:has(>.cs-feature.is-portrait)>*{grid-column:1/-1;min-width:0}
+  main:has(>.cs-feature.is-portrait)>.cs-hero{grid-column:1;grid-row:1;display:block;padding-right:0}
+  main:has(>.cs-feature.is-portrait)>.cs-feature{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;margin:0;padding:40px var(--gut) 40px clamp(24px,4vw,72px)}
+  main:has(>.cs-feature.is-portrait)>.cs-hero h1{font-size:clamp(64px,7.6vw,132px)}
+  main:has(>.cs-feature.is-portrait)>.cs-hero .cs-meta{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;padding-top:24px;border-top:1px solid rgba(244,242,237,.22)}
+  .cs-feature.is-portrait img{width:100%;max-height:none}
+  .cs-feature.is-portrait video{max-height:68vh;align-self:flex-start}
+  .cs-feature.is-portrait .cs-feature-note{font-size:17px}
+}
+
+/* siguiente caso con su pieza */
+.cs-nextcase{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,28vw,420px);column-gap:clamp(24px,4vw,72px);align-items:center;padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(40px,4vw,64px)}
+.cs-nextcase small{align-self:end}
+.cs-nextcase strong{align-self:start;font-size:clamp(44px,7vw,112px)}
+.cs-nextcase img{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:50% 30%;border-radius:var(--r);background:#14112a;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.cs-nextcase:hover img{transform:scale(1.03)}
+@media(max-width:680px){
+  .cs-nextcase{grid-template-columns:minmax(0,1fr)}
+  .cs-nextcase img{grid-column:1;grid-row:auto;margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){.cs-nextcase img{transition:none}.cs-nextcase:hover img{transform:none}}
+
+@view-transition{navigation:auto}
+.cs-feature>:first-child{view-transition-name:km-pieza}
+.is-leaving .cs-feature>:first-child{view-transition-name:none}
+.cs-nextcase.is-going img{view-transition-name:km-pieza}
+::view-transition-group(km-pieza){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}

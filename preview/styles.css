@@ -1535,3 +1535,91 @@ html.is-lite #avatar-mount{filter:none}
 .avatar-mini{min-height:44px}
 .project-link{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin:-10px -14px -10px 0}
 .discipline-top,.discipline-top span{font-size:12px}
+
+/* ==================================================================
+   v135 — titulares legibles, proyectos más compactos y proceso a la vista
+   ================================================================== */
+/* interletrado que ya se había afinado en interaction-preview: las letras se tocan pero no se pisan */
+.hero-giant,.hero-giant span:last-child{letter-spacing:-.058em}
+.works-heading h2,.about-heading h2{letter-spacing:-.068em}
+.discipline-main h3{letter-spacing:-.058em}
+.services h2{letter-spacing:-.055em}
+.journey-steps h3{letter-spacing:-.06em}
+.footer-email{letter-spacing:-.072em;font-size:min(18.4vw,300px)}
+/* con más aire entre letras, los nombres se escalan para entrar completos; en la portada se siguen abriendo al deslizar */
+@media(min-width:681px){.hero-giant span:last-child{font-size:.535em;margin-right:0;margin-left:0;margin-top:.2em}}
+@media(max-width:680px){.footer-email{font-size:15.6vw;letter-spacing:-.06em}.services h2{font-size:19vw}}
+@media(max-width:379px){.hero-giant{font-size:29vw}}
+
+/* disciplinas: título, rubros y bajada en una sola banda, para llegar antes a las piezas */
+@media(min-width:861px){
+  .discipline{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);grid-template-rows:1fr auto;column-gap:40px;border-top:1px solid rgba(35,31,70,.42);border-bottom:0;margin-top:clamp(64px,7vw,104px);padding:24px 0 0}
+  .discipline-main{grid-column:1;grid-row:1/3;padding:0;min-height:0!important;display:block}
+  .discipline-top{grid-column:2;grid-row:1;border:0;padding:4px 0 0;align-items:flex-start}
+  .discipline-bottom,.discipline-motion .discipline-bottom{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:16px;border:0;padding:24px 0 0}
+  .discipline-main h3{font-size:clamp(72px,10.4vw,168px);line-height:.84}
+  .project-shelf{padding-top:40px}
+}
+
+/* rayos X: boceto sobre la pieza final */
+.project-sketch,.project-xray{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.project-sketch{z-index:1;object-fit:cover;background:#fff;clip-path:circle(0 at 100% 0);transition:clip-path .36s steps(6)}
+.project-xray{z-index:2}
+.project-visual.is-boceto .project-sketch{clip-path:circle(150% at 100% 0)}
+.project-toggle{position:absolute;right:14px;top:14px;z-index:4;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--plum);color:var(--acid);font:500 12px var(--mono);letter-spacing:.06em;cursor:pointer}
+.project-toggle:hover{background:var(--acid);color:var(--plum)}
+.project-toggle:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.project-sketch{transition:none}}
+
+@media(max-width:680px){.project-toggle{min-height:36px;padding:0 12px;letter-spacing:.02em}.project-toggle::before{content:"";position:absolute;inset:-4px}}
+@media(max-width:760px){.project-item[style*="9/16"] .project-toggle{right:calc((100% - min(100%,78svh * 9 / 16)) / 2 + 14px)}}
+
+/* reel */
+.reel-frame{position:relative}
+.reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;padding:0 32px;border:0;border-radius:999px;background:var(--acid);color:var(--plum);font:700 clamp(18px,1.8vw,26px) var(--display,"Space Grotesk",sans-serif);letter-spacing:-.02em;white-space:nowrap;cursor:pointer}
+.reel-play[hidden]{display:none}
+.reel-play:hover{background:var(--paper)}
+.reel-play:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
+
+/* Sobre mí: nombre arriba a la izquierda, áreas y herramientas debajo; el texto ocupa la derecha */
+@media(min-width:1001px){
+  .about-section{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(88px,9vw,136px);min-height:0}
+  .about-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto auto auto 1fr;gap:0 7vw;align-items:start;padding:clamp(48px,5vw,72px) 0 0}
+  .about-heading{grid-column:1;grid-row:1/3}
+  .about-heading h2{font-size:clamp(92px,9.7vw,164px);line-height:.82}
+  .about-text{display:contents}
+  .about-lead{grid-column:2;grid-row:1;margin:0}
+  .about-text>p:not(.about-lead){grid-column:2;grid-row:2;margin-top:32px;font-size:17px;line-height:1.6}
+  .about-link{grid-column:2;grid-row:3;justify-self:start;margin-top:32px}
+  .about-tags{grid-column:1;grid-row:3;align-self:end}
+  .about-tools{grid-column:1;grid-row:4}
+}
+
+/* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
+.services-list{display:block;border-bottom:1px solid rgba(244,242,237,.22)}
+.services-list li{position:relative;display:grid;grid-template-columns:48px minmax(0,1.1fr) minmax(0,1fr) clamp(180px,17vw,250px);gap:clamp(16px,3vw,48px);align-items:center;min-height:0;padding:clamp(20px,2vw,32px) 0;border:0;border-top:1px solid rgba(244,242,237,.22);border-radius:0}
+.services-list h3{margin:0;font-size:clamp(32px,3.7vw,60px);line-height:.98;letter-spacing:-.045em}
+.services-list p{max-width:42ch;font-size:17px}
+.services-case{display:block;color:var(--paper);text-decoration:none}
+.services-case::after{content:"";position:absolute;inset:0}
+.services-case img{display:block;width:100%;height:auto;aspect-ratio:5/3;object-fit:cover;border-radius:16px;background:#14112A}
+.services-case span{display:block;margin-top:8px;font:500 12px var(--mono);letter-spacing:.04em}
+.services-list li:hover h3,.services-list li:focus-within h3{color:var(--acid)}
+.services-case:hover span{text-decoration:underline;text-underline-offset:4px}
+.services-case:focus-visible{outline:none}
+.services-case:focus-visible::after{outline:2px solid var(--acid);outline-offset:4px;border-radius:4px}
+@media(max-width:860px){
+  .services-list li{grid-template-columns:32px minmax(0,1fr) 112px;gap:12px 14px;align-items:start;padding:24px 0}
+  .services-list h3{grid-column:2;font-size:clamp(28px,7.6vw,44px)}
+  .services-list p{grid-column:2/4;grid-row:2;font-size:16px}
+  .services-list b{padding-top:8px}
+  .services-case{grid-column:3;grid-row:1}
+  .services-case span{font-size:12px;line-height:1.3}
+}
+
+/* de la tarjeta al caso */
+@view-transition{navigation:auto}
+.is-leaving{view-transition-name:km-pieza}
+::view-transition-group(km-pieza){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
