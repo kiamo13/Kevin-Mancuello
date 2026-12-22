@@ -82,18 +82,39 @@ const POSES=[
  ['p2','p1','rest',0,'',0,2],
  ['u2','u1','back',-14,'downB',14,-2]];
 const STAND=['stN','stF','rest',0,'',0,0];
-const leg=(k,far)=>{const l=LEGS[k];return far
- ?pc(l.u,C.coralD)+pc(l.h,'#B4300F')+pc(l.l,'#DED8D0')+pc(l.j,C.jeansD)
- :pc(l.u,C.coral)+pc(l.h,'#DC3818')+pc(l.l,C.paper)+pc(l.j,C.jeans)+pc(l.f,C.jeansD)};
-const arm=(k,far,r,age)=>{if(!k)return '';const a=ARMS[k],cloth=(far?['#A99CD0','#371A9A','#A8300F']:[C.paperD,C.violetD,C.coralD])[age];
- return `<g transform="rotate(${r} -15.7 -154)">${pc(a.k,far?C.skinB:C.skin)}${pc(a.l,far?'#C45F42':C.skinD)}${pc(age===2?a.c:a.s,cloth)}</g>`};
+/* vestuario: una muda por hito (data-ropa). Cambia la prenda de arriba y a veces el pantalón; el jean y las zapatillas coral lo mantienen reconocible.
+   top, sleeve, sleeveB: colores de torso, manga y manga de atrás · long: manga larga y torso de buzo · pants: [adelante, pliegues y atrás] · extra: detalles, recortados al torso */
+const JEANS=[C.jeans,C.jeansD];
+const NECK=(c)=>pc(TORSO.n,c);
+const COLLAR=(c)=>pc('M-31.4,-198.6L-22.5,-208.1 25,-176.7 30.2,-161 14.2,-150.5 -13.6,-180.7Z',c);
+const RIB=(c)=>`<path d="M-80,14.5H90V50H-80Z" fill="${c}"/>`;
+const OUTFITS={
+ estudio:{top:C.paper,sleeve:C.paperD,sleeveB:'#A99CD0',bag:true},
+ editorial:{top:C.violet,sleeve:C.violetD,sleeveB:'#371A9A',extra:()=>NECK(C.paper)},
+ packaging:{top:C.paperD,sleeve:'#B7ABDD',sleeveB:'#8D7FC0',over:()=>COLLAR(C.paper)},
+ taller:{top:C.paper,sleeve:C.coral,sleeveB:'#B93615',extra:()=>NECK(C.coral)},
+ independiente:{long:true,top:C.violet,sleeve:C.violetD,sleeveB:'#371A9A',pants:[C.paperD,'#A99CD0'],
+  extra:()=>pc('M15.1,-35.5L41.3,-50.9 87.5,-50.9 87.5,1.5 15.1,1.5Z',C.violetD)+RIB(C.violetD),
+  over:()=>pc('M-19.7,-205.3C-32.7,-212.7 -52.4,-209 -59.2,-193C-64.1,-180.7 -57.3,-167.7 -43.2,-166.5C-23.4,-165.3 1.2,-169.6 26.5,-163.4L25,-176.7Z',C.violetD)},
+ campana:{top:C.lime,sleeve:'#6FD600',sleeveB:'#4E9A00',extra:()=>NECK('#6FD600')},
+ campera:{long:true,top:C.paperD,sleeve:'#B7ABDD',sleeveB:'#8D7FC0',
+  extra:()=>pc('M19.7,-181.9C30.5,-132.6 38.2,-98.7 47.5,-61.7C53.6,-30.9 54.2,3 53,46.2L99.9,46.2 99.9,-181.9Z',C.paper)+limb('M19.7,-181.9C30.5,-132.6 38.2,-98.7 47.5,-61.7C53.6,-30.9 54.2,3 53,46.2','#8D7FC0',5)+RIB('#B7ABDD'),
+  over:()=>COLLAR('#B7ABDD')},
+ rayas:{top:C.paper,sleeve:C.violetD,sleeveB:'#371A9A',extra:()=>pc(TORSO.s,C.violet)+NECK(C.violetD)},
+ buzo:{long:true,top:C.coral,sleeve:C.coralD,sleeveB:'#A8300F'}};
+const leg=(k,far,[near,dark])=>{const l=LEGS[k];return far
+ ?pc(l.u,C.coralD)+pc(l.h,'#B4300F')+pc(l.l,'#DED8D0')+pc(l.j,dark)
+ :pc(l.u,C.coral)+pc(l.h,'#DC3818')+pc(l.l,C.paper)+pc(l.j,near)+pc(l.f,dark)};
+const arm=(k,far,r,o)=>{if(!k)return '';const a=ARMS[k];
+ return `<g transform="rotate(${r} -15.7 -154)">${pc(a.k,far?C.skinB:C.skin)}${pc(a.l,far?'#C45F42':C.skinD)}${pc(o.long?a.c:a.s,far?o.sleeveB:o.sleeve)}</g>`};
 /* age: 0 estudiante, sin barba y con mochila · 1 hoy · 2 más adelante, con canas y anteojos */
-function svgWalker(age,[near,far,aN,rN,aF,rF,y]){
- const h=HEADS[age],t=TORSO,up=g=>`<g transform="translate(0 ${y})">${g}</g>`;
+function svgWalker(age,ropa,[near,far,aN,rN,aF,rF,y]){
+ const h=HEADS[age],t=TORSO,o=OUTFITS[ropa],pants=o.pants||JEANS,body=o.long?t.o:t.b,up=g=>`<g transform="translate(0 ${y})">${g}</g>`;
  const head=pc(h.f,C.skin)+pc(h.d,C.skinD)+pc(h.h,age===2?'#CFC9DD':C.hair)+pc(h.w,'#fff')+pc(h.e,C.ink)+pc(h.b,'#9A90B8')+pc(h.g,C.violet);
- const torso=[()=>pc(t.p,C.violet)+pc(t.q,C.violetD)+pc(t.b,C.paper)+limb('M-57.3,-162.5C-48,-180.4 -32.7,-186 -18.8,-186 7.4,-186 20.7,-163.4 20.7,-138.8 20.7,-104.9 -4.9,-64.8 -60.4,-54',C.violetD,11),
-  ()=>pc(t.b,C.paper)+pc(t.s,C.violet)+pc(t.n,C.violetD),()=>pc(t.o,C.coral)][age]();
- return leg(far,true)+up(arm(aF,true,rF,age))+leg(near,false)+up(head+torso+arm(aN,false,rN,age));
+ const torso=(o.bag?pc(t.p,C.violet)+pc(t.q,C.violetD):'')+pc(body,o.top)
+  +(o.extra?`<clipPath id="wk-torso"><path d="${body}"/></clipPath><g clip-path="url(#wk-torso)">${o.extra()}</g>`:'')+(o.over?o.over():'')
+  +(o.bag?limb('M-57.3,-162.5C-48,-180.4 -32.7,-186 -18.8,-186 7.4,-186 20.7,-163.4 20.7,-138.8 20.7,-104.9 -4.9,-64.8 -60.4,-54',C.violetD,11):'');
+ return leg(far,true,pants)+up(arm(aF,true,rF,o))+leg(near,false,pants)+up(head+torso+arm(aN,false,rN,o));
 }
 
 const NS='http://www.w3.org/2000/svg';
@@ -223,8 +244,8 @@ function sceneBtn(S){                               // la mano oprime el botón 
   // el paso sigue a lo que avanza, así los pies no patinan; en pantallas angostas, un ciclo cada 600 px de scroll como mucho
   const cycles=Math.max(track/(STRIDE*walker.offsetHeight/697),run/600);
   const ph=p*cycles%1*STRIDE;let k=0;while(k<8&&ph>=PHASE[k])k++;k%=8;
-  const key=age+(reduced?'s':'p'+k);
-  if(key!==drawn){drawn=key;wk.innerHTML=svgWalker(age,reduced?STAND:POSES[k]);}
+  const ropa=steps[i].dataset.ropa||'rayas',key=ropa+age+(reduced?'s':'p'+k);
+  if(key!==drawn){drawn=key;wk.innerHTML=svgWalker(age,ropa,reduced?STAND:POSES[k]);}
  };
  const req=()=>{if(!raf)raf=requestAnimationFrame(update)};
  window.addEventListener('scroll',req,{passive:true});
