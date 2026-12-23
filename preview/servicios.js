@@ -34,9 +34,10 @@
     const r=paso.getBoundingClientRect();
     if(r.top>innerHeight||r.bottom<0)return;
     const p=tope(-r.top/(r.height-innerHeight))*3.999,n=Math.floor(p),q=p-n;
-    if(n!==activo){activo=n;items.forEach((li,i)=>li.classList.toggle('is-on',i===n))}
     // el mundo siguiente sube sobre el anterior en el último tramo de cada paso
     const sube=n<3?suave(tope((q-.86)/.14)):0;
+    const visto=n+(sube>.5?1:0);
+    if(visto!==activo){activo=visto;items.forEach((li,i)=>li.classList.toggle('is-on',i===visto))}
     mundos.forEach((m,i)=>{
       const k=i<=n?1:i===n+1?sube:0;
       m.style.visibility=k?'visible':'hidden';
