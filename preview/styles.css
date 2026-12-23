@@ -1851,3 +1851,4 @@ html.is-lite #avatar-mount{filter:none}
 .borde-luz path{transition:fill .6s ease}
 .cursor-luz .about-section{background-color:#37208F}
 .cursor-luz .borde-luz path{fill:#37208F}
+.about-estela{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}

@@ -612,7 +612,7 @@
     if(!luz.zona)return false;
     if(luz.meta){
       const r=luz.zona.el.getBoundingClientRect();
-      if(fluidTarget.y<r.top-(luz.zona.borde?luz.zona.borde.reposo:0)||fluidTarget.y>r.bottom)luzMeta(false);
+      if(fluidTarget.y<r.top+8||fluidTarget.y>r.bottom)luzMeta(false);
     }
     luz.k+=(luz.meta-luz.k)*(1-Math.pow(luz.meta?.8:.86,dt));
     if(Math.abs(luz.meta-luz.k)<.01)luz.k=luz.meta;
@@ -723,6 +723,19 @@
     const w=Math.min(src.width,Math.ceil((fluidBox.x1+60)*e))-x,h=Math.min(src.height,Math.ceil((fluidBox.y1+60)*e))-y;
     if(w>0&&h>0)negCtx.drawImage(src,x,y,w,h,x,y,w,h);
   }
+  // la estela se copia a un lienzo dentro de Sobre mí, por detrás del retrato y de las letras: ilumina sin tapar
+  const luzCanvas=document.createElement('canvas');luzCanvas.className='about-estela';luzCanvas.setAttribute('aria-hidden','true');
+  const luzCtx=luzCanvas.getContext('2d');let luzOn=false;
+  if(luz.zona&&fluidGL)luz.zona.el.prepend(luzCanvas);
+  function pintarLuz(src){
+    if(luzOn)luzCtx.clearRect(0,0,luzCanvas.width,luzCanvas.height);
+    luzOn=!!src;if(!src)return;
+    if(luzCanvas.width!==src.width||luzCanvas.height!==src.height){luzCanvas.width=src.width;luzCanvas.height=src.height;luzCanvas.style.width=window.innerWidth+'px';luzCanvas.style.height=window.innerHeight+'px';}
+    const z=luz.zona.el.getBoundingClientRect();luzCanvas.style.transform='translate('+(-z.left)+'px,'+(-z.top)+'px)';
+    const e=src.width/window.innerWidth,c=luz.caja,x=Math.max(0,Math.floor(c[0]*e)),y=Math.max(0,Math.floor(c[1]*e));
+    const w=Math.min(src.width,Math.ceil(c[2]*e))-x,h=Math.min(src.height,Math.ceil(c[3]*e))-y;
+    if(w>0&&h>0)luzCtx.drawImage(src,x,y,w,h,x,y,w,h);
+  }
   let fluidOnSketch=false;
   // el enlace de la tarjeta cubre la pieza, así que la zona del boceto se busca por posición
   function sketchZoneAt(x,y){
@@ -753,22 +766,26 @@ void main(){
   float k=smoothstep(.26,.34,a);
   if(mascara>1.5){gl_FragColor=vec4(k);return;}
   if(a<.12&&luzk<=0.){gl_FragColor=vec4(0.);return;}
-  vec2 p=uv*win;vec4 l=vec4(0.);
+  vec2 p=uv*win;vec4 l=vec4(0.);float techo=0.;
   for(int i=0;i<${FLUID_MAX};i++){if(i>=num)break;vec4 r=zr[i];vec2 q=p;
     if(zb[i].y>=0.)q.y+=min(1.,max(0.,1.-(p.y-r.y-60.)/200.))*(texture2D(bt,vec2((p.x-r.x)/(r.z-r.x)*63./64.+.5/64.,(zb[i].y+.5)/4.)).r*200.-50.);
     vec2 h=(r.zw-r.xy)*.5;vec2 e=abs(q-(r.xy+r.zw)*.5)-h;float o=q.y<(r.y+r.w)*.5||zl[i].a>3.5?zb[i].x:0.;e+=o;
-    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));}
+    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));if(c>.5)techo=r.y+zb[i].x;}
   bool neg=l.a>2.5&&l.a<3.5;
-  if(mascara>.5){gl_FragColor=vec4(neg?k:0.);return;}
+  if(mascara>.75){gl_FragColor=vec4(neg?k:0.);return;}
+  if(mascara>.25&&l.a!=2.){gl_FragColor=vec4(0.);return;}
   if(l.a>2.5){gl_FragColor=vec4(0.);return;}
   if(l.a>1.5){
-    // luz: el violeta que ilumina el retrato, sin núcleo duro; se suma a lo que hay debajo
+    // delante de todo queda solo un punto suave que hace de puntero
+    if(mascara<.25){float m=length(p-lp[0].xy);gl_FragColor=vec4(.80,.68,1.,1.)*exp(-m*m/26.)*.85*luzk;return;}
+    // luz: el violeta que ilumina el retrato, sin núcleo duro. Va en un lienzo detrás del retrato y del texto
     if(p.x<lc.x||p.y<lc.y||p.x>lc.z||p.y>lc.w){gl_FragColor=vec4(0.);return;}
     float n=0.,g=0.;
     for(int i=0;i<${LUZ_N-1};i++){vec3 A=lp[i],B=lp[i+1];vec2 ab=B.xy-A.xy,ap=p-A.xy;float h=clamp(dot(ap,ab)/max(dot(ab,ab),.001),0.,1.);
       float d=length(ap-ab*h),w=mix(A.z,B.z,h),s=8.+18.*w;
       n=max(n,w*exp(-d*d/(2.*s*s)));g=max(g,w*(exp(-d*d/(2.*pow(26.+44.*w,2.)))*.5+exp(-d/(40.+70.*w))*.4)*(1.-smoothstep(110.,270.,d)));}
-    gl_FragColor=vec4((vec3(.24,.27,.30)*n+vec3(.40,.20,.92)*g)*luzk,0.);return;
+    vec3 c=(vec3(.24,.27,.30)*n+vec3(.40,.20,.92)*g)*luzk*smoothstep(-6.,60.,p.y-techo),fondo=vec3(.216,.125,.561);
+    vec3 q=c/(1.-fondo);float al=min(1.,max(q.r,max(q.g,q.b)));gl_FragColor=vec4(min(c+fondo*al,vec3(al)),al);return;
   }
   k=max(0.,k-smoothstep(.42,.5,a));
   gl_FragColor=vec4(l.rgb*k,k);
@@ -808,7 +825,7 @@ void main(){
     const gl=fluidGL;
     gl.viewport(0,0,fluidCanvas.width,fluidCanvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    if((!any&&!luz.k)||!glProg){pintarNegativo(null);composeFaceRaster();composeSketches();return;}
+    if((!any&&!luz.k)||!glProg){pintarNegativo(null);pintarLuz(null);composeFaceRaster();composeSketches();return;}
     const R=(gKer.length-1)>>1,n=GW*GH;
     for(let id=0;id<n;id++){const v=gD[id];gBA[id]=v>1?1:v;}
     for(let j=0;j<GH;j++){const row=j*GW;for(let i=0;i<GW;i++){let acc=0;for(let k=-R;k<=R;k++){const x=i+k;acc+=gKer[k+R]*gBA[row+(x<0?0:x>=GW?GW-1:x)];}gBB[row+i]=acc;}}
@@ -824,6 +841,7 @@ void main(){
     if(any&&(fieldNearAvatar()||sketchLayers.some(s=>sketchNear(s)))){gl.uniform1f(glU.mascara,2);gl.drawArrays(gl.TRIANGLES,0,3);}
     composeFaceRaster();composeSketches();
     if(any&&hayNegativo()){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,1);gl.drawArrays(gl.TRIANGLES,0,3);pintarNegativo(fluidCanvas);}else pintarNegativo(null);
+    if(luz.k>0){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,.5);gl.drawArrays(gl.TRIANGLES,0,3);pintarLuz(fluidCanvas);}else pintarLuz(null);
     gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,0);gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
@@ -868,7 +886,7 @@ void main(){
     const pointerNow=performance.now();
     if(pointerNow-fluidModeAt>100){fluidModeAt=pointerNow;fluidOnSketch=sketchZoneAt(x,y);}
     if(luz.zona){
-      const r=luz.zona.el.getBoundingClientRect(),en=y>r.top-(luz.zona.borde?luz.zona.borde.reposo:0)&&y<r.bottom;
+      const r=luz.zona.el.getBoundingClientRect(),en=y>r.top+8&&y<r.bottom;
       if(en&&luz.k<.02){luz.x=x;luz.y=y;luz.hist.length=0;}
       if(en!==!!luz.meta)luzMeta(en);
     }
