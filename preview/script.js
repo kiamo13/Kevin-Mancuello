@@ -601,7 +601,7 @@
       const r=f.el.getBoundingClientRect(),alto=f.borde?f.borde.reposo:0;
       if(r.bottom<=Math.max(y0,0)||r.top-160>=Math.min(y1,window.innerHeight))continue;
       const p=f.z.tipo===5&&!f.borde;   // Ilustración: la franja del pincel va de lado a lado
-      zRect.set([p?-60:r.left,r.top-alto-(p&&f.el.matches('.discipline')?FRANJA:0),p?window.innerWidth+60:r.right,r.bottom+(f.z.tipo===4?0:p?200:60)],zCount*4);
+      zRect.set([p?-60:r.left,r.top-alto+(f.borde&&f.z.tipo===5?2.5:0)-(p&&f.el.matches('.discipline')?FRANJA:0),p?window.innerWidth+60:r.right,r.bottom+(f.z.tipo===4?0:p?200:60)],zCount*4);
       zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo===2&&fluidCoarse?0:f.z.tipo],zCount*4);
       zBorde.set([f.r,f.borde?f.borde.fila:-1],zCount*2);
       zCount++;
@@ -651,7 +651,7 @@
       f.el.before(caja);f.el.classList.add('con-borde');
       f.borde={f,fila,caja,svg:caja.firstChild,path:caja.querySelector('path'),reposo:f.r,y:new Float32Array(BN),v:new Float32Array(BN),vivo:true};
       f.borde.path.setAttribute('fill','rgb('+getComputedStyle(f.el).backgroundColor.match(/[\d.]+/g).slice(0,3).join(',')+')');
-      bordes.push(f.borde);
+      bordes.push(f.borde);f.el.kmBorde=f.borde;   // piscina.js pinta hasta esta misma curva
     });
   }
   let bordeRaf=0,bordeUlt=0,scrollUlt=window.scrollY,envion=0,puntero=null;

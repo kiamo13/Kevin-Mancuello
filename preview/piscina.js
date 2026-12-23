@@ -1,5 +1,5 @@
 // Cierre: una piscina de pintura verde y espesa, vista desde arriba. HABLEMOS flota acostado sobre la superficie: el volumen es del líquido y las
-// letras quedan lisas. El cursor (o el dedo) abre un surco que se cierra despacio y arrastra las letras, que se corren y giran enteras.
+// letras quedan lisas. La pintura llega hasta el borde líquido de la sección (script.js), que se mueve. El cursor (o el dedo) abre un surco que se cierra despacio y arrastra las letras, que se corren y giran enteras.
 // Se calcula en dos pasadas: la altura de la pintura, en chico, y la luz sobre ella, en grande.
 // Sin WebGL2 quedan el fondo plano y el texto de siempre; con movimiento reducido, un cuadro quieto.
 (()=>{
@@ -8,7 +8,7 @@
   // con el mouse o el dedo el foco se suelta: si no, el recuadro aparece al volver de WhatsApp
   palabra.addEventListener('click',e=>{if(e.detail)palabra.blur();});
   const lienzo=document.createElement('canvas');lienzo.className='piscina';lienzo.setAttribute('aria-hidden','true');
-  const gl=lienzo.getContext('webgl2',{alpha:false,antialias:false});
+  const gl=lienzo.getContext('webgl2',{alpha:true,antialias:false});
   if(!gl)return;
   const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches,L=12;
   const VERT='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -49,14 +49,25 @@ void main(){
 }`;
   const FRAG=COMUN+`
 float H(vec2 p){return suave(altura,p/tam).r;}
+// el borde de arriba: la misma cuerda de 41 puntos que mueve script.js, suavizada, con las esquinas redondeadas
+uniform float orilla[41],alza,radio;
+float sube(float x){float q=clamp(x/tam.x*40.,0.,40.),i=floor(q+.5),f=q-i;int k=int(i);
+  return .5*(.5-f)*(.5-f)*orilla[max(k-1,0)]+(.75-f*f)*orilla[k]+.5*(.5+f)*(.5+f)*orilla[min(k+1,40)];}
 void main(){
   vec2 p=vec2(gl_FragCoord.x,tam.y*esc-gl_FragCoord.y)/esc;
+  float tapa=1.,filo=0.;vec2 fuera=vec2(0.,-1.);
+  if(alza>0.){
+    float y=p.y-alza+radio+sube(p.x);vec2 c=vec2(abs(p.x-tam.x*.5)-tam.x*.5+radio,radio-y);
+    float d=y;if(c.x>0.&&c.y>0.){d=radio-length(c);fuera=vec2(sign(p.x-tam.x*.5)*c.x,-c.y)/length(c);}
+    if(d<-3.){sale=vec4(0.);return;}
+    tapa=clamp(.5+d*esc,0.,1.);filo=1.-clamp(d/min(ola*.13,radio),0.,1.);filo*=filo*max(-fuera.y,0.);
+  }
   float k=ola*.012;vec2 u=vec2(k,0.);vec4 hm=suave(altura,p/tam);float h=hm.x,calma=mix(.36,1.,hm.y);
   vec2 g=vec2(H(p+u)-H(p-u),H(p+u.yx)-H(p-u.yx))/(2.*k/ola);
-  vec3 n=normalize(vec3(-g*1.5*calma,1.)),l=normalize(vec3(-.55,-.72,.62)),v=vec3(0.,0.,1.);
+  vec3 n=normalize(vec3(-g*1.5*calma*(1.-filo)+fuera*filo*.6,1.)),l=normalize(vec3(-.55,-.72,.62)),v=vec3(0.,0.,1.);
   float lum=dot(n,l)-l.z,sombra=hm.z,cerca=hm.w;           // lum: 0 en lo llano, más en la cara que mira a la luz
   vec3 hondo=vec3(.09,.40,.0),medio=vec3(.32,.80,.0),lima=vec3(.518,1.,0.),claro=vec3(.74,1.,.30);
-  float x=lum*1.35+.64+h*.6;
+  float x=lum*1.35+.64+h*.6*(1.-filo);x=mix(.68+(x-.68)*.4,x,hm.y); // detrás de los textos chicos no se oscurece
   vec3 c=mix(hondo,medio,smoothstep(-.35,.36,x));c=mix(c,lima,smoothstep(.32,.64,x));c=mix(c,claro,smoothstep(.76,1.2,x)*.8);
   c=mix(c,vec3(.11,.40,0.),.80*smoothstep(.08,.85,sombra));
   // brillo: una ventana de luz reflejada, chica y de borde definido
@@ -70,7 +81,7 @@ void main(){
   c=mix(c,vec3(.93,1.,.74),smoothstep(.9925-be,.9925+be,e)*limpio);
   vec4 a=texture(letras,llega(p,0)),b=texture(letras,llega(p,1));
   c=mix(c,vec3(.137,.122,.275),max(a.r,b.b));c=mix(c,vec3(.431,.247,1.),mix(a.g,b.g,flecha));
-  sale=vec4(c,1.);
+  sale=vec4(c*tapa,tapa);
 }`;
   const armar=frag=>{
     const g=gl.createProgram();gl.bindAttribLocation(g,0,'a');
@@ -85,6 +96,7 @@ void main(){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   const U={},V={},NOM=['letras','altura','lejos','tam','esc','t','em','ola','flecha','borde','letra','mueve','chico','surco'];for(const n of NOM){U[n]=gl.getUniformLocation(prog,n);V[n]=gl.getUniformLocation(relieve,n);}
+  const P={};for(const n of ['orilla','alza','radio'])P[n]=gl.getUniformLocation(prog,n);
   const ambos=f=>{gl.useProgram(relieve);f(V);gl.useProgram(prog);f(U);};
   gl.useProgram(prog);
   [0,1,2,3].forEach(i=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
@@ -93,9 +105,13 @@ void main(){
 
   const aparte=gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float')?gl.createFramebuffer():null;
 
-  let W=0,H=0,esc=1,tope=2,em=100,ola=170,cajas=[],listo=false,X=0,Y=0,A=0,B=0,h,v;
+  let W=0,H=0,esc=1,tope=2,em=100,ola=170,S=0,cajas=[],listo=false,X=0,Y=0,A=0,B=0,h,v;
+  // el lienzo sube S píxeles por encima del pie, para llegar al borde aunque el cursor lo estire
+  const marco=()=>{const r=pie.getBoundingClientRect();return {left:r.left,top:r.top-S,width:r.width,height:r.height+S};};
+  const cuerda=pie.kmBorde,plano=new Float32Array(41);
   function medir(){
-    const caja=pie.getBoundingClientRect();
+    if(cuerda){S=Math.ceil(cuerda.reposo)+132;lienzo.style.top=-S+'px';lienzo.style.height='calc(100% + '+S+'px)';gl.uniform1f(P.alza,S);gl.uniform1f(P.radio,cuerda.reposo);}
+    const caja=marco();
     W=Math.round(caja.width);H=Math.round(caja.height);
     esc=Math.min(tope,devicePixelRatio||1,Math.sqrt(3.4e6/(W*H)));
     lienzo.width=Math.round(W*esc);lienzo.height=Math.round(H*esc);gl.viewport(0,0,lienzo.width,lienzo.height);
@@ -135,7 +151,7 @@ void main(){
     const borde=em*.5,A=W+2*borde,B=H+2*borde,e=Math.max(A,B)/360,a=Math.round(A/e),b=Math.round(B/e),n=a*b,c=document.createElement('canvas');c.width=a;c.height=b;
     const x=c.getContext('2d',{willReadFrequently:true});x.scale(a/A,b/B);x.translate(borde,borde);x.drawImage(m,0,0,W,H);
     if(o){x.fillStyle='#f00';x.beginPath();x.arc(o,yo,em*.22,0,7);x.fill();}
-    const caja=pie.getBoundingClientRect();x.fillStyle='#0f0';
+    const caja=marco();x.fillStyle='#0f0';
     pie.querySelectorAll('.footer-available,.footer-links,.footer-copyright').forEach(k=>{const r=k.getBoundingClientRect();x.fillRect(r.left-caja.left-4,r.top-caja.top-2,r.width+8,r.height+4);});
     const q=x.getImageData(0,0,a,b).data,D=Math.SQRT2;
     const [d,f]=[i=>q[i*4]+q[i*4+2]>110,i=>q[i*4+1]>110].map((hay,cual)=>{
@@ -195,7 +211,7 @@ void main(){
       gl.uniform2f(V.chico,X,Y);gl.uniform1f(V.t,t);gl.uniform3fv(V.mueve,mueve);gl.drawArrays(gl.TRIANGLES,0,3);
       gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,q);gl.viewport(0,0,lienzo.width,lienzo.height);gl.useProgram(prog);
     }
-    gl.uniform3fv(U.mueve,mueve);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform1fv(P.orilla,cuerda?cuerda.y:plano);gl.uniform3fv(U.mueve,mueve);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
   let raf=0,ult=0,resto=0,visible=false,tiempo=20,lentos=0;
@@ -211,8 +227,8 @@ void main(){
   }
   const mover=(x,y)=>{
     if(!visible||!listo)return;
-    const r=pie.getBoundingClientRect(),a={x:x-r.left,y:y-r.top};
-    if(a.y<0)return;
+    const r=marco(),a={x:x-r.left,y:y-r.top};
+    if(cuerda?a.y<S-cuerda.reposo-ola*.5:a.y<0)return;   // el surco entra y sale cruzando el borde
     if(!meta||Math.hypot(a.x-cur.x,a.y-cur.y)>ola*2.5)cur={x:a.x,y:a.y,vx:0,vy:0};
     meta=a;
   };
@@ -221,8 +237,8 @@ void main(){
     addEventListener('pointermove',e=>{if(e.pointerType!=='touch')mover(e.clientX,e.clientY)},{passive:true});
     addEventListener('touchmove',e=>mover(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
     pie.addEventListener('pointerdown',e=>{mover(e.clientX,e.clientY);if(meta&&listo)hundir(meta.x,meta.y,.16);});
-    new ResizeObserver(()=>{const r=pie.getBoundingClientRect();if(Math.round(r.width)!==W||Math.round(r.height)!==H){medir();pintar(tiempo);}}).observe(pie);
-    new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;if(visible&&!raf){ult=0;raf=requestAnimationFrame(cuadro);}},{rootMargin:'80px'}).observe(pie);
+    new ResizeObserver(()=>{const r=marco();if(Math.round(r.width)!==W||Math.round(r.height)!==H){medir();pintar(tiempo);}}).observe(pie);
+    new IntersectionObserver(e=>{visible=e[e.length-1].isIntersecting;if(visible&&!raf){ult=0;raf=requestAnimationFrame(cuadro);}},{rootMargin:'200px'}).observe(pie);
   }
   lienzo.addEventListener('webglcontextlost',()=>{visible=false;pie.classList.remove('con-piscina');lienzo.remove();});
   document.fonts.load('400 100px "Boldonse KM"').then(()=>{pie.prepend(lienzo);pie.classList.add('con-piscina');medir();pintar(tiempo);vivir();});
