@@ -1,4 +1,4 @@
-// Apertura: la cabeza cae desde arriba, se vuelca y vuelve a su eje. Con el golpe salpica pintura plana y las letras del nombre
+// Apertura: la cabeza cae desde arriba, se vuelca y vuelve a su eje. Con el golpe, las letras del nombre
 // salen enteras de atrás de la cabeza, una por una. Con movimiento reducido, o si la página abre más abajo, se ve la portada quieta.
 (()=>{
   const hero=document.querySelector('.hero'),cara=document.getElementById('avatar-stage'),nombre=hero&&hero.querySelector('.hero-giant');
@@ -10,7 +10,6 @@
   let semilla=11;const azar=()=>(semilla=semilla*16807%2147483647)/2147483647;
 
   let W=0,H=0,caja,cab,base,P=null;
-  const VIOLETA='#6E3FFF',LIMA='#84FF00',PAPEL='#F4F2ED';
   function medir(){
     caja=hero.getBoundingClientRect();W=Math.round(caja.width);H=Math.round(caja.height);
     const r=cara.querySelector('svg').getBoundingClientRect(),e=cara.getBoundingClientRect();
@@ -33,26 +32,9 @@
         P.letras.push({l,font,color:est.color,x:X,y:Y,dy:alto/2,cx:cx+(X-cx)*.06,cy:cy+(Y-cy)*.12,t:GOLPE+.01+lejos*.26+k*.045,d:.46+lejos*.25,g:(X<cx?-1:1)*(.35+.35*azar()),z:lejos+k*.01});
       });
     });
-    // la salpicadura: una mancha plana de puntas desparejas y gotas sueltas
-    P.puntas=Array.from({length:22},(_,i)=>({a:(i+(azar()-.5)*.55)/22*Math.PI*2,r:i%2?.58+.2*azar():.76+.56*azar()**1.6}));
-    P.gotas=Array.from({length:W<700?16:22},(_,i)=>{const a=-Math.PI*(.04+.92*(i+azar()*.8)/(W<700?16:22)),v=cab.w*(2.5+2.2*azar());
-      return{x:cx+Math.cos(a)*cab.w*.3,y:cy+cab.h*.1+Math.sin(a)*cab.h*.2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-H*.25,r:cab.w*(.018+.05*azar()**2),c:[VIOLETA,VIOLETA,LIMA,PAPEL][i%4]};});
-  }
-  function mancha(s){
-    const {x}=P,b=entre(GOLPE-.02,GOLPE+.13,s),v=entre(GOLPE+.2,GOLPE+.62,s);if(b<=0||v>=1)return;
-    const R=cab.w*.74*(.45+.55*(1-(1-b)**3))*(1+.05*Math.sin(b*Math.PI))*(1-v**2.2),cx=cab.x,cy=cab.y+cab.h*.52;
-    // al principio las puntas salen disparadas; al recogerse se redondea
-    const p=P.puntas.map(q=>{const l=R*(.62+(q.r-.62)*(.4+.9*b)*(1-v));return[cx+Math.cos(q.a)*l,cy+Math.sin(q.a)*l*1.08];}),n=p.length;
-    x.fillStyle=VIOLETA;x.beginPath();x.moveTo((p[n-1][0]+p[0][0])/2,(p[n-1][1]+p[0][1])/2);
-    p.forEach((a,i)=>{const o=p[(i+1)%n];x.quadraticCurveTo(a[0],a[1],(a[0]+o[0])/2,(a[1]+o[1])/2);});x.fill();
   }
   function pintar(s){
     const {x,c,esc}=P;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(c.width/W,0,0,c.height/H,0,0);
-    mancha(s);
-    const u=s-GOLPE;
-    if(u>0)for(const g of P.gotas){const G=H*5.2,X=g.x+g.vx*u,Y=g.y+g.vy*u+G*u*u*.5,vy=g.vy+G*u,e=1+Math.min(.8,Math.hypot(g.vx,vy)/W*.35);
-      r=g.r*(1-suave(entre(.42,.8,u)));
-      if(Y>H+40||r<=0)continue;x.fillStyle=g.c;x.beginPath();x.ellipse(X,Y,r*e,r/Math.sqrt(e),Math.atan2(vy,g.vx),0,7);x.fill();}
     x.textAlign='center';
     for(const q of P.orden||(P.orden=[...P.letras].sort((a,b)=>b.z-a.z))){
       const n=(s-q.t)/q.d;if(n<=0)continue;
