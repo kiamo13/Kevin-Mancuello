@@ -585,7 +585,8 @@
     luz:{linea:[35,31,70],tipo:2},
     lima:{linea:[132,255,0],tipo:0},
     indigo:{linea:[35,31,70],tipo:0},
-    boceto:{linea:[0,0,0],tipo:4}
+    boceto:{linea:[0,0,0],tipo:4},
+    pintura:{linea:[0,0,0],tipo:5} // Ilustración y cierre tienen lo suyo: pincel.js y piscina.js
   };
   const FLUID_MAX=8,LUZ_N=18;
   const fluidZones=[...document.querySelectorAll('[data-fluid],.project-visual[data-boceto]')].map(el=>({el,z:FLUID_ZONAS[el.dataset.fluid||'boceto']||FLUID_ZONAS.lima,r:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,borde:null}));
@@ -1123,6 +1124,8 @@ void main(){
   }
 
   function bindInteractions(){
+    // el menú de manos le pide a la cara que mire un punto de la pantalla
+    document.addEventListener('km:mirar',e=>trackEyes({clientX:e.detail.x,clientY:e.detail.y}));
     stage.addEventListener('click',()=>{if(!liteMode)flashSmile();});
     const supportsHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if(supportsHover){
