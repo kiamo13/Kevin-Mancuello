@@ -1,4 +1,5 @@
 // Ilustración: el cursor es un pincel. Garabatea sobre el título y la tarjeta sin boceto; en las otras dos siguen los rayos X.
+// La franja ocupa todo el ancho, desde 60 px arriba del título hasta el final de la sección: el trazo se levanta, no se corta.
 // Los trazos van por debajo de los textos, no reciben clics y se borran solos desde el principio del trazo.
 (()=>{
   const cabeza=document.querySelector('.discipline-illustration'),estante=document.getElementById('illustration-projects');
@@ -12,9 +13,10 @@
   const COLORES=['#6E3FFF','#FF5533','#84FF00'],CERDAS=11,VIDA=1700,BORRA=650,FILO=[Math.cos(-.62),Math.sin(-.62)];
   // cada cerda tiene su lugar, su grosor y el punto donde se queda sin pintura
   const cerdas=Array.from({length:CERDAS},(_,i)=>{const r=n=>{const v=Math.sin(i*n+4.7)*43758.5;return v-Math.floor(v)};return{o:(i/(CERDAS-1)-.5)*1.9+(r(12.9)-.5)*.12,g:.75+r(7.3)*.6,seco:r(3.1),fase:r(5.7)*9}});
+  const FRANJA=60;   // igual que en script.js
   let W=0,H=0,dpr=1,arriba=0,trazos=[],actual=null,raf=0,color=0,mano=null,meta=null,sucio=null,fin=0;
   function medir(){
-    const s=seccion.getBoundingClientRect(),a=cabeza.getBoundingClientRect().top-s.top,b=estante.getBoundingClientRect().bottom-s.top;
+    const s=seccion.getBoundingClientRect(),a=Math.max(0,cabeza.getBoundingClientRect().top-s.top-FRANJA-90),b=s.height;
     const w=Math.round(s.width),h=Math.round(b-a);
     if(w===W&&h===H&&a===arriba)return;
     W=w;H=h;arriba=a;dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(4e6/(W*H)));
@@ -80,21 +82,22 @@
     };
     andar();
   }
-  for(const zona of [cabeza,estante]){
-    zona.addEventListener('pointermove',e=>{
-      if(e.pointerType==='touch')return;
-      medir();const en=e.target.closest('a,button,[data-boceto]');
-      icono.classList.toggle('is-on',!en);
-      const s=seccion.getBoundingClientRect(),dx=meta?e.clientX-s.left-meta.x:0;
-      icono.style.transform=`translate(${(e.clientX-s.left).toFixed(1)}px,${(e.clientY-s.top).toFixed(1)}px) rotate(${Math.max(-16,Math.min(16,dx*.7)).toFixed(1)}deg)`;
-      icono.style.setProperty('--c',actual?actual.c:COLORES[color%3]);
-      if(solo){solo=null;actual=null;}
-      mover(e.clientX,e.clientY);
-    },{passive:true});
-    zona.addEventListener('pointerleave',()=>{icono.classList.remove('is-on');soltar();});
-    zona.addEventListener('touchmove',e=>{const t=e.touches[0];if(!solo){medir();mover(t.clientX,t.clientY);}},{passive:true});
-    zona.addEventListener('touchend',soltar,{passive:true});
-  }
+  const dentro=y=>y>cabeza.getBoundingClientRect().top-FRANJA;
+  const salir=()=>{icono.classList.remove('is-on');seccion.classList.remove('pincel-en-mano');soltar();};
+  seccion.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch')return;
+    if(!dentro(e.clientY)||e.target.closest('.motion-reel')){if(mano||icono.classList.contains('is-on'))salir();return;}
+    medir();const en=e.target.closest('a,button,[data-boceto]');
+    seccion.classList.add('pincel-en-mano');icono.classList.toggle('is-on',!en);
+    const s=seccion.getBoundingClientRect(),dx=meta?e.clientX-s.left-meta.x:0;
+    icono.style.transform=`translate(${(e.clientX-s.left).toFixed(1)}px,${(e.clientY-s.top).toFixed(1)}px) rotate(${Math.max(-16,Math.min(16,dx*.7)).toFixed(1)}deg)`;
+    icono.style.setProperty('--c',actual?actual.c:COLORES[color%3]);
+    if(solo){solo=null;actual=null;}
+    mover(e.clientX,e.clientY);
+  },{passive:true});
+  seccion.addEventListener('pointerleave',salir);
+  seccion.addEventListener('touchmove',e=>{const t=e.touches[0];if(!solo&&dentro(t.clientY)){medir();mover(t.clientX,t.clientY);}},{passive:true});
+  seccion.addEventListener('touchend',soltar,{passive:true});
   let visto=false;
   new IntersectionObserver(([e])=>{if(e.isIntersecting&&!visto){visto=true;setTimeout(garabato,250);}else if(!e.isIntersecting)visto=false;},{threshold:.9}).observe(titulo);
   addEventListener('scroll',()=>{icono.classList.remove('is-on')},{passive:true});

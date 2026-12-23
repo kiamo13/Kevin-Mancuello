@@ -586,9 +586,9 @@
     lima:{linea:[132,255,0],tipo:0},
     indigo:{linea:[35,31,70],tipo:0},
     boceto:{linea:[0,0,0],tipo:4},
-    pintura:{linea:[0,0,0],tipo:5} // Ilustración y cierre tienen lo suyo: pincel.js y piscina.js
+    pintura:{linea:[0,0,0],tipo:5} // Ilustración y cierre tienen lo suyo: pincel.js y piscina.js. El contorno se apaga de a poco al acercarse
   };
-  const FLUID_MAX=8,LUZ_N=18;
+  const FLUID_MAX=8,LUZ_N=18,FRANJA=60;
   const fluidZones=[...document.querySelectorAll('[data-fluid],.project-visual[data-boceto]')].map(el=>({el,z:FLUID_ZONAS[el.dataset.fluid||'boceto']||FLUID_ZONAS.lima,r:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,borde:null}));
   const zRect=new Float32Array(FLUID_MAX*4),zLinea=new Float32Array(FLUID_MAX*4),zBorde=new Float32Array(FLUID_MAX*2);
   let zCount=0;
@@ -600,7 +600,8 @@
       if(zCount===FLUID_MAX)break;
       const r=f.el.getBoundingClientRect(),alto=f.borde?f.borde.reposo:0;
       if(r.bottom<=Math.max(y0,0)||r.top-160>=Math.min(y1,window.innerHeight))continue;
-      zRect.set([r.left,r.top-alto,r.right,r.bottom+(f.z.tipo===4?0:60)],zCount*4);
+      const p=f.z.tipo===5&&!f.borde;   // Ilustración: la franja del pincel va de lado a lado
+      zRect.set([p?-60:r.left,r.top-alto-(p&&f.el.matches('.discipline')?FRANJA:0),p?window.innerWidth+60:r.right,r.bottom+(f.z.tipo===4?0:p?200:60)],zCount*4);
       zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo===2&&fluidCoarse?0:f.z.tipo],zCount*4);
       zBorde.set([f.r,f.borde?f.borde.fila:-1],zCount*2);
       zCount++;
@@ -767,11 +768,12 @@ void main(){
   float k=smoothstep(.26,.34,a);
   if(mascara>1.5){gl_FragColor=vec4(k);return;}
   if(a<.12&&luzk<=0.){gl_FragColor=vec4(0.);return;}
-  vec2 p=uv*win;vec4 l=vec4(0.);float techo=0.;
+  vec2 p=uv*win;vec4 l=vec4(0.);float techo=0.,cerca=1.;
   for(int i=0;i<${FLUID_MAX};i++){if(i>=num)break;vec4 r=zr[i];vec2 q=p;
     if(zb[i].y>=0.)q.y+=min(1.,max(0.,1.-(p.y-r.y-60.)/200.))*(texture2D(bt,vec2((p.x-r.x)/(r.z-r.x)*63./64.+.5/64.,(zb[i].y+.5)/4.)).r*200.-50.);
     vec2 h=(r.zw-r.xy)*.5;vec2 e=abs(q-(r.xy+r.zw)*.5)-h;float o=q.y<(r.y+r.w)*.5||zl[i].a>3.5?zb[i].x:0.;e+=o;
-    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));if(c>.5)techo=r.y+zb[i].x;}
+    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));if(c>.5)techo=r.y+zb[i].x;
+    if(zl[i].a>4.5&&zb[i].y<0.&&p.y<r.w)cerca=min(cerca,smoothstep(0.,150.,r.y-p.y));}
   bool neg=l.a>2.5&&l.a<3.5;
   if(mascara>.75){gl_FragColor=vec4(neg?k:0.);return;}
   if(mascara>.25&&l.a!=2.){gl_FragColor=vec4(0.);return;}
@@ -788,7 +790,7 @@ void main(){
     vec3 c=(vec3(.24,.27,.30)*n+vec3(.40,.20,.92)*g)*luzk*smoothstep(-6.,60.,p.y-techo),fondo=vec3(.216,.125,.561);
     vec3 q=c/(1.-fondo);float al=min(1.,max(q.r,max(q.g,q.b)));gl_FragColor=vec4(min(c+fondo*al,vec3(al)),al);return;
   }
-  k=max(0.,k-smoothstep(.42,.5,a));
+  k=max(0.,k-smoothstep(.42,.5,a))*cerca;
   gl_FragColor=vec4(l.rgb*k,k);
 }`);
     const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);

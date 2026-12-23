@@ -1825,14 +1825,20 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .con-pincel>.discipline-main,.con-pincel>.discipline-bottom,.con-pincel .project-caption,.con-pincel .project-visual[data-boceto],.con-pincel .project-toggle{position:relative;z-index:2}
 .con-pincel .project-toggle{position:absolute;z-index:3}
 .con-pincel .project-cover{z-index:3}.con-pincel .project-link,.con-pincel .project-toggle{z-index:4}
-@media(hover:hover) and (pointer:fine){.con-pincel{cursor:none}}
+@media(hover:hover) and (pointer:fine){.pincel-en-mano{cursor:none}}
+.works-section .motion-reel{position:relative;z-index:2}
 .hero.hands-mide .hand svg{transition:none!important}
 
-/* v189 — apertura (apertura.js): la portada arranca cubierta de pintura. Sin JS, el verde se va solo a los 3 segundos */
+/* v190 — foco de HABLEMOS: solo con el teclado (con el mouse lo suelta piscina.js), del color y el peso de las letras */
+.footer-email:focus-visible{outline:clamp(4px,.5vw,7px) solid var(--plum)!important;outline-offset:clamp(8px,1.2vw,18px);border-radius:clamp(10px,1.2vw,18px);box-shadow:none}
+/* v190 — apertura (apertura.js). Si el guion no llega, la portada aparece sola a los 3 segundos */
 @media(prefers-reduced-motion:no-preference){
-  .hero::after{content:"";display:block;position:absolute;inset:0;width:auto;aspect-ratio:auto;transform:none;border:0;border-radius:0;opacity:1;z-index:11;background:var(--acid);pointer-events:none;visibility:hidden}
-  .hero:not(.ya-entro,.entrando)::after{animation:km-cubre 3s}
-  .hero.entrando:not(.ya-entro) .hero-giant{visibility:hidden}
+  .hero:not(.ya-entro,.entrando) :is(.hero-giant,.avatar-stage,.hero-greeting,.hero-role,.hero-scroll,.hero-contact){animation:km-espera 3s}
+  .hero.entrando .hero-giant{visibility:hidden}
 }
-@keyframes km-cubre{from,to{visibility:visible}}
-.apertura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes km-espera{from,to{opacity:0}}
+.hero.entrando .avatar-stage{will-change:transform}
+.hero.entrando #avatar-mount{filter:none}
+.ojos-cerrados .avatar-svg :is(#cara_ojos_abiertos_neutro,#ojos,#pupila_1,#pupila_2,#brillito){visibility:hidden!important}
+.ojos-cerrados .avatar-svg #cara_ojos_abiertos_neutro_copia{visibility:visible!important}
+.apertura{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
