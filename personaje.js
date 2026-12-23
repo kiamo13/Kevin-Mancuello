@@ -251,8 +251,8 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
   const h=hero.getBoundingClientRect(),c=cara.getBoundingClientRect(),d=dibujo();
   hero.classList.remove('hands-mide');
   const W=h.width,vh=innerHeight,alto=d.height,y0=Math.max(0,-h.top),yb=barra?Math.min(90,Math.max(0,barra.getBoundingClientRect().bottom)):0;
-  const rot=Math.max(18,Math.min(32,W*.02,vh*.04)),lab=rot*1.1+8,B=44;
-  const ancho=W>680&&W>vh*1.05,ini=yb+(ancho?16:14),fin=vh-(vh<520?10:22),libre=fin-ini-B,oreja=.405;
+  const ancho=W>680&&W>vh*1.05,rot=ancho?Math.max(18,Math.min(32,W*.02,vh*.04)):Math.max(19,Math.min(30,W*.054,vh*.034)),lab=rot*1.1+(ancho?8:12),B=44,lado=Math.max(20,W*.06);
+  const ini=yb+(ancho?16:Math.max(16,vh*.03)),fin=vh-(vh<520?10:22),libre=fin-ini-B,oreja=.405;
   const alta=i=>MASA[i][3]-MASA[i][1],larga=i=>MASA[i][2]-MASA[i][0];
   let hc,g,hb,hm,hi,pie;
   if(ancho){
@@ -260,19 +260,22 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
    hc=Math.min(alto*.62,(libre-lab-pie)/1.76);g=hc*.28;hb=hc*.48;
    hm=Math.min(hc*1.1,(W/2-hc*oreja-g-W*.03)/(.74*larga(2)/alta(2)));hi=hm*.74;
   }else{
-   pie=12;
-   hc=Math.min(alto*.72,(libre-2*lab-pie)/2.5);g=hc*.2;hb=hc*.44;
-   hm=Math.min(hc*.66,(W-36-W*.07)/(larga(0)/alta(0)+.8*larga(2)/alta(2)));hi=hm*.8;
+   // las tres manos a la misma escala (la del mouse apenas más, porque es la más baja). La del botón sube al costado del mentón
+   pie=14;
+   const u=Math.min((W-2*lado-W*.07)/(larga(0)+larga(2)),libre*.21/alta(2));
+   hm=alta(0)*u;hi=alta(2)*u;hb=alta(1)*u*1.2;
+   hc=Math.min(alto*.76,W*.68,(libre-hb-hi-2*lab-pie)/1.4);g=hc*.2;
+   g+=Math.max(0,libre-hb-hi-2*lab-pie-hc-2*g)*.28;
   }
-  const col=hb+lab+g+hc+(ancho?0:g+hm+lab)+pie,sobra=Math.max(0,libre-col);
+  const col=hb+lab+g+hc+(ancho?0:g+hi+lab)+pie,sobra=Math.max(0,libre-col);
   const yB=y0+ini+sobra*.5,yC=yB+hb+lab+g,mitad=yC+hc/2,k=hc/alto;
-  const suelo=ancho?Math.min(mitad+(hm+lab)/2,y0+fin)-lab:yC+hc+g+hm;               // donde se apoyan las dos de abajo
+  const suelo=ancho?Math.min(mitad+(hm+lab)/2,y0+fin)-lab:yC+hc+g+hi;               // donde se apoyan las dos de abajo
   const e=[hm/alta(0),hb/alta(1),hi/alta(2)],par=ancho?0:(W-larga(0)*e[0]-larga(2)*e[2]-W*.07)/2;
   const x=[ancho?W/2-hc*oreja-g-larga(0)*e[0]:par,W/2-larga(1)*e[1]/2,ancho?W/2+hc*oreja+g:W-par-larga(2)*e[2]],y=[suelo-hm,yB,suelo-hi];
   manos.forEach((m,i)=>{
    const [an,al]=CUADRO[i],[l,t,r,b]=MASA[i],s=e[i],X=x[i]-l*s,Y=y[i]-t*s,n=m.lastChild.style;
    m.style.width=an*s+'px';m.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;
-   n.left=(((l+r)/2-an/2)*s).toFixed(1)+'px';n.marginTop=((b-al)*s).toFixed(1)+'px';   // el rótulo, centrado bajo el dibujo
+   n.left=(((l+r)/2-an/2)*s).toFixed(1)+'px';n.marginTop=((b-al)*s+(ancho?0:4)).toFixed(1)+'px';   // el rótulo, centrado bajo el dibujo
    m.style.setProperty('--dx',(W/2-X-an*s/2).toFixed(1)+'px');m.style.setProperty('--dy',(mitad-Y-al*s/2).toFixed(1)+'px');
   });
   nav.style.setProperty('--rot',rot.toFixed(1)+'px');
@@ -327,6 +330,9 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
  mini.type='button';mini.className='avatar-mini';mini.setAttribute('aria-label',t('Abrir el menú de mis áreas de trabajo','Open the menu of my areas of work'));
  mini.innerHTML='<img src="'+(en?'../':'')+'assets/avatar-mini.jpg" alt="" width="96" height="96"><span>'+t('Menú','Menu')+'</span>';
  document.body.appendChild(mini);
+ // en el celular, al bajar queda solo la cara, para no tapar textos; al subir vuelve el rótulo
+ let antes=window.scrollY;
+ window.addEventListener('scroll',()=>{const y=window.scrollY;if(Math.abs(y-antes)<8)return;mini.classList.toggle('is-corta',y>antes);antes=y;},{passive:true});
  // sobre el contacto, la cara flotante se esconde para no tapar los enlaces
  const foot=document.getElementById('contact');
  if(foot&&'IntersectionObserver' in window)new IntersectionObserver(([e])=>mini.classList.toggle('is-hidden',e.isIntersecting)).observe(foot);

@@ -1,11 +1,11 @@
 // v172 — Sobre mí: una luz violeta sigue el mouse y modela el retrato.
 // El relieve (retrato-relieve.webp: normal X, normal Y y altura, apilados) permite calcular luz, brillo y sombra por píxel.
-// Solo con mouse; en táctil, modo liviano o movimiento reducido queda la foto tal cual.
+// En el celular la luz sigue el dedo y, al deslizar sin tocar el retrato, lo recorre sola. En modo liviano o con movimiento reducido queda la foto tal cual.
 (()=>{
   const img=document.querySelector('.about-portrait[data-relieve]');
   const zone=document.getElementById('about');
   if(!img||!zone)return;
-  if(document.documentElement.classList.contains('is-lite')||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(document.documentElement.classList.contains('is-lite')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
   // Coordenadas en anchos de foto; z hacia quien mira.
   const FS=`precision highp float;varying vec2 v;uniform sampler2D foto,rel;uniform vec4 crop;uniform vec3 luz;uniform float k,asp;
@@ -86,14 +86,31 @@
   }
   function wake(){if(ready&&!raf){if(!now.k)last=performance.now();raf=requestAnimationFrame(draw);}}
   function encender(on){to.k=on?1:0;document.documentElement.classList.toggle('luz-en-retrato',on&&ready);wake();}
-  zone.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch')return;
+  const seguir=(cx,cy)=>{
     if(!starting)start();
-    const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    const r=img.getBoundingClientRect(),x=(cx-r.left)/r.width,y=(cy-r.top)/r.height;
     // la estela y el retrato comparten la misma luz: lejos lo deja en penumbra, cerca lo modela
     const b=box||{x:0,w:1,h:1};to.x=b.x+x*b.w;to.y=y*b.h;if(now.k<.01){now.x=to.x;now.y=to.y;}
     encender(true);
-  },{passive:true});
-  zone.addEventListener('pointerleave',()=>encender(false));
+  };
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    zone.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')seguir(e.clientX,e.clientY);},{passive:true});
+    zone.addEventListener('pointerleave',()=>encender(false));
+  }else{
+    let apaga=0,dedo=0;
+    const halo=document.createElement('i'),raiz=document.documentElement.classList;halo.className='about-halo';halo.setAttribute('aria-hidden','true');zone.prepend(halo);
+    const luego=ms=>{clearTimeout(apaga);apaga=setTimeout(()=>{encender(false);raiz.remove('luz-pasa');},ms);};
+    const tocar=e=>{const p=e.touches[0];dedo=performance.now();raiz.remove('luz-pasa');seguir(p.clientX,p.clientY);luego(2200);};
+    zone.addEventListener('touchstart',tocar,{passive:true});zone.addEventListener('touchmove',tocar,{passive:true});
+    // mientras el retrato pasa por la pantalla, la luz cruza de un lado al otro
+    window.addEventListener('scroll',()=>{
+      const r=img.getBoundingClientRect(),H=window.innerHeight;
+      if(r.bottom<0||r.top>H||performance.now()-dedo<500)return;
+      const q=Math.max(0,Math.min(1,(H-r.top)/(H+r.height)));
+      const x=r.left+r.width*(1.15-1.3*q),y=r.top+r.height*(.18+.2*Math.sin(q*Math.PI)),z=zone.getBoundingClientRect();
+      halo.style.transform=`translate(${(x-z.left).toFixed(1)}px,${(y-z.top).toFixed(1)}px)`;
+      raiz.toggle('luz-pasa',r.top<H*.8&&r.bottom>H*.15);seguir(x,y);luego(1400);
+    },{passive:true});
+  }
   window.addEventListener('resize',fit,{passive:true});
 })();

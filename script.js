@@ -602,7 +602,7 @@
       if(r.bottom<=Math.max(y0,0)||r.top-160>=Math.min(y1,window.innerHeight))continue;
       const p=f.z.tipo===5&&!f.borde;   // Ilustración: la franja del pincel va de lado a lado
       zRect.set([p?-60:r.left,r.top-alto+(f.borde&&f.z.tipo===5?2.5:0)-(p&&f.el.matches('.discipline')?FRANJA:0),p?window.innerWidth+60:r.right,r.bottom+(f.z.tipo===4?0:p?200:60)],zCount*4);
-      zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo===2&&fluidCoarse?0:f.z.tipo],zCount*4);
+      zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo],zCount*4);
       zBorde.set([f.r,f.borde?f.borde.fila:-1],zCount*2);
       zCount++;
     }
@@ -635,8 +635,8 @@
     return luz.k!==luz.meta||(luz.k>0&&(Math.hypot(fluidTarget.x-luz.x,fluidTarget.y-luz.y)>.3||Math.hypot(fin.x-luz.x,fin.y-luz.y)>.3));
   }
   function luzMeta(on){
-    luz.meta=on&&!fluidCoarse?1:0;
-    document.documentElement.classList.toggle('cursor-luz',on&&!!glProg&&!fluidCoarse);
+    luz.meta=on?1:0;
+    document.documentElement.classList.toggle('cursor-luz',on&&!!glProg);
   }
 
   /* v184 — borde líquido entre secciones: en lugar del corte recto, una superficie elástica que el cursor estira al cruzar
