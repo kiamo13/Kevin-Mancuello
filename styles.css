@@ -1181,7 +1181,7 @@ video.project-img{background:#14112A}
 .journey-steps h3{margin:0 0 0 -.05em;font-size:clamp(64px,14.5vw,250px);line-height:.8;letter-spacing:-.1em;font-weight:700;color:var(--acid);white-space:nowrap}
 .journey-steps p{margin:0;max-width:38ch;font-size:clamp(19px,1.9vw,28px);line-height:1.3;letter-spacing:-.02em;color:var(--paper)}
 .journey-road{position:absolute;left:clamp(20px,5vw,76px);right:clamp(20px,5vw,76px);top:50%;height:clamp(190px,36svh,360px);transform:translateY(-42%);z-index:1}
-.journey-walker{position:absolute;left:0;bottom:0;height:100%;will-change:transform}
+.journey-walker{position:absolute;left:0;bottom:-4px;height:100%;z-index:1;will-change:transform}
 .journey-walker svg{height:100%;width:auto;overflow:visible}
 .journey-line{position:absolute;left:0;right:0;bottom:-6px;height:2px;background:rgba(244,242,237,.22);display:flex;justify-content:space-between}
 .journey-line i{width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--plum);border:2px solid rgba(244,242,237,.4)}
