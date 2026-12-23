@@ -981,7 +981,7 @@ section[id],footer[id]{scroll-margin-top:88px}
   opacity:0;mix-blend-mode:difference;
   transition:opacity .12s linear;image-rendering:auto;
 }
-.fluid-cursor.is-active{opacity:.96}
+.fluid-cursor.is-active{opacity:1}
 .color-invert{
   visibility:hidden;opacity:0;pointer-events:none;
 }
@@ -1669,6 +1669,7 @@ html.is-lite #avatar-mount{filter:none}
    boldonse-km es Boldonse (OFL) reescalada para que su mayúscula mida .7em, como la de una sans normal:
    así los tamaños e interlineados del sitio siguen valiendo
    ================================================================== */
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Boldonse KM";src:url("assets/fonts/boldonse-km.woff2") format("woff2");font-weight:400 900;font-display:swap}
 .hero-giant,.hero-giant span:last-child,.works-heading h2,.discipline-main h3,.about-heading h2,.services h2,.journey-steps h3,.footer-email{font-family:var(--titular);font-weight:400;letter-spacing:-.012em}
 .works-heading h2,.discipline-main h3,.about-heading h2,.services h2,.journey-steps h3,.footer-email{margin-left:0}

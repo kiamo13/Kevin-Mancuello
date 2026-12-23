@@ -47,12 +47,10 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <title>Kevin Mancuello — Diseñador Visual Sénior | Branding, Ilustración y Motion</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-183">
-  <script src="script.js?v=20261223-183" defer></script>
-  <script src="personaje.js?v=20261223-183" defer></script>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261223-184">
+  <script src="script.js?v=20261223-184" defer></script>
+  <script src="personaje.js?v=20261223-184" defer></script>
   <script src="servicios.js?v=20261223-180" defer></script>
   <script src="retrato-luz.js?v=20261222-172" defer></script>
 </head>
@@ -75,7 +73,7 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-title" data-fluid="negativo">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-fluid="indigo">
       <div class="hero-grain" aria-hidden="true"></div>
 
       <div class="hero-giant" aria-hidden="true">
@@ -112,14 +110,14 @@
       </div>
     </section>
 
-    <section class="works-section" id="works" data-fluid="tinta" data-fluid-color="#6E3FFF">
+    <section class="works-section" id="works" data-fluid="papel">
       <div class="works-heading">
         
         <h2>PROYECTOS</h2>
         <p class="works-intro">Marca, motion e ilustración, de 2015 a&nbsp;hoy.</p>
       </div>
 
-      <article class="discipline discipline-branding" id="branding" data-fluid="contorno" data-fluid-color="#6E3FFF">
+      <article class="discipline discipline-branding" id="branding">
         <div class="discipline-main">
           <h3>BRANDING <em>& DISEÑO</em></h3>
         </div>
@@ -147,7 +145,7 @@
         </article>
       </div>
 
-      <article class="discipline discipline-motion" id="motion" data-fluid="negativo">
+      <article class="discipline discipline-motion" id="motion">
         <div class="discipline-main">
           <h3>MOTION <em>DESIGN</em></h3>
         </div>
@@ -183,7 +181,7 @@
         <figcaption>Etidol, Banco Atlas y Shopping Mariano, con Periferia Comunicación; Jasypa, con Sinestesia Publicidad; Todegol, Player y obra personal. Música original.</figcaption>
       </figure>
 
-      <article class="discipline discipline-illustration" id="ilustracion" data-fluid="tinta" data-fluid-color="#6E3FFF">
+      <article class="discipline discipline-illustration" id="ilustracion">
         <div class="discipline-main">
           <h3>ILUSTRACIÓN</h3>
         </div>
@@ -208,7 +206,7 @@
       </div>
     </section>
 
-    <section class="about-section" id="about" data-fluid="tinta" data-fluid-color="#231F46">
+    <section class="about-section" id="about" data-fluid="violeta">
       <div class="about-layout">
         <div class="about-heading">
 
@@ -236,7 +234,7 @@
 
 
 
-    <section class="journey" id="recorrido" aria-labelledby="journey-title" data-fluid="negativo">
+    <section class="journey" id="recorrido" aria-labelledby="journey-title" data-fluid="indigo">
       <div class="journey-pin">
         <div class="journey-top"><h2 id="journey-title">Mi recorrido</h2></div>
         <ol class="journey-steps">
@@ -257,7 +255,7 @@
       </div>
     </section>
 
-    <section class="services" id="servicios" aria-labelledby="services-title" data-fluid="contorno" data-fluid-color="#84FF00">
+    <section class="services" id="servicios" aria-labelledby="services-title" data-fluid="indigo-borde">
       <h2 id="services-title">QUÉ HAGO</h2>
       <div class="services-paso">
         <div class="services-escena">
@@ -279,7 +277,7 @@
     </section>
   </main>
 
-  <footer class="footer" id="contact" data-fluid="contorno" data-fluid-color="#231F46">
+  <footer class="footer" id="contact" data-fluid="lima-borde">
     <p class="footer-available">Estoy disponible para proyectos de diseño visual, branding, ilustración y motion.</p>
     <a class="footer-email" href="https://wa.me/595981923361" target="_blank" rel="noopener noreferrer" aria-label="Hablemos por WhatsApp">HABLEMOS<span>↗</span></a>
     <div class="footer-links">

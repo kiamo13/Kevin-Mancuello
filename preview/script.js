@@ -7,7 +7,7 @@
     img.className='project-sketch';img.alt='';img.decoding='async';
     img.style.objectPosition=visual.dataset.bocetoPos||'';
     visual.appendChild(img);
-    visual.dataset.fluid='tinta';visual.dataset.fluidColor='#84FF00';
+    visual.dataset.fluid='papel';
     const button=document.createElement('button');
     button.type='button';button.className='project-toggle';
     button.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.2-5L16.4 3.8a1.7 1.7 0 0 1 2.4 0l1.4 1.4a1.7 1.7 0 0 1 0 2.4L9 18.8zM14 6.2l3.8 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -575,21 +575,42 @@
   let GW=0,GH=0,gU,gV,gU0,gV0,gD,gD0,gP,gDiv,gCurl,gImg=null;
   let fluidAlive=false,fluidBox={x0:0,y0:0,x1:0,y1:0};
   let fluidPendingSplats=[];
-  // v77 — cada zona de la página elige cómo se comporta el fluido (atributos data-fluid y data-fluid-color)
-  let fluidMode={m:'negativo',c:'#FFFFFF',r:255,g:255,b:255};
-  const FLUID_BLEND={negativo:'difference',tinta:'multiply',contorno:'normal'};
+  /* v184 — la mancha usa los colores del sitio y cada píxel toma el de la zona que tiene debajo, así no salta al
+     cruzar de una sección a otra. El lienzo se mezcla siempre en «difference»: cada tinta es la diferencia entre el
+     fondo de la zona y el color al que queremos llegar. El cuarto valor en 1 deja solo el borde. */
+  const FLUID_TINTAS={
+    indigo:[167,224,70,0],        // índigo → lima; lo lima pasa a índigo y lo blanco a violeta
+    papel:[112,0,237,0],          // papel → lima; las letras índigo pasan a violeta
+    violeta:[75,32,185,0],        // violeta → índigo; el texto blanco pasa a lima
+    'indigo-borde':[167,224,70,1],
+    'lima-borde':[97,224,70,1],   // lima → índigo
+    pieza:[255,255,255,1]         // sobre un trabajo terminado, solo el borde: nunca se tapa ni cambia de color
+  };
+  document.querySelectorAll('.project-visual:not([data-fluid]),.motion-trio,.motion-reel video').forEach(e=>{e.dataset.fluid='pieza';});
+  const FLUID_MAX=16;
+  const fluidZones=[...document.querySelectorAll('[data-fluid]')].map(el=>{
+    const cs=getComputedStyle(el);
+    return {el,t:FLUID_TINTAS[el.dataset.fluid]||FLUID_TINTAS.indigo,rt:parseFloat(cs.borderTopLeftRadius)||0,rb:parseFloat(cs.borderBottomLeftRadius)||0};
+  });
+  const zRect=new Float32Array(FLUID_MAX*4),zTinta=new Float32Array(FLUID_MAX*4),zRadio=new Float32Array(FLUID_MAX*2);
+  let zCount=0;
+  // zonas que toca la mancha en este cuadro, en el orden de la página (la última gana)
+  function readFluidZones(){
+    zCount=0;
+    for(const z of fluidZones){
+      if(zCount===FLUID_MAX)break;
+      const r=z.el.getBoundingClientRect();
+      if(r.bottom<=fluidBox.y0-40||r.top>=fluidBox.y1+40||r.right<=fluidBox.x0-40||r.left>=fluidBox.x1+40)continue;
+      zRect.set([r.left,r.top,r.right,r.bottom],zCount*4);
+      zTinta.set([z.t[0]/255,z.t[1]/255,z.t[2]/255,z.t[3]],zCount*4);
+      zRadio.set([z.rt,z.rb],zCount*2);
+      zCount++;
+    }
+  }
+  let fluidOnSketch=false;
   // el enlace de la tarjeta cubre la pieza, así que la zona del boceto se busca por posición
   function sketchZoneAt(x,y){
-    for(const s of sketchLayers){const r=s.canvas.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return s.canvas.parentNode;}
-    return null;
-  }
-  function setFluidMode(x,y){
-    const el=document.elementFromPoint(x,y),z=el&&(sketchZoneAt(x,y)||el.closest('[data-fluid]'));
-    const m=z?z.dataset.fluid:'negativo',c=(z&&z.dataset.fluidColor)||'#FFFFFF';
-    if(m===fluidMode.m&&c===fluidMode.c)return;
-    const n=parseInt(c.slice(1),16);
-    fluidMode={m,c,sketch:!!(z&&z.dataset.boceto),r:n>>16&255,g:n>>8&255,b:n&255};
-    if(fluidCanvas)fluidCanvas.style.mixBlendMode=FLUID_BLEND[m]||'difference';
+    return sketchLayers.some(s=>{const r=s.canvas.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;});
   }
 
   // v79 — WebGL: un triángulo que cubre la pantalla; el sombreador lee la densidad de la grilla con
@@ -605,13 +626,17 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D t;uniform vec2 res;uniform vec3 col;uniform float ring;varying vec2 uv;
+uniform sampler2D t;uniform vec2 res;uniform vec2 win;uniform int num;uniform vec4 zr[${FLUID_MAX}];uniform vec4 zt[${FLUID_MAX}];uniform vec2 zq[${FLUID_MAX}];varying vec2 uv;
 vec4 cub(float v){vec4 n=vec4(1.,2.,3.,4.)-v;vec4 s=n*n*n;float x=s.x;float y=s.y-4.*s.x;float z=s.z-4.*s.y+6.*s.x;return vec4(x,y,z,6.-x-y-z)/6.;}
 float bic(vec2 c){c=c*res-.5;vec2 f=fract(c);c-=f;vec4 xc=cub(f.x);vec4 yc=cub(f.y);
 vec4 o=c.xxyy+vec2(-.5,1.5).xyxy;vec4 s=vec4(xc.xz+xc.yw,yc.xz+yc.yw);o=(o+vec4(xc.yw,yc.yw)/s)/res.xxyy;
 float a0=texture2D(t,o.xz).r;float a1=texture2D(t,o.yz).r;float a2=texture2D(t,o.xw).r;float a3=texture2D(t,o.yw).r;
 float sx=s.x/(s.x+s.y);float sy=s.z/(s.z+s.w);return mix(mix(a3,a2,sx),mix(a1,a0,sx),sy);}
-void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smoothstep(.42,.5,a));gl_FragColor=vec4(col*k,k);}`);
+void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);if(k<=0.){gl_FragColor=vec4(0.);return;}
+vec2 p=uv*win;vec4 c=vec4(${FLUID_TINTAS.indigo.slice(0,3).map(v=>(v/255).toFixed(4)).join(',')},0.);
+for(int i=0;i<${FLUID_MAX};i++){if(i>=num)break;vec4 r=zr[i];vec2 h=(r.zw-r.xy)*.5;vec2 d=p-(r.xy+r.zw)*.5;float q=d.y<0.?zq[i].x:zq[i].y;
+vec2 e=abs(d)-h+q;float s=length(max(e,0.))+min(max(e.x,e.y),0.)-q;c=mix(c,zt[i],clamp(.5-s,0.,1.));}
+k=max(0.,k-c.a*smoothstep(.42,.5,a));gl_FragColor=vec4(c.rgb*k,k);}`);
     const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn('Fluido: no compiló el sombreador',gl.getShaderInfoLog(fs));glProg=null;return;}
     glProg=pr;gl.useProgram(pr);
@@ -623,7 +648,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.uniform1i(gl.getUniformLocation(pr,'t'),0);
-    glU={res:gl.getUniformLocation(pr,'res'),col:gl.getUniformLocation(pr,'col'),ring:gl.getUniformLocation(pr,'ring')};
+    glU={res:gl.getUniformLocation(pr,'res'),win:gl.getUniformLocation(pr,'win'),num:gl.getUniformLocation(pr,'num'),zr:gl.getUniformLocation(pr,'zr'),zt:gl.getUniformLocation(pr,'zt'),zq:gl.getUniformLocation(pr,'zq')};
     gl.clearColor(0,0,0,0);glTexW=glTexH=0;
   }
   if(fluidGL){
@@ -650,8 +675,8 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     gl.bindTexture(gl.TEXTURE_2D,glTex);
     if(glTexW!==GW||glTexH!==GH){gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GW,GH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);glTexW=GW;glTexH=GH;}
     else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GW,GH,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);
-    const fm=fluidMode;
-    gl.uniform2f(glU.res,GW,GH);gl.uniform3f(glU.col,fm.r/255,fm.g/255,fm.b/255);gl.uniform1f(glU.ring,fm.m==='contorno'?1:0);
+    gl.uniform2f(glU.res,GW,GH);gl.uniform2f(glU.win,window.innerWidth,window.innerHeight);
+    gl.uniform1i(glU.num,zCount);gl.uniform4fv(glU.zr,zRect);gl.uniform4fv(glU.zt,zTinta);gl.uniform2fv(glU.zq,zRadio);
     gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
@@ -694,8 +719,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     if(!fluidOn||reducedMotion)return;
     const x=e.clientX,y=e.clientY;
     const pointerNow=performance.now();
-    // elementFromPoint fuerza el cálculo de la página: con leerlo cada 100 ms alcanza para saber la zona
-    if(pointerNow-fluidModeAt>100){fluidModeAt=pointerNow;setFluidMode(x,y);}
+    if(pointerNow-fluidModeAt>100){fluidModeAt=pointerNow;fluidOnSketch=sketchZoneAt(x,y);}
     clearTimeout(fluidIdleTimer);
     fluidIdleTimer=window.setTimeout(hideFluidCursor,320);
     if(!fluidInitialized){
@@ -778,7 +802,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     fluidPrevious={...fluidCurrent};
 
     // empuje del cursor: cada tramo del recorrido inyecta velocidad y tinta a lo largo del camino
-    const cp=cellPx(),rCells=clamp((fluidMode.sketch?76:40)/cp,3,12);   // sobre un boceto la mancha es más grande: hay dibujo para leer
+    const cp=cellPx(),rCells=clamp((fluidOnSketch?76:40)/cp,3,12);   // sobre un boceto la mancha es más grande: hay dibujo para leer
     for(const s of fluidPendingSplats){
       const len=Math.hypot(s.dx,s.dy),steps=Math.max(1,Math.min(16,Math.ceil(len/(cp*1.5))));
       const fx=s.dx/cp*.22/steps,fy=s.dy/cp*.22/steps;
@@ -799,6 +823,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     }
     fluidAlive=any;
     fluidBox={x0:x0*cp,y0:y0*cp,x1:(x1+1)*cp,y1:(y1+1)*cp};
+    if(any)readFluidZones();
     if(fluidGL){drawFluidGL(any);fluidFrameEnd();return;}
 
     // camino 2D (sin WebGL): densidad → alfa
@@ -816,14 +841,15 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     fluidBlurCtx.restore();
     const pixels=fluidBlurCtx.getImageData(0,0,fluidWidth,fluidHeight);
     const data=pixels.data;
-    // v77 — el modo depende de la zona: negativo (relleno blanco + difference), tinta (relleno de color + multiply)
-    // o contorno (solo el borde del fluido, en color). El borde es más duro para que se sienta como un gel.
-    const fm=fluidMode,ring=fm.m==='contorno';
-    for(let i=0;i<data.length;i+=4){
+    for(let i=0,px=0;i<data.length;i+=4,px++){
       const a=data[i+3]/255;
       let t=clamp((a-.26)/.08,0,1);t=t*t*(3-2*t);
+      if(!t){data[i+3]=0;continue;}
+      const x=(px%fluidWidth)/fluidScale,y=((px/fluidWidth)|0)/fluidScale;
+      let [cr,cg,cb]=FLUID_TINTAS.indigo,ring=0;
+      for(let z=zCount-1;z>=0;z--){const o=z*4;if(x>=zRect[o]&&x<zRect[o+2]&&y>=zRect[o+1]&&y<zRect[o+3]){cr=zTinta[o]*255;cg=zTinta[o+1]*255;cb=zTinta[o+2]*255;ring=zTinta[o+3];break;}}
       if(ring){let u=clamp((a-.42)/.08,0,1);u=u*u*(3-2*u);t=Math.max(0,t-u);}
-      data[i]=fm.r;data[i+1]=fm.g;data[i+2]=fm.b;data[i+3]=Math.round(t*255);
+      data[i]=cr;data[i+1]=cg;data[i+2]=cb;data[i+3]=Math.round(t*255);
     }
     fluidBlurCtx.putImageData(pixels,0,0);
     fluidCtx.clearRect(0,0,window.innerWidth,window.innerHeight);

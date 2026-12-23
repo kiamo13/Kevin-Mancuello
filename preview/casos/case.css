@@ -297,6 +297,7 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* v151 — titulares en Boldonse (ver el final de styles.css) */
+@font-face{font-family:"Hanken Grotesk";src:url("../assets/fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Boldonse KM";src:url("../assets/fonts/boldonse-km.woff2") format("woff2");font-weight:400 900;font-display:swap}
 .cs-hero h1,.cs-nextcase strong{font-family:var(--titular);font-weight:400;letter-spacing:-.012em}
 .cs-hero h1{line-height:1}
