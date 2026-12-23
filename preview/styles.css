@@ -1829,5 +1829,9 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .con-pincel>.discipline-main,.con-pincel>.discipline-bottom,.con-pincel .project-caption,.con-pincel .project-visual[data-boceto],.con-pincel .project-toggle{position:relative;z-index:2}
 .con-pincel .project-toggle{position:absolute;z-index:3}
 .con-pincel .project-cover{z-index:3}.con-pincel .project-link,.con-pincel .project-toggle{z-index:4}
-@media(hover:hover) and (pointer:fine){.con-pincel{cursor:none}}
+@media(hover:hover) and (pointer:fine){.pincel-en-mano{cursor:none}}
+.works-section .motion-reel{position:relative;z-index:2}
 .hero.hands-mide .hand svg{transition:none!important}
+
+/* v190 — foco de HABLEMOS: solo con el teclado (con el mouse lo suelta piscina.js), del color y el peso de las letras */
+.footer-email:focus-visible{outline:clamp(4px,.5vw,7px) solid var(--plum)!important;outline-offset:clamp(8px,1.2vw,18px);border-radius:clamp(10px,1.2vw,18px);box-shadow:none}
