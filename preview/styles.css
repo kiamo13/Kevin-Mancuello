@@ -1873,3 +1873,7 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 
 /* v199 — cierre: debajo de HABLEMOS queda lugar para la sombra y el borde del líquido */
 @media(min-width:681px){.con-piscina .footer-email{margin-bottom:.27em}}
+
+/* v200 — cierre: la pintura llega hasta el borde líquido y se mueve con él */
+.con-piscina.con-borde{overflow-x:clip;overflow-y:visible}
+.borde-vivo:has(+.con-piscina){visibility:hidden}
