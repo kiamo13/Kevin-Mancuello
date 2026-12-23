@@ -39,11 +39,12 @@ def pagina(rel):
         s=re.sub(r'(href|src)="([a-z]+\.(?:css|js)\?)',r'\1="../../casos/\2',s)
     else:
         s=re.sub(r'(href|src|poster|data-boceto|data-relieve)="(assets/|favicon\.svg|styles\.css|script\.js|personaje\.js|retrato-luz\.js|sitemap\.xml)',r'\1="../\2',s)
-        s=s.replace('es_PY','en_US').replace('"jobTitle": "Diseñador Visual Sénior"','"jobTitle": "Senior Visual Designer"')
+        s=s.replace('"jobTitle": "Diseñador Visual Sénior"','"jobTitle": "Senior Visual Designer"')
         s=s.replace('"Diseño Visual","Branding","Packaging","Ilustración Digital","Diseño de Personajes","Motion Design","Modelado 3D"','"Visual Design","Branding","Packaging","Digital Illustration","Character Design","Motion Design","3D Modeling"')
     s=s.replace('CV_Kevin-Mancuello.pdf','CV_Kevin-Mancuello_EN.pdf')   # el CV también tiene versión en inglés
     aqui=BASE+('' if rel=='index.html' else rel);alla=BASE+'en/'+('' if rel=='index.html' else rel)
     s=s.replace(f'rel="canonical" href="{aqui}"',f'rel="canonical" href="{alla}"').replace(f'property="og:url" content="{aqui}"',f'property="og:url" content="{alla}"')
+    s=s.replace('content="es_PY"','content="en_US"').replace(f'"url": "{aqui}"',f'"url": "{alla}"')
     # el cambio de idioma apunta a la misma página en español
     vuelta=('../../'+rel) if caso else '../'
     s,n=re.subn(r'<a class="idioma" href="[^"]*"[^>]*>[^<]*</a>',f'<a class="idioma" href="{vuelta}" hreflang="es" lang="es" aria-label="Ver en español">ES</a>',s)
