@@ -26,8 +26,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="case.css?v=20261223-179">
   <link rel="stylesheet" href="player.css?v=20261223-179">
+  <link rel="stylesheet" href="muestra.css?v=20261223-182">
   <script src="case.js?v=20261223-179" defer></script>
   <script src="player.js?v=20261223-179" defer></script>
+  <script src="muestra.js?v=20261223-182" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#caso">Saltar al caso</a>
@@ -97,9 +99,11 @@
         <div><h2>Una caja por producto</h2></div>
         <div><p class="cs-text">Prototipos de los envases y packaging final de la línea, que hoy está en góndola.</p></div>
       </div>
+      <div class="mu mu-fija" style="--campo:#2a2827" data-mueve="30 -330">
+        <div class="mu-escena"><div class="mu-caja"><i class="mu-sombra" aria-hidden="true"></i><img class="c-solapa" src="../assets/muestra/caja-solapa.webp" alt="" width="362" height="146" loading="lazy" decoding="async"><i class="c-tapa" aria-hidden="true"></i><img class="c-dorso" src="../assets/muestra/caja-dorso.webp" alt="Dorso de la caja, con las especificaciones" width="579" height="872" loading="lazy" decoding="async"><img class="lado c-marca" src="../assets/muestra/caja-marca.webp" alt="" width="309" height="872" loading="lazy" decoding="async"><img class="lado c-lado" src="../assets/muestra/caja-lado.webp" alt="" width="309" height="872" loading="lazy" decoding="async"><img class="c-frente" src="../assets/muestra/caja-frente.webp" alt="Caja del cargador dual de 20W de Player" width="579" height="872" loading="lazy" decoding="async"></div></div>
+      </div>
       <div class="cs-grid">
-        <figure><img src="../assets/casos/player/prototipos-limpio.jpg" alt="Prototipos de packaging de Player" loading="lazy" width="1932" height="983"><figcaption>Prototipos de packaging</figcaption></figure>
-        <figure><img src="../assets/casos/player/packaging-limpio.jpg" alt="Packaging final de Player" loading="lazy" width="1932" height="983"><figcaption>Packaging final</figcaption></figure>
+        <figure class="s12"><img src="../assets/muestra/prototipos.webp" alt="Prototipos de packaging de Player" width="1842" height="862" loading="lazy" decoding="async"><figcaption>Prototipos de los envases</figcaption></figure>
       </div>
     </section>
 
@@ -108,9 +112,11 @@
         <div><h2>De la góndola a la web</h2></div>
         <div><p class="cs-text">Exhibidores para puntos de venta y la promoción de la línea en la web de&nbsp;Todegol.</p></div>
       </div>
-      <div class="cs-grid">
-        <figure><img src="../assets/casos/player/exhibidor-limpio.jpg" alt="Exhibidores de Player para puntos de venta" loading="lazy" width="1932" height="983"><figcaption>Exhibidores para puntos de venta</figcaption></figure>
-        <figure><img src="../assets/casos/player/web-limpio.jpg" alt="Promoción de Player en la web de Todegol" loading="lazy" width="1932" height="983"><figcaption>Promoción en la web de Todegol</figcaption></figure>
+      <div class="mu-lista">
+        <figure><div class="mu mu-pieza mu-ancha" style="--campo:#ffd9b8"><img src="../assets/muestra/exhibidor.webp" alt="Exhibidor de Player para puntos de venta, cargado con los productos de la línea" width="860" height="830" loading="lazy" decoding="async"></div><figcaption class="mu-pie">Exhibidor para puntos de venta</figcaption></figure>
+        <figure><div class="mu" style="--campo:#f26a21;--p:.84" data-mueve=".6 .86">
+        <div class="mu-escena con-celu"><div class="mu-equipo"><div class="mu-pantalla"><img src="../assets/muestra/web-todegol.webp" alt="Banner de Player en la página de inicio de todegol.com" width="1840" height="4229" loading="lazy" decoding="async"></div><div class="mu-celu"><img src="../assets/muestra/web-player-celular.webp" alt="Productos de Player en todegol.com, en un celular" width="640" height="3159" loading="lazy" decoding="async"></div></div></div>
+      </div><figcaption class="mu-pie">Banner de Player y catálogo de la línea en todegol.com</figcaption></figure>
       </div>
     </section>
 

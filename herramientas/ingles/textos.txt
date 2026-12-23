@@ -154,7 +154,6 @@ Distribuidora ⇒ Distributor
 De la marca a la góndola ⇒ From brand to shelf
 Ver el caso Player → ⇒ View the Player case →
 Packaging de lámparas Argo ⇒ Argo light bulb packaging
-Packaging de cargadores Player ⇒ Player charger packaging
 La marca, llevada al sitio ⇒ The brand, brought to the web
 Diseñé dos sitios web para llevar la identidad de cada marca al entorno digital. ⇒ I designed two websites to bring each brand’s identity into the digital space.
 Diario y revista ⇒ Newspaper and magazine
@@ -339,15 +338,8 @@ Proceso de diseño de la identidad ⇒ Identity design process
 Una caja por producto ⇒ A box for every product
 Prototipos de los envases y packaging final de la línea, que hoy está en góndola. ⇒ Package prototypes and the line’s final packaging, on shelves today.
 Prototipos de packaging de Player ⇒ Player packaging prototypes
-Prototipos de packaging ⇒ Packaging prototypes
-Packaging final de Player ⇒ Player final packaging
-Packaging final ⇒ Final packaging
 De la góndola a la web ⇒ From shelf to web
 Exhibidores para puntos de venta y la promoción de la línea en la web de Todegol. ⇒ Point-of-sale displays and the line’s promotion on Todegol’s website.
-Exhibidores de Player para puntos de venta ⇒ Player point-of-sale displays
-Exhibidores para puntos de venta ⇒ Point-of-sale displays
-Promoción de Player en la web de Todegol ⇒ Player promotion on Todegol’s website
-Promoción en la web de Todegol ⇒ Promotion on Todegol’s website
 La marca en redes ⇒ The brand on social media
 Gráficas de producto en la identidad naranja y dos páginas de 1%, el cómic de Halloween para Player, que está completo en ⇒ Product graphics in the orange identity and two pages from 1%, the Halloween comic for Player, available in full under
 Gráfica del cargador dual de 20W de Player ⇒ Graphic for Player’s 20W dual charger
@@ -408,8 +400,6 @@ Del Día del Padre a todegol.com ⇒ From Father’s Day to todegol.com
 KV de Día del Padre ⇒ Father’s Day KV
 Catálogo general de Todegol ⇒ Todegol general catalog
 Catálogo general ⇒ General catalog
-Banners de portada de todegol.com: Televisores, Soundcore, Anker, Eufy, Lensun y Player ⇒ todegol.com home banners: TVs, Soundcore, Anker, Eufy, Lensun and Player
-Banners de portada y de marca, 2023–2025 ⇒ Home and brand banners, 2023–2025
 Identidad, personaje, ilustración, 3D, motion y diseño ⇒ Identity, character, illustration, 3D, motion and design
 Día del Padre: KV e ilustraciones ⇒ Father’s Day: KV and illustrations
 Día del Padre: contenido y redacción ⇒ Father’s Day: content and copy
@@ -474,10 +464,6 @@ Ver el feed en Instagram (@todegolpy) ⇒ View the feed on Instagram (@todegolpy
 Ver todegol.com ⇒ Visit todegol.com
 KV e ilustraciones del Día del Padre ⇒ Father’s Day KV and illustrations
 También trabajé en la campaña del Día del Padre, con key visual e ilustraciones de personajes, el catálogo general y el sitio todegol.com. Diseñé la web desde las primeras maquetas en Illustrator y Figma hasta su implementación en WordPress, y sigue en línea. Además, preparé una propuesta de exhibidor multimarca en 3D y banners para la web entre 2023 y 2025. ⇒ I also worked on the Father’s Day campaign, with a key visual and character illustrations, the general catalog and the todegol.com site. I designed the website from the first mockups in Illustrator and Figma through to its WordPress implementation, and it’s still online. I also prepared a 3D multi-brand display proposal and web banners between 2023 and 2025.
-Página de inicio de todegol.com en una notebook ⇒ todegol.com home page on a laptop
-Página de inicio de todegol.com, en un montaje ⇒ todegol.com home page, in a mockup
-Sitio de Dipro en una notebook ⇒ Dipro website on a laptop
-Sitio de Dipro, versión 2023, en un montaje ⇒ Dipro website, 2023 version, in a mockup
 Marianoff y Día de Reyes en dos carteles luminosos dentro de un shopping ⇒ Marianoff and Three Kings’ Day on two light boxes inside a mall
 Marianoff y Día de Reyes, en un montaje ⇒ Marianoff and Three Kings’ Day, in a mockup
 Tapa y páginas 16 y 17 de La noche del Luisón en un cómic de papel ⇒ Cover and pages 16 and 17 of La noche del Luisón as a paper comic
@@ -486,3 +472,17 @@ Ver el caso Dolores del hincha ⇒ View the Dolores del hincha case
 Última página de La noche del Luisón: una máscara de lobo dibujada con trazos simétricos ⇒ Last page of La noche del Luisón: a wolf mask drawn with symmetrical lines
 Dice la leyenda que el séptimo hijo varón se transforma en Luisón. El cuento y los dibujos son míos. ⇒ Legend says that the seventh son turns into the Luisón, a Guaraní werewolf. The story and the drawings are mine.
 Leer el cómic ⇒ Read the comic (in Spanish)
+Caja de una lámpara Argo ⇒ Box of an Argo light bulb
+Dorso de la caja, con las especificaciones ⇒ Back of the box, with the specifications
+Caja del cargador dual de 20W de Player ⇒ Box of the Player 20W dual charger
+Página de inicio del sitio de Dipro, versión 2023 ⇒ Home page of the Dipro website, 2023 version
+Sitio de Dipro, versión 2023 ⇒ Dipro website, 2023 version
+Página de inicio de todegol.com, completa ⇒ Full todegol.com home page
+La misma página de todegol.com en un celular ⇒ The same todegol.com page on a phone
+Página de inicio de todegol.com, en computadora y en celular ⇒ todegol.com home page, on desktop and on mobile
+Prototipos de los envases ⇒ Packaging prototypes
+Exhibidor de Player para puntos de venta, cargado con los productos de la línea ⇒ Player point-of-sale display, stocked with the product line
+Exhibidor para puntos de venta ⇒ Point-of-sale display
+Banner de Player en la página de inicio de todegol.com ⇒ Player banner on the todegol.com home page
+Productos de Player en todegol.com, en un celular ⇒ Player products on todegol.com, on a phone
+Banner de Player y catálogo de la línea en todegol.com ⇒ Player banner and product range on todegol.com
