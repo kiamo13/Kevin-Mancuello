@@ -955,7 +955,7 @@ section[id],footer[id]{scroll-margin-top:88px}
 /* AVATAR FLOAT — gentle vertical levitation with a breathing ground shadow. */
 @keyframes avatar-float{
   0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-16px)}
+  50%{transform:translateY(-9px)}
 }
 @keyframes avatar-shadow-breathe{
   0%,100%{transform:scaleX(1);opacity:1}
@@ -1798,7 +1798,7 @@ html[lang=en] .footer-email span{display:none}
 .hands-menu .hand{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:8px;visibility:hidden;transition:visibility 0s .3s}
 .hands-menu .hand svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(10,6,30,.35));
   translate:var(--dx,0px) var(--dy,0px);scale:.1;rotate:var(--giro,-40deg);transition:translate .28s cubic-bezier(.5,0,.8,.5),scale .28s cubic-bezier(.5,0,.8,.5),rotate .28s}
-.hands-menu .hand span{color:var(--acid);font:400 var(--rot,26px)/1.1 var(--titular);white-space:nowrap;opacity:0;translate:0 10px;transition:opacity .12s,translate .12s,color .2s}
+.hands-menu .hand span{position:relative;color:var(--acid);font:400 var(--rot,26px)/1.1 var(--titular);white-space:nowrap;opacity:0;translate:0 10px;transition:opacity .12s,translate .12s,color .2s}
 .hero.hands-open .hands-menu .hand{visibility:visible;pointer-events:auto;transition:visibility 0s}
 .hero.hands-open .hands-menu .hand svg{translate:0 0;scale:1;rotate:0deg;
   transition:translate .62s cubic-bezier(.2,1.12,.4,1) var(--d),scale .62s cubic-bezier(.25,1.35,.45,1) var(--d),rotate .7s cubic-bezier(.3,1.5,.5,1) var(--d)}
@@ -1828,18 +1828,18 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 
 /* v190 — foco de HABLEMOS: solo con el teclado (con el mouse lo suelta piscina.js), del color y el peso de las letras */
 .footer-email:focus-visible{outline:clamp(4px,.5vw,7px) solid var(--plum)!important;outline-offset:clamp(8px,1.2vw,18px);border-radius:clamp(10px,1.2vw,18px);box-shadow:none}
-/* v191 — apertura (apertura.js). Si el guion no llega, la portada aparece sola a los 3 segundos */
+/* v195 — apertura (apertura.js): un solo movimiento, con la misma curva para todo. Si el guion no llega, la portada aparece sola a los 3 segundos */
 @media(prefers-reduced-motion:no-preference){
   .hero:not(.ya-entro,.entrando) :is(.hero-giant,.avatar-stage,.hero-greeting,.hero-role,.hero-scroll,.hero-contact){animation:km-espera 3s}
-  .hero.entrando .hero-giant{visibility:hidden}
+  .hero.entrando :is(.avatar-stage,.hero-giant span){animation:km-llega 1.6s cubic-bezier(.2,.7,.2,1) backwards;will-change:transform}
+  .hero.entrando .avatar-stage{--de:0 -105vh}
+  .hero.entrando .hero-giant span:first-child{--de:-75vw 0}
+  .hero.entrando .hero-giant span:last-child{--de:100vw 0}
+  .hero.entrando :is(.hero-greeting,.hero-role,.hero-scroll,.hero-contact){animation:km-aparece .6s .85s ease-out backwards}
 }
 @keyframes km-espera{from,to{opacity:0}}
-.hero.entrando .avatar-stage{will-change:transform}
-.hero.entrando #avatar-mount{filter:none}
-.hero.ya-entro #avatar-mount{transition:filter .4s}
-.ojos-cerrados .avatar-svg :is(#cara_ojos_abiertos_neutro,#ojos,#pupila_1,#pupila_2,#brillito){visibility:hidden!important}
-.ojos-cerrados .avatar-svg #cara_ojos_abiertos_neutro_copia{visibility:visible!important}
-.apertura{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+@keyframes km-llega{from{translate:var(--de)}}
+@keyframes km-aparece{from{opacity:0}}
 
 /* v193 — portada: la cabeza entera, al centro, y el nombre pegado a ella. Todo sale del alto de la ventana (--H):
    --cab es el alto de la cabeza; --w el ancho de MANCUELLO, medido para que «MAN» quede siempre a la izquierda de la
@@ -1870,3 +1870,6 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
   .hero .hero-giant span{align-self:flex-start;margin-left:calc(var(--gut) - .033em)}
   .hero .hero-giant span:last-child{font-size:.424em}
 }
+
+/* v195 — cierre: debajo de HABLEMOS queda lugar para la pintura y el reflejo */
+@media(min-width:681px){.con-piscina .footer-email{margin-bottom:.27em}}

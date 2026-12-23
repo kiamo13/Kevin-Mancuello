@@ -155,7 +155,7 @@ function sceneIlu(S){                               // la mano dibuja un trazo
  const path=el('path',{d:'M50,250 C90,206 130,280 174,238 S228,230 262,248',fill:'none',stroke:C.lime,'stroke-width':8,'stroke-linecap':'round'},S);
  const L=path.getTotalLength();path.setAttribute('stroke-dasharray',L);
  const hand=el('g',{},S);hand.innerHTML=svgPencilHand();
- return k=>{const u=.06+.74*(k<=0||k>=1?1:suave(Math.min(1,k/.85))),q=path.getPointAtLength(L*u);
+ return k=>{const u=.44+.36*(k<=0||k>=1?1:suave(Math.min(1,k/.85))),q=path.getPointAtLength(L*u);
   path.setAttribute('stroke-dashoffset',L*(1-u));
   hand.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(2+4*Math.sin(u*9)).toFixed(1)})`)};
 }
@@ -215,17 +215,18 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
  const hero=document.querySelector('.hero'),stage=document.getElementById('avatar-stage');
  if(!hero||!stage)return;
  const AREAS=[
-  {k:'ilu',href:'#illustration-projects',label:t('Ilustración','Illustration'),scene:sceneIlu},
+  {k:'motion',href:'#motion-projects',label:'Motion',scene:sceneBtn},
   {k:'brand',href:'#branding-projects',label:t('Branding y diseño','Branding & design'),scene:sceneClick},
-  {k:'motion',href:'#motion-projects',label:'Motion',scene:sceneBtn}];
+  {k:'ilu',href:'#illustration-projects',label:t('Ilustración','Illustration'),scene:sceneIlu}];
  const nav=document.createElement('nav');
  nav.className='hands-menu';nav.id='hands-menu';nav.setAttribute('aria-label',t('Áreas de trabajo','Areas of work'));
  const poses=AREAS.map((a,i)=>{
   const link=document.createElement('a');
-  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--d',(.1+.15*i)+'s');link.style.setProperty('--giro',[-50,-70,60][i]+'deg');link.tabIndex=-1;
+  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--d',(.1+.15*i)+'s');link.style.setProperty('--giro',[-60,70,50][i]+'deg');link.tabIndex=-1;
   link.innerHTML=`<svg viewBox="${i===1?'8 16 392 236':'0 0 400 300'}" aria-hidden="true"></svg><span>${a.label}</span>`;
   nav.appendChild(link);
-  return a.scene(link.querySelector('svg'));
+  // Kevin es zurdo: los tres dibujos van espejados
+  return a.scene(el('g',{transform:`translate(${i===1?408:400} 0) scale(-1 1)`},link.querySelector('svg')));
  });
  hero.appendChild(nav);
  stage.setAttribute('aria-controls','hands-menu');stage.setAttribute('aria-expanded','false');
@@ -240,35 +241,42 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
   const p=[...stage.querySelectorAll('#cara_ojos_abiertos_neutro,#cabello-frame3')].map(e=>e.getBoundingClientRect()).filter(r=>r.height);if(!p.length)return stage.getBoundingClientRect();
   const l=Math.min(...p.map(r=>r.left)),t=Math.min(...p.map(r=>r.top)),w=Math.max(...p.map(r=>r.right))-l,h=Math.max(...p.map(r=>r.bottom))-t;return {left:l,top:t,width:w,height:h};
  };
- /* ubica todo dentro de la parte de la portada que se ve: mano de arriba con su rótulo, cabeza y «Cerrar» en una columna;
-    las otras dos a los costados o, en pantallas angostas, debajo de la cabeza */
+ /* lo que ocupa cada dibujo dentro de su cuadro (izquierda, arriba, derecha, abajo), sin el aire: con eso se miden los espacios.
+    En el del mouse no cuenta entero el cable, que casi no pesa */
+ const CUADRO=[[400,300],[392,236],[400,300]],MASA=[[112,-61,305,272],[21,104,345,235],[-52,33,350,251]];
+ /* ubica todo dentro de la parte de la portada que se ve. Entre la cabeza y cada mano queda el mismo aire (g): arriba, la del mouse;
+    las otras dos a los costados, apoyadas en la misma línea, o debajo de la cabeza en pantallas angostas */
  function ubicar(){
   hero.classList.add('hands-mide');
   const h=hero.getBoundingClientRect(),c=cara.getBoundingClientRect(),d=dibujo();
   hero.classList.remove('hands-mide');
   const W=h.width,vh=innerHeight,alto=d.height,y0=Math.max(0,-h.top),yb=barra?Math.min(90,Math.max(0,barra.getBoundingClientRect().bottom)):0;
-  const R=236/392,rot=Math.max(18,Math.min(32,W*.02,vh*.04)),lab=rot*1.1+8,B=44;
-  const ancho=W>680&&W>vh*1.05,ini=yb+(ancho?10:14),fin=vh-(vh<520?10:22),libre=fin-ini-B;
-  let wb,ws,hc,g,ys;
+  const rot=Math.max(18,Math.min(32,W*.02,vh*.04)),lab=rot*1.1+8,B=44;
+  const ancho=W>680&&W>vh*1.05,ini=yb+(ancho?16:14),fin=vh-(vh<520?10:22),libre=fin-ini-B,oreja=.405;
+  const alta=i=>MASA[i][3]-MASA[i][1],larga=i=>MASA[i][2]-MASA[i][0];
+  let hc,g,hb,hm,hi,pie;
   if(ancho){
-   g=Math.max(8,vh*.024);const util=libre-lab-3*g;
-   wb=Math.min(W*.25,400,util*.4/R);hc=Math.min(alto*.62,util-wb*R);ws=Math.min(W*.25,400,(vh-yb)*.62);
+   pie=Math.max(10,vh*.022);
+   hc=Math.min(alto*.62,(libre-lab-pie)/1.76);g=hc*.28;hb=hc*.48;
+   hm=Math.min(hc*1.1,(W/2-hc*oreja-g-W*.03)/(.74*larga(2)/alta(2)));hi=hm*.74;
   }else{
-   const util=libre-2*lab-5*10;
-   ws=Math.min(W*.42,util*.3/.75);wb=Math.min(W*.5,util*.22/R);hc=Math.min(alto*.72,util-ws*.75-wb*R);
-   g=(libre-2*lab-ws*.75-wb*R-hc)/5;
+   pie=12;
+   hc=Math.min(alto*.72,(libre-2*lab-pie)/2.5);g=hc*.2;hb=hc*.44;
+   hm=Math.min(hc*.66,(W-36-W*.07)/(larga(0)/alta(0)+.8*larga(2)/alta(2)));hi=hm*.8;
   }
-  const col=wb*R+lab+hc+(ancho?2:0)*g+(ancho?0:2*g+ws*.75+lab),sobra=ancho?Math.max(0,libre-g-col)/2:g;
-  const yB=y0+ini+(ancho?sobra*.6:g*.5),yC=yB+wb*R+lab+g,mitad=yC+hc/2,k=hc/alto;
-  ys=ancho?Math.min(mitad-ws*.75*.42,y0+fin-ws*.75-lab):yC+hc+g;
-  const xs=ancho?[W/2-Math.min(W*.3,620),W/2,W/2+Math.min(W*.3,620)]:[W*.25,W/2,W*.75];
-  const tam=[ws,wb,ws],yy=[ys,yB,ys],pr=[.75,R,.75];
+  const col=hb+lab+g+hc+(ancho?0:g+hm+lab)+pie,sobra=Math.max(0,libre-col);
+  const yB=y0+ini+sobra*.5,yC=yB+hb+lab+g,mitad=yC+hc/2,k=hc/alto;
+  const suelo=ancho?Math.min(mitad+(hm+lab)/2,y0+fin)-lab:yC+hc+g+hm;               // donde se apoyan las dos de abajo
+  const e=[hm/alta(0),hb/alta(1),hi/alta(2)],par=ancho?0:(W-larga(0)*e[0]-larga(2)*e[2]-W*.07)/2;
+  const x=[ancho?W/2-hc*oreja-g-larga(0)*e[0]:par,W/2-larga(1)*e[1]/2,ancho?W/2+hc*oreja+g:W-par-larga(2)*e[2]],y=[suelo-hm,yB,suelo-hi];
   manos.forEach((m,i)=>{
-   m.style.width=tam[i]+'px';m.style.transform=`translate(${(xs[i]-tam[i]/2).toFixed(1)}px,${yy[i].toFixed(1)}px)`;
-   m.style.setProperty('--dx',(W/2-xs[i]).toFixed(1)+'px');m.style.setProperty('--dy',(mitad-yy[i]-tam[i]*pr[i]/2).toFixed(1)+'px');
+   const [an,al]=CUADRO[i],[l,t,r,b]=MASA[i],s=e[i],X=x[i]-l*s,Y=y[i]-t*s,n=m.lastChild.style;
+   m.style.width=an*s+'px';m.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)`;
+   n.left=(((l+r)/2-an/2)*s).toFixed(1)+'px';n.marginTop=((b-al)*s).toFixed(1)+'px';   // el rótulo, centrado bajo el dibujo
+   m.style.setProperty('--dx',(W/2-X-an*s/2).toFixed(1)+'px');m.style.setProperty('--dy',(mitad-Y-al*s/2).toFixed(1)+'px');
   });
   nav.style.setProperty('--rot',rot.toFixed(1)+'px');
-  close.style.transform=`translate(calc(${(W/2).toFixed(1)}px - 50%),${(ancho?Math.min(y0+fin-B,yC+hc+Math.max(g,sobra)):y0+fin-B).toFixed(1)}px)`;
+  close.style.transform=`translate(calc(${(W/2).toFixed(1)}px - 50%),${(ancho?yC+hc+pie:suelo+lab+pie).toFixed(1)}px)`;
   const cx=c.left+c.width/2,cy=c.top+c.height/2,ex=d.left+d.width/2-cx,ey=d.top+d.height/2-cy,S=(n,v)=>hero.style.setProperty(n,v);
   S('--ks',k.toFixed(4));S('--kx',(h.left+W/2-cx-ex*k).toFixed(1)+'px');S('--ky',(h.top+mitad-cy-ey*k).toFixed(1)+'px');
   fuente=[W/2,mitad,Math.hypot(W/2,Math.max(mitad,h.height-mitad))];
