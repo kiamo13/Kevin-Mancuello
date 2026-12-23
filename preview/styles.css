@@ -1870,7 +1870,3 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
   .hero .hero-giant span{align-self:flex-start;margin-left:calc(var(--gut) - .033em)}
   .hero .hero-giant span:last-child{font-size:.424em}
 }
-
-
-/* v197 — cierre: debajo de HABLEMOS queda lugar para la sombra y las ondas */
-@media(min-width:681px){.con-piscina .footer-email{margin-bottom:.27em}}
