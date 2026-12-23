@@ -252,7 +252,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
  const sec=document.getElementById('recorrido');
  if(!sec)return;
  const steps=[...sec.querySelectorAll('.journey-steps li')],marks=[...sec.querySelectorAll('.journey-line i')];
- const walker=sec.querySelector('.journey-walker'),wk=sec.querySelector('.wk'),road=sec.querySelector('.journey-road');
+ const piezas=[...sec.querySelectorAll('.journey-piezas img')],walker=sec.querySelector('.journey-walker'),wk=sec.querySelector('.wk'),road=sec.querySelector('.journey-road');
  // Cada pose dura lo que avanza el pie de apoyo entre un cuadro y el siguiente, así el pie no patina.
  // STRIDE es lo que avanza un ciclo y PHASE dónde cambia cada pose, en unidades del dibujo.
  const N=steps.length,STRIDE=406,PHASE=[23.5,77.5,144,191.5,226.5,280.5,347,394.5];
@@ -264,7 +264,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
   const i=Math.min(N-1,Math.floor(p*N*.999));
   if(i!==cur){
    cur=i;steps.forEach((s,k)=>s.classList.toggle('is-on',k===i));marks.forEach((m,k)=>m.classList.toggle('is-on',k<=i));
-   
+   piezas.forEach(z=>z.classList.toggle('is-on',+z.dataset.hito===i)); // el trabajo real de esa época
    const a=+steps[i].dataset.age;
    age=a;
   }
@@ -280,6 +280,25 @@ function sceneBtn(S){                               // la mano oprime el botón 
  window.addEventListener('scroll',req,{passive:true});
  window.addEventListener('resize',req,{passive:true});
  update();
+})();
+(()=>{
+ /* Contacto: el personaje de hoy llega caminando sobre HABLEMOS y se queda parado al final de la palabra. */
+ const foot=document.getElementById('contact'),w=foot&&foot.querySelector('.footer-walker');
+ if(!w)return;
+ const palabra=w.parentElement,g=w.querySelector('g'),STRIDE=406,PHASE=[23.5,77.5,144,191.5,226.5,280.5,347,394.5];
+ let raf=0,drawn='';
+ const pose=(k,P)=>{if(k!==drawn){drawn=k;g.innerHTML=svgWalker(1,'rayas',P,7)}};
+ const update=()=>{
+  raf=0;
+  const r=palabra.getBoundingClientRect(),vh=innerHeight;if(r.top>vh*1.2)return;
+  const fin=r.top-(document.documentElement.scrollHeight-vh-scrollY),track=palabra.offsetWidth-w.offsetWidth;
+  const p=reduced?1:Math.min(1,Math.max(0,(vh*.98-r.top)/Math.max(1,(vh*.98-fin)*.9)));
+  w.style.transform=`translateX(${(p*track).toFixed(1)}px)`;
+  if(p===1)return pose('s',STAND);
+  const ph=p*Math.max(1,Math.round(track/(STRIDE*w.offsetHeight/697)))%1*STRIDE;let k=0;while(k<8&&ph>=PHASE[k])k++;pose('p'+k%8,POSES[k%8]);
+ };
+ const req=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req,{passive:true});update();
 })();
 (()=>{
  /* títulos grandes que se deslizan de costado según su paso por la pantalla (alternando el sentido) */
