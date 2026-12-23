@@ -1204,11 +1204,9 @@ video.project-img{background:#14112A}
 @media(max-width:680px){.journey-steps li{bottom:clamp(96px,14svh,120px)}.journey-steps p{padding-right:8px}}
 
 /* v73 — nombre del hero más agresivo: más grande, KEVIN se sale por la izquierda y MANCUELLO por la derecha;
-   entra cuadro por cuadro desde los costados y, mientras el hero está fijo, cada línea se abre hacia su lado */
-@keyframes km-in-left{from{translate:-70vw 0}to{translate:calc(var(--hd,0) * -1vw) 0}}
-@keyframes km-in-right{from{translate:70vw 0}to{translate:calc(var(--hd,0) * 1vw) 0}}
-.hero-giant span:first-child{translate:calc(var(--hd,0) * -1vw) 0;animation:km-in-left .66s steps(6) .1s backwards}
-.hero-giant span:last-child{translate:calc(var(--hd,0) * 1vw) 0;animation:km-in-right .66s steps(6) .24s backwards}
+   mientras el hero está fijo, cada línea se abre hacia su lado */
+.hero-giant span:first-child{translate:calc(var(--hd,0) * -1vw) 0}
+.hero-giant span:last-child{translate:calc(var(--hd,0) * 1vw) 0}
 @media(min-width:681px){
   .hero-giant{font-size:clamp(170px,31vw,480px);top:45%;line-height:.7}
   .hero-giant span:first-child{margin-left:-14vw}
@@ -1216,8 +1214,6 @@ video.project-img{background:#14112A}
   .hero-greeting{top:auto;bottom:clamp(86px,12vh,120px)}
   .hero-role{bottom:clamp(40px,6vh,64px)}
 }
-@media(prefers-reduced-motion:reduce){.hero-giant span{animation:none!important}}
-html.is-lite .hero-giant span{animation:none}
 
 /* v73 — tarjetas con la forma de su contenido: cada fila tiene la misma altura y cada pieza el ancho que pide
    su proporción (ilustraciones verticales 4:5, marcas 5:3, spot 16:9, Atlas 9:16) */
@@ -1831,3 +1827,12 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .con-pincel .project-cover{z-index:3}.con-pincel .project-link,.con-pincel .project-toggle{z-index:4}
 @media(hover:hover) and (pointer:fine){.con-pincel{cursor:none}}
 .hero.hands-mide .hand svg{transition:none!important}
+
+/* v189 — apertura (apertura.js): la portada arranca cubierta de pintura. Sin JS, el verde se va solo a los 3 segundos */
+@media(prefers-reduced-motion:no-preference){
+  .hero::after{content:"";display:block;position:absolute;inset:0;width:auto;aspect-ratio:auto;transform:none;border:0;border-radius:0;opacity:1;z-index:11;background:var(--acid);pointer-events:none;visibility:hidden}
+  .hero:not(.ya-entro,.entrando)::after{animation:km-cubre 3s}
+  .hero.entrando:not(.ya-entro) .hero-giant{visibility:hidden}
+}
+@keyframes km-cubre{from,to{visibility:visible}}
+.apertura{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
