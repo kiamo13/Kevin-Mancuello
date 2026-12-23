@@ -149,32 +149,98 @@ const NS='http://www.w3.org/2000/svg';
 const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- escenas de las 3 manos: 3 cuadros cada una ---------- */
+/* ---------- escenas de las 3 manos: cada una dibuja su gesto según k, de 0 a 1 (en 0 y en 1, en reposo) ---------- */
+const suave=t=>t<0?0:t>1?1:t*t*(3-2*t);
 function sceneIlu(S){                               // la mano dibuja un trazo
  const path=el('path',{d:'M50,250 C90,206 130,280 174,238 S228,230 262,248',fill:'none',stroke:C.lime,'stroke-width':8,'stroke-linecap':'round'},S);
  const L=path.getTotalLength();path.setAttribute('stroke-dasharray',L);
  const hand=el('g',{},S);hand.innerHTML=svgPencilHand();
- const U=[.3,.62,.8];
- return i=>{const u=U[i],q=path.getPointAtLength(L*u);
+ return k=>{const u=.06+.74*(k<=0||k>=1?1:suave(Math.min(1,k/.85))),q=path.getPointAtLength(L*u);
   path.setAttribute('stroke-dashoffset',L*(1-u));
-  hand.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${[0,5,2][i]})`)};
+  hand.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${(2+4*Math.sin(u*9)).toFixed(1)})`)};
 }
 function sceneClick(S){                             // el índice hace clic en el mouse
  const g=el('g',{transform:'translate(186 236) scale(1)'},S);g.innerHTML=svgMouse()+svgMouseHand();
  const up=g.querySelector('.arriba'),down=g.querySelector('.clic'),led=g.querySelector('.led');
- return i=>{const on=i===1;led.setAttribute('opacity',on?'1':'0');up.setAttribute('display',on?'none':'inline');down.setAttribute('display',on?'inline':'none')};
+ return k=>{const on=(k>.2&&k<.42)||(k>.56&&k<.78);led.setAttribute('opacity',on?'1':'0');up.setAttribute('display',on?'none':'inline');down.setAttribute('display',on?'inline':'none')};
 }
 function sceneBtn(S){                               // la mano oprime el botón (play)
  const BX=190,BY=214,s=.88;
  const bg=el('g',{transform:`translate(${BX} ${BY}) scale(${s})`},S);bg.innerHTML=svgButton();
  const cap=bg.querySelector('.btnCap'),glow=bg.querySelector('.btnGlow');
  const hg=el('g',{},S);hg.innerHTML=svgButtonHand();
- const Y=[-26,18,-26];
- return i=>{const y=Y[i];
-  cap.setAttribute('transform',`translate(0 ${Math.max(0,y)})`);
-  glow.setAttribute('opacity',i===1?'1':'0');
-  hg.setAttribute('transform',`translate(${BX} ${BY+y*s}) scale(${s})`)};
+ return k=>{const b=k<.3?suave(k/.3):k<.62?1:k<.9?1-suave((k-.62)/.28):0,y=-26+44*b;
+  cap.setAttribute('transform',`translate(0 ${Math.max(0,y).toFixed(1)})`);
+  glow.setAttribute('opacity',y>10?'1':'0');
+  hg.setAttribute('transform',`translate(${BX} ${(BY+y*s).toFixed(1)}) scale(${s})`)};
 }
+
+/* ---------- pintura que brota de un punto: brazos que se adelantan y gotas sueltas. p va de 0 (nada) a 1 (cubre todo) ---------- */
+function mancha(padre,antes,color,clase){
+ const S=el('svg',{'class':'mancha '+clase,'aria-hidden':'true'});padre.insertBefore(S,antes);
+ const forma=el('path',{fill:color},S);
+ // ángulo, ancho y alcance de cada brazo; irregulares a propósito
+ const B=[[.15,.13,.34],[.62,.2,.16],[1.12,.1,.42],[1.75,.17,.2],[2.3,.12,.38],[2.85,.2,.14],[3.32,.1,.46],[3.9,.18,.18],[4.42,.11,.4],[4.95,.15,.26],[5.42,.1,.44],[5.95,.17,.15]];
+ const N=120;let raf=0,ahora=0;
+ const pinta=(p,x,y,R)=>{
+  ahora=p;if(p<=0){S.style.visibility='hidden';return;}
+  S.style.visibility='visible';
+  const f=Math.sin(Math.PI*Math.min(1,p*.92+.06)),q=[],r0=R*p*(1.06-.1*f);
+  for(let i=0;i<N;i++){
+   const a=i/N*Math.PI*2;let r=1+.035*Math.sin(a*3+1)+.025*Math.sin(a*5+p*3);
+   for(const[c,w,m]of B){let d=Math.abs(a-c);d=Math.min(d,Math.PI*2-d);r+=m*1.25*f*Math.exp(-d*d/(2*w*w));}
+   q.push([x+Math.cos(a)*r0*r,y+Math.sin(a)*r0*r]);
+  }
+  const m=(a,b)=>((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1);
+  let d='M'+m(q[N-1],q[0]);for(let i=0;i<N;i++)d+='Q'+q[i][0].toFixed(1)+' '+q[i][1].toFixed(1)+' '+m(q[i],q[(i+1)%N]);d+='Z';
+  B.forEach(([a,w,k],i)=>{if(k<.3)return;                                     // gotas que se despegan de los brazos largos
+   const g=r0*(1+k*1.25*f+.12+.5*k*p),t=R*(.012+.022*((i*7)%5)/4)*f;if(t<.6)return;
+   const cx=x+Math.cos(a+.03*(i%3-1))*g,cy=y+Math.sin(a+.03*(i%3-1))*g;
+   d+=`M${(cx-t).toFixed(1)} ${cy.toFixed(1)}a${t.toFixed(1)} ${t.toFixed(1)} 0 1 0 ${(2*t).toFixed(1)} 0a${t.toFixed(1)} ${t.toFixed(1)} 0 1 0 ${(-2*t).toFixed(1)} 0Z`;});
+  forma.setAttribute('d',d);
+ };
+ pinta(0);
+ return {S,va(a,dur,curva,x,y,R,fin){
+  cancelAnimationFrame(raf);const de=ahora,t0=performance.now();
+  if(!dur){pinta(a,x,y,R);if(fin)fin();return;}
+  const paso=t=>{const k=Math.min(1,Math.max(0,(t-t0)/dur));pinta(de+(a-de)*curva(k),x,y,R);if(k<1)raf=requestAnimationFrame(paso);else if(fin)fin();};
+  raf=requestAnimationFrame(paso);
+ }};
+}
+const quietud=reduced||document.documentElement.classList.contains('is-lite');
+
+/* ---------- apertura: la cabeza cae, el golpe salpica pintura verde y al retirarse queda el nombre ---------- */
+(()=>{
+ const hero=document.querySelector('.hero'),stage=document.getElementById('avatar-stage');
+ if(!hero||!stage)return;
+ const listo=()=>hero.classList.add('ya-entro');
+ if(quietud||scrollY>innerHeight*.4||!stage.animate){listo();return;}
+ const verde=mancha(hero,hero.querySelector('.hero-giant'),C.lime,'mancha-entrada'),sombra=[...hero.querySelectorAll('.character-shadow,.character-ring')];
+ let salio=false,c=null;
+ const golpe=()=>{
+  const h=hero.getBoundingClientRect(),x=c.left+c.width/2-h.left,y=c.top+c.height*.62-h.top,R=Math.hypot(Math.max(x,h.width-x),Math.max(y,h.height-y))*.96;
+  verde.va(1,330,k=>1-Math.pow(1-k,2.6),x,y,R,()=>{listo();verde.va(0,520,k=>k*k*(3-2*k),x,y,R,()=>verde.S.remove());});
+ };
+ const caer=()=>{
+  if(salio)return;salio=true;c=stage.getBoundingClientRect();
+  const alto=stage.getBoundingClientRect().bottom+40;
+  stage.style.transformOrigin='50% 100%';
+  stage.animate([
+   {translate:`0 ${-alto}px`,scale:'.94 1.1',easing:'cubic-bezier(.55,0,.95,.55)',offset:0},
+   {translate:'0 0',scale:'.95 1.08',easing:'cubic-bezier(.1,.8,.4,1)',offset:.36},
+   {translate:'0 0',scale:'1.13 .8',easing:'cubic-bezier(.4,0,.4,1)',offset:.46},
+   {translate:'0 -14px',scale:'.96 1.06',easing:'cubic-bezier(.4,0,.5,1)',offset:.66},
+   {translate:'0 0',scale:'1.025 .97',easing:'ease-in-out',offset:.83},
+   {translate:'0 0',scale:'1 1',offset:1}],{duration:1000}).finished.finally(()=>{stage.style.transformOrigin=''});
+  sombra.forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.7},{}],{duration:560}));
+  setTimeout(golpe,350);
+ };
+ if(stage.classList.contains('avatar-ready'))caer();
+ else{
+  const mo=new MutationObserver(()=>{if(stage.classList.contains('avatar-ready')){mo.disconnect();caer();}});mo.observe(stage,{attributes:true,attributeFilter:['class']});
+  setTimeout(()=>{if(!salio){salio=true;mo.disconnect();c=stage.getBoundingClientRect();golpe();}},1600);      // conexión lenta: el nombre no espera al dibujo
+ }
+})();
 
 /* ---------- menú: clic en la cara → se despliegan las 3 manos, cada una lleva a su área ---------- */
 (()=>{
@@ -189,8 +255,8 @@ function sceneBtn(S){                               // la mano oprime el botón 
  nav.className='hands-menu';nav.id='hands-menu';nav.setAttribute('aria-label',t('Áreas de trabajo','Areas of work'));
  const poses=AREAS.map((a,i)=>{
   const link=document.createElement('a');
-  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--i',i);link.tabIndex=-1;
-  link.innerHTML=`<svg viewBox="0 0 400 300" aria-hidden="true"></svg><span>${a.label}</span>`;
+  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--d',(.1+.15*i)+'s');link.style.setProperty('--giro',[-50,-70,60][i]+'deg');link.tabIndex=-1;
+  link.innerHTML=`<svg viewBox="${i===1?'8 16 392 236':'0 0 400 300'}" aria-hidden="true"></svg><span>${a.label}</span>`;
   nav.appendChild(link);
   return a.scene(link.querySelector('svg'));
  });
@@ -198,15 +264,79 @@ function sceneBtn(S){                               // la mano oprime el botón 
  stage.setAttribute('aria-controls','hands-menu');stage.setAttribute('aria-expanded','false');
  stage.setAttribute('aria-label',t('Retrato interactivo. Muestra mis tres áreas de trabajo.','Interactive portrait. Shows my three areas of work.'));
  const hint=document.getElementById('avatar-hint');if(hint)hint.textContent=t('HACÉ CLIC PARA VER MIS ÁREAS','CLICK TO SEE WHAT I DO');
- let frame=0,timer=0,open=false;
- const draw=f=>poses.forEach(p=>p(f));
- draw(reduced?2:0);
- const set=v=>{
-  open=v;hero.classList.toggle('hands-open',v);stage.setAttribute('aria-expanded',String(v));
-  nav.querySelectorAll('a,button').forEach(a=>a.tabIndex=v?0:-1);
-  clearInterval(timer);
-  if(v&&!reduced){frame=0;draw(0);timer=setInterval(()=>{frame=(frame+1)%3;draw(frame)},230);}
+ const tinta=mancha(hero,nav,C.violet,'mancha-menu');let fuente=[0,0,1];
+ const cara=hero.querySelector('.hero-character'),manos=[...nav.children],barra=document.querySelector('.topbar');
+ let open=false,raf=0,t0=0,turno=-1,encima=-1,sobre=0;
+ poses.forEach(p=>p(1));
+ // lo que ocupa el dibujo de verdad: la cara y el pelo, sin el aire del cuadro
+ const dibujo=()=>{
+  const p=[...stage.querySelectorAll('#cara_ojos_abiertos_neutro,#cabello-frame3')].map(e=>e.getBoundingClientRect()).filter(r=>r.height);if(!p.length)return stage.getBoundingClientRect();
+  const l=Math.min(...p.map(r=>r.left)),t=Math.min(...p.map(r=>r.top)),w=Math.max(...p.map(r=>r.right))-l,h=Math.max(...p.map(r=>r.bottom))-t;return {left:l,top:t,width:w,height:h};
  };
+ /* ubica todo dentro de la parte de la portada que se ve: mano de arriba con su rótulo, cabeza y «Cerrar» en una columna;
+    las otras dos a los costados o, en pantallas angostas, debajo de la cabeza */
+ function ubicar(){
+  hero.classList.add('hands-mide');
+  const h=hero.getBoundingClientRect(),c=cara.getBoundingClientRect(),d=dibujo();
+  hero.classList.remove('hands-mide');
+  const W=h.width,vh=innerHeight,alto=d.height,y0=Math.max(0,-h.top),yb=barra?Math.min(90,Math.max(0,barra.getBoundingClientRect().bottom)):0;
+  const R=236/392,rot=Math.max(18,Math.min(32,W*.02,vh*.04)),lab=rot*1.1+8,B=44;
+  const ancho=W>680&&W>vh*1.05,ini=yb+(ancho?10:14),fin=vh-(vh<520?10:22),libre=fin-ini-B;
+  let wb,ws,hc,g,ys;
+  if(ancho){
+   g=Math.max(8,vh*.024);const util=libre-lab-3*g;
+   wb=Math.min(W*.25,400,util*.4/R);hc=Math.min(alto*.62,util-wb*R);ws=Math.min(W*.25,400,(vh-yb)*.62);
+  }else{
+   const util=libre-2*lab-5*10;
+   ws=Math.min(W*.42,util*.3/.75);wb=Math.min(W*.5,util*.22/R);hc=Math.min(alto*.72,util-ws*.75-wb*R);
+   g=(libre-2*lab-ws*.75-wb*R-hc)/5;
+  }
+  const col=wb*R+lab+hc+(ancho?2:0)*g+(ancho?0:2*g+ws*.75+lab),sobra=ancho?Math.max(0,libre-g-col)/2:g;
+  const yB=y0+ini+(ancho?sobra*.6:g*.5),yC=yB+wb*R+lab+g,mitad=yC+hc/2,k=hc/alto;
+  ys=ancho?Math.min(mitad-ws*.75*.42,y0+fin-ws*.75-lab):yC+hc+g;
+  const xs=ancho?[W/2-Math.min(W*.3,620),W/2,W/2+Math.min(W*.3,620)]:[W*.25,W/2,W*.75];
+  const tam=[ws,wb,ws],yy=[ys,yB,ys],pr=[.75,R,.75];
+  manos.forEach((m,i)=>{
+   m.style.width=tam[i]+'px';m.style.transform=`translate(${(xs[i]-tam[i]/2).toFixed(1)}px,${yy[i].toFixed(1)}px)`;
+   m.style.setProperty('--dx',(W/2-xs[i]).toFixed(1)+'px');m.style.setProperty('--dy',(mitad-yy[i]-tam[i]*pr[i]/2).toFixed(1)+'px');
+  });
+  nav.style.setProperty('--rot',rot.toFixed(1)+'px');
+  close.style.transform=`translate(calc(${(W/2).toFixed(1)}px - 50%),${(ancho?Math.min(y0+fin-B,yC+hc+Math.max(g,sobra)):y0+fin-B).toFixed(1)}px)`;
+  const cx=c.left+c.width/2,cy=c.top+c.height/2,ex=d.left+d.width/2-cx,ey=d.top+d.height/2-cy,S=(n,v)=>hero.style.setProperty(n,v);
+  S('--ks',k.toFixed(4));S('--kx',(h.left+W/2-cx-ex*k).toFixed(1)+'px');S('--ky',(h.top+mitad-cy-ey*k).toFixed(1)+'px');
+  fuente=[W/2,mitad,Math.hypot(W/2,Math.max(mitad,h.height-mitad))];
+ }
+ const mirar=i=>{const r=manos[i].getBoundingClientRect();document.dispatchEvent(new CustomEvent('km:mirar',{detail:{x:r.left+r.width/2,y:r.top+r.height*.45}}))};
+ // al abrir, cada mano hace su gesto apenas llega; después siguen por turno, o actúa la que se señala. La cara mira a la que actúa
+ function gestos(ahora){
+  raf=open?requestAnimationFrame(gestos):0;if(!open)return;
+  const s=(ahora-t0)/1000;
+  if(encima>=0){poses[encima](((ahora-sobre)/1000%1.25)/.95);return;}
+  const n=s<.95?Math.min(2,Math.floor(Math.max(0,s-.1)/.28)):Math.floor((s-.95)/1.5)%3,v=n+(s<.95?0:10);
+  if(v!==turno){if(turno>=10)poses[turno-10](1);turno=v;mirar(n);}
+  if(s<.95)poses.forEach((p,i)=>p((s-.3-.15*i)/.65>0?(s-.3-.15*i)/.65:.001));
+  else{poses.forEach((p,i)=>{if(i!==n)p(Math.min(1,(s-.3-.15*i)/.65))});poses[n](((s-.95)%1.5)/1.1);}
+ }
+ const set=v=>{
+  if(v===open)return;
+  if(v&&!hero.classList.contains('hands-tintada')){
+   ubicar();hero.classList.add('hands-mide');nav.getBoundingClientRect();manos.forEach(m=>getComputedStyle(m.firstChild).translate);hero.classList.remove('hands-mide');   // las manos arrancan desde la cabeza
+   hero.classList.add('hands-tintada');
+  }
+  open=v;
+  // la pintura cubre la portada desde la cabeza y, al cerrar, vuelve a entrar: el nombre nunca se transparenta
+  tinta.va(v?1:0,quietud?0:v?620:460,v?k=>1-Math.pow(1-k,2.2):k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,...fuente,()=>{if(!open)hero.classList.remove('hands-tintada')});
+  hero.classList.toggle('hands-open',v);stage.setAttribute('aria-expanded',String(v));nav.classList.remove('is-lista');
+  nav.querySelectorAll('a,button').forEach(a=>a.tabIndex=v?0:-1);
+  cancelAnimationFrame(raf);raf=0;encima=-1;turno=-1;
+  if(v){setTimeout(()=>{if(open)nav.classList.add('is-lista')},1050);
+   if(!reduced){t0=performance.now();raf=requestAnimationFrame(gestos);}else poses.forEach(p=>p(1));}
+ };
+ manos.forEach((m,i)=>{
+  const entra=()=>{if(!open||reduced||encima===i)return;poses.forEach(p=>p(1));encima=i;sobre=performance.now();mirar(i);},sale=()=>{if(encima!==i)return;poses[i](1);encima=-1;t0=performance.now()-950-1500*((i+1)%3);turno=-1;};
+  m.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&nav.classList.contains('is-lista'))entra();});m.addEventListener('pointerleave',sale);m.addEventListener('focus',()=>{if(m.matches(':focus-visible'))entra()});m.addEventListener('blur',sale);
+ });
+ window.addEventListener('resize',()=>{if(open){ubicar();tinta.va(1,0,null,...fuente);}},{passive:true});
  stage.addEventListener('click',()=>set(!open));
  nav.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
  document.addEventListener('click',e=>{if(open&&!e.target.closest('#hands-menu')&&!e.target.closest('#avatar-stage'))set(false)});
@@ -284,7 +414,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
 (()=>{
  /* títulos grandes que se deslizan de costado según su paso por la pantalla (alternando el sentido) */
  if(reduced)return;
- const els=[...document.querySelectorAll('.services h2,.footer-email')];
+ const els=[...document.querySelectorAll('.services h2')];
  if(!els.length)return;
  let raf=0;
  const update=()=>{
