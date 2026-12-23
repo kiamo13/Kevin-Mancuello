@@ -1,0 +1,56 @@
+/* Webs e impresos: cada pieza en grande, sobre un color tomado de ella. Títulos, grilla y barra son los del sitio (case.css). */
+.mu{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--campo,#231f46)}
+.mu-fija{height:300vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;border-radius:0;overflow:visible}
+.mu-escena{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9}
+.mu-fija .mu-escena{position:sticky;top:0;height:100vh;height:100svh;aspect-ratio:auto;padding-top:56px}
+.mu-pie{margin-top:12px;font-size:14px;line-height:1.45;opacity:.75}
+.mu-lista{display:grid;gap:clamp(28px,3.4vw,52px);margin-top:clamp(28px,3vw,48px)}
+.mu-lista>figure{margin:0}
+.mu-par{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+
+/* Web: la interfaz entera dentro de la pantalla; se recorre con el scroll */
+.mu-equipo{position:relative;width:min(78%,calc((100svh - 150px)*1.6))}
+.mu:not(.mu-fija) .mu-equipo{width:76%}
+.mu-pantalla,.mu-celu{position:relative;overflow:hidden;background:#fff;container-type:size;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 80px -24px rgba(0,0,0,.55),0 12px 26px -10px rgba(0,0,0,.4)}
+.mu-pantalla{aspect-ratio:16/10;border:clamp(5px,.75vw,11px) solid #0d0d10;border-radius:clamp(9px,1.3vw,20px)}
+.mu-pantalla.baja{aspect-ratio:16/9}
+.mu-celu{position:absolute;right:-7%;bottom:-5%;width:21%;aspect-ratio:390/800;border:clamp(4px,.55vw,8px) solid #0d0d10;border-radius:clamp(16px,2.3vw,34px)}
+.mu-pantalla img,.mu-celu img{display:block;width:100%;height:auto;max-width:none;transform:translateY(calc((100cqh - 100%)*var(--p,0)));will-change:transform}
+
+/* Impresos: el recorte ocupa el campo */
+.mu-pieza{display:grid;place-items:center;aspect-ratio:1/1}
+.mu-pieza>img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(0,0,0,.28))}
+.mu-ancha{aspect-ratio:2/1}
+.mu-estante{aspect-ratio:1/1}
+.mu-estante img{position:absolute;left:var(--x);bottom:var(--y,8%);height:auto;filter:drop-shadow(0 14px 14px rgba(60,25,0,.4))}
+
+/* Caja: las cuatro caras del packaging, armadas y girando */
+.mu-caja{--h:min(60svh,98vw);--w:calc(var(--h)*.664);--d:calc(var(--h)*.354);position:relative;width:var(--w);height:var(--h);margin-top:calc(var(--h)*.13);transform-style:preserve-3d;transform:perspective(calc(var(--h)*3.4)) rotateX(-9deg) rotateY(var(--g,-32deg));touch-action:pan-y}
+.mu-fija .mu-caja{cursor:grab}.mu-fija .mu-caja:active{cursor:grabbing}
+.mu-caja>*{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);backface-visibility:hidden;user-select:none;-webkit-user-drag:none}
+.mu-caja .lado{width:var(--d);margin-left:calc(var(--d)/-2)}
+.c-frente{transform:translateZ(calc(var(--d)/2))}
+.c-dorso{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.c-lado{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
+.c-marca{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.mu-caja .c-tapa{height:var(--d);margin-top:calc(var(--d)/-2);background:#f4762c;transform:rotateX(90deg) translateZ(calc(var(--h)/2 - .5px))}
+.mu-caja .c-solapa{width:calc(var(--w)*.78);height:auto;top:0;margin:0 0 0 calc(var(--w)*-.39);transform:translateY(-99%) translateZ(calc(var(--d)/-2));backface-visibility:visible}
+.mu-sombra{position:absolute;left:50%;top:50%;width:calc(var(--h)*.95);height:calc(var(--h)*.95);margin:calc(var(--h)*-.475) 0 0 calc(var(--h)*-.475);backface-visibility:visible!important;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.32) 45%,transparent);transform:rotateX(90deg) translateZ(calc(var(--h)/-2))}
+.mu-pieza .mu-caja{--h:min(38vw,400px)}
+
+@media(max-width:860px) and (orientation:portrait){
+  .mu-par{grid-template-columns:minmax(0,1fr)}
+  .mu:not(.mu-fija) .mu-escena.con-celu{aspect-ratio:4/5}
+  .mu-ancha{aspect-ratio:1/1}
+  .con-celu .mu-equipo,.mu:not(.mu-fija) .con-celu .mu-equipo{width:88%;padding-bottom:62%}
+  .con-celu .mu-celu{left:50%;right:auto;bottom:0;width:46%;margin-left:-23%;border-width:5px;border-radius:24px}
+  .mu-fija .con-celu .mu-equipo{width:min(90%,50svh);padding-bottom:88%}
+  .mu-fija .con-celu .mu-celu{width:58%;margin-left:-29%}
+  .mu:not(.mu-fija) .mu-escena:not(.con-celu){aspect-ratio:4/3}
+  .mu:not(.mu-fija) .mu-escena:not(.con-celu) .mu-equipo{width:90%}
+  .mu-pieza .mu-caja{--h:66vw}
+}
+@media(max-height:500px){.mu-fija .mu-caja{--h:50svh}}
+@media(prefers-reduced-motion:reduce){
+  .mu-fija{height:auto}.mu-fija .mu-escena{position:relative}
+}
