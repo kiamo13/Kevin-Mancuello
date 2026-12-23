@@ -2,14 +2,24 @@
 
 Portfolio personal de Kevin Mancuello. Sitio estático construido en HTML, CSS y JavaScript.
 
-**El sitio vigente está en `preview/`** (https://kiamo13.github.io/Kevin-Mancuello/preview/). El `index.html` de la raíz solo redirige ahí; `script.js`, `styles.css` y `assets/` de la raíz son la versión anterior.
+**Dirección:** https://kiamo13.github.io/Kevin-Mancuello/ (en inglés, [en/](https://kiamo13.github.io/Kevin-Mancuello/en/)). El sitio se sirve desde la raíz del repo.
 
 ## Estructura
 
-- `index.html`: contenido y estructura del portfolio.
-- `styles.css`: sistema visual y diseño responsive.
-- `script.js`: interacciones del menú y del avatar.
-- `assets/avatar.svg`: ilustración vectorial original del avatar.
+- `index.html`, `styles.css`, `script.js` y los demás `.js` de la raíz: la portada.
+- `casos/`: los ocho casos.
+- `en/`: versión en inglés. Se genera con `python3 herramientas/ingles/traducir.py`; no se edita a mano.
+- `assets/`: imágenes, videos, cómics y los CV en PDF.
+- `cv/`: fuente de los CV (`node cv/build.js`, `node cv/build.js en`).
+- `preview/`: la dirección anterior. Solo tiene páginas puente que llevan a la nueva; no borrarla, circula en el CV y en LinkedIn.
+- `interaction-preview/`: variante experimental.
+
+## Cambiar la dirección
+
+1. `python3 herramientas/direccion.py https://kevinmancuello.pages.dev/` actualiza canonical, Open Graph, sitemap, robots, los CV y los puentes de `preview/`.
+2. `node cv/build.js` y `node cv/build.js en` rehacen los PDF.
+
+En Cloudflare Pages: sin comando de build y con `/` como carpeta de salida. `_redirects` ya lleva `/preview/` a la raíz.
 
 ## Avatar interactivo
 
@@ -24,7 +34,6 @@ El repositorio está preparado para GitHub Pages. Para habilitarlo:
 3. Elegir la rama **main** y la carpeta **/(root)**.
 4. Guardar.
 
-La URL esperada será: https://kiamo13.github.io/Kevin-Mancuello/
 
 ## Pendiente de contenido
 

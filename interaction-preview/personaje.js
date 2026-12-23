@@ -359,7 +359,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
  // cara chica flotante: aparece cuando el hero sale de la vista y abre el mismo menú desde cualquier parte
  const mini=document.createElement('button');
  mini.type='button';mini.className='avatar-mini';mini.setAttribute('aria-label','Abrir el menú de mis áreas de trabajo');
- mini.innerHTML='<img src="../preview/assets/avatar-mini.jpg" alt="" width="96" height="96"><span>MENÚ</span>';
+ mini.innerHTML='<img src="../assets/avatar-mini.jpg" alt="" width="96" height="96"><span>MENÚ</span>';
  document.body.appendChild(mini);
  // sobre el contacto, la cara flotante se esconde para no tapar los enlaces
  const foot=document.getElementById('contact');

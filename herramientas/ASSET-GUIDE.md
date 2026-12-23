@@ -1,6 +1,6 @@
 # Portfolio preview — asset replacement guide
 
-The preview is published from `main` under `/preview/`. The eight project artwork panels are intentionally marked **ASSET PENDIENTE · REEMPLAZAR**. Their current geometric treatments are placeholders, not final project artwork.
+The site is published from the root of `main`. The eight project artwork panels are intentionally marked **ASSET PENDIENTE · REEMPLAZAR**. Their current geometric treatments are placeholders, not final project artwork.
 
 ## Replaceable project slots
 
@@ -32,7 +32,7 @@ Use a semantic `<picture>` for responsive stills, or `<video controls playsinlin
 Suggested structure:
 
 ```text
-preview/
+./
   assets/
     projects/
       jasypa-cover.webp

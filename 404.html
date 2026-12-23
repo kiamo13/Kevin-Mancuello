@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // lo que colgaba de /preview/ (CV, imágenes) ahora está en la raíz
+    if(/\/preview\//.test(location.pathname))location.replace(location.pathname.replace('/preview/','/')+location.search+location.hash);
+    // fuera de github.io el sitio no cuelga de /Kevin-Mancuello/
+    addEventListener('DOMContentLoaded',()=>{if(!location.pathname.startsWith('/Kevin-Mancuello/'))document.querySelectorAll('[href^="/Kevin-Mancuello/"]').forEach(e=>e.setAttribute('href',e.getAttribute('href').replace('/Kevin-Mancuello','')));});
+  </script>
   <title>Página no encontrada — Kevin Mancuello</title>
-  <link rel="icon" type="image/svg+xml" href="/Kevin-Mancuello/preview/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/Kevin-Mancuello/favicon.svg">
   <style>body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;background:#231F46;color:#F4F2ED;font:400 16px/1.5 system-ui,sans-serif}h1{margin:0;font-size:clamp(64px,18vw,180px);letter-spacing:-.08em;color:#84FF00}a{display:inline-block;margin-top:24px;padding:14px 24px;border-radius:999px;background:#84FF00;color:#231F46;font:500 13px ui-monospace,monospace;letter-spacing:.14em;text-decoration:none}a+a{display:block;margin-top:8px;background:none;color:#F4F2ED}a+a:hover,a+a:focus-visible{text-decoration:underline}</style>
 </head>
 <body>
-  <main><h1>404</h1><p>Esta página no existe o se movió.</p><a href="/Kevin-Mancuello/preview/">IR AL PORTFOLIO ↗</a><a href="/Kevin-Mancuello/preview/en/" hreflang="en" lang="en">VIEW IN ENGLISH ↗</a></main>
+  <main><h1>404</h1><p>Esta página no existe o se movió.</p><a href="/Kevin-Mancuello/">IR AL PORTFOLIO ↗</a><a href="/Kevin-Mancuello/en/" hreflang="en" lang="en">VIEW IN ENGLISH ↗</a></main>
 </body>
 </html>
