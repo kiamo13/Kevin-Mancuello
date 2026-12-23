@@ -1063,7 +1063,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   if(!video)return;
   const frame=document.createElement('div'),play=document.createElement('button');
   frame.className='reel-frame';video.before(frame);frame.append(video,play);
-  play.type='button';play.className='reel-play';play.textContent='Ver reel · 43 s';
+  play.type='button';play.className='reel-play';play.textContent='Ver reel · 44 s';
   video.controls=false;
   // v173 — dos composiciones: vertical en el celular, horizontal en el resto (los <source> eligen el video; acá, la portada)
   const movil=window.matchMedia('(max-width:680px)'),ancha=video.poster;

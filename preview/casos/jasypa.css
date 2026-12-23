@@ -1,0 +1,31 @@
+/* Jasypa — el caso es blanco y negro, como el cómic. Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--js-negro:#0b0b0c;--violet:#5a5a5e;--ink:#161617;--paper-2:#e4e4e4;background:#f3f3f3}
+.cs-hero,.cs-feature{background:var(--js-negro)}
+.cs-hero .cs-over,.cs-feature .cs-feature-note b{color:#b8b8bc}
+.cs-hero h1 span{color:#8f8f94}
+.cs-hero .cs-lead,.cs-feature .cs-feature-note{color:#ededed}
+.cs-hero .cs-meta dt{color:#a4a4a9}
+.cs-text{color:#3a3a3d}
+/* la tapa sale de la oscuridad, sin marco */
+.cs-feature.is-portrait img{border-radius:0;background:none;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
+@media(min-width:1001px){.cs-feature.is-portrait img{width:118%;max-width:none;margin:-4% 0 -6% -12%}}
+
+/* entregas y doble página: siguen en la noche */
+.js-noche{background:var(--js-negro);color:#fff;padding-bottom:clamp(48px,6vw,96px)}
+.js-noche .cs-text{color:#d0d0d3}
+.js-noche .cs-inline{color:#fff}.js-noche .cs-inline:hover{color:#b8b8bc}
+.js-noche .cs-grid figcaption{color:#a4a4a9}
+.js-paso{background:var(--js-negro);color:#fff}
+.js-lamina{position:relative;display:flex;width:100%}
+.js-lamina img{width:50%;height:auto}
+.js-leer{display:block;margin:24px auto;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#111;font:500 14px var(--mono);letter-spacing:.04em;white-space:nowrap;cursor:pointer}
+.js-leer:hover{background:var(--acid)}
+
+/* con JS: la cámara recorre la doble página, viñeta por viñeta */
+.js-paso.is-live{height:460vh}
+.is-live .js-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-live .js-lamina{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;will-change:transform}
+.is-live .js-lamina img{width:800px;height:1000px;max-width:none}
+.is-live .js-lamina img+img{width:801px;margin-left:-1px}
+.is-live .js-leer{position:absolute;left:50%;bottom:20px;margin:0;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.is-live .js-leer.is-on{opacity:1;visibility:visible}

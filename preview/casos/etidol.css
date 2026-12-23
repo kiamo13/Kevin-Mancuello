@@ -1,0 +1,59 @@
+/* Etidol — el caso toma los colores y las formas de la campaña.
+   Azul #0978C0 y naranja #E3631F salen del spot; tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--et-azul:#0978c0;--et-naranja:#e3631f;--violet:#0868a8}
+
+/* apertura: azul de campaña y el nombre en la placa naranja del spot */
+.cs-hero{background:var(--et-azul)}
+.cs-hero .cs-over,.cs-hero .cs-lead,.cs-hero .cs-meta dt{color:#fff}
+.cs-hero h1 span{display:inline-block;margin-top:.12em;padding:.14em .34em .2em;background:var(--et-naranja);color:#fff;border-radius:999px;transform:rotate(-3deg);transform-origin:0 50%}
+
+/* el spot, de borde a borde */
+.cs-feature{position:relative;margin:0;padding:0;background:var(--et-azul)}
+.cs-feature video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:0;background:var(--et-azul)}
+.et-ver{position:absolute;left:var(--gut);bottom:clamp(16px,3vw,40px);min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--plum);color:var(--paper);font:500 14px var(--mono);letter-spacing:.04em;cursor:pointer}
+.et-ver:hover{background:var(--acid);color:var(--plum)}
+
+@media(max-width:680px){.et-ver{position:static;margin:16px var(--gut) 24px}}
+
+/* del boceto a la plastilina. Sin JS o con movimiento reducido: las dos versiones, una al lado de la otra */
+.et-paso{margin-top:clamp(56px,7vw,112px)}
+.et-escena{display:grid;grid-template-columns:1fr 1fr}
+.et-capa{position:relative;padding:clamp(32px,5vw,76px) var(--gut) clamp(24px,3vw,48px)}
+.et-lapiz{background:#fff;color:var(--ink)}
+.et-barro{background:var(--et-naranja);color:#fff}
+.et-titulo{font:400 clamp(36px,6.4vw,108px)/1.02 var(--titular);letter-spacing:-.012em}
+.et-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
+.et-barro .et-nota{color:var(--ink)}
+.et-capa img{height:min(68vh,760px);width:auto;margin:24px auto 0}
+/* el título se repite para que la ola lo repinte; quieto, se lee una sola vez */
+.et-paso:not(.is-live) .et-barro .et-titulo{visibility:hidden}
+@media(max-width:860px){.et-escena{grid-template-columns:1fr}.et-paso:not(.is-live) .et-barro .et-titulo{display:none}}
+
+/* con JS: una sola escena fija; la ola naranja sube con el scroll y convierte el dibujo */
+.et-paso.is-live{height:280vh}
+.is-live .et-escena{position:sticky;top:0;display:block;height:100vh;height:100svh;overflow:hidden}
+.is-live .et-capa{position:absolute;inset:0;padding:0}
+.is-live .et-titulo{position:absolute;left:var(--gut);top:50%;width:52vw;transform:translateY(-50%);font-size:clamp(48px,7.6vw,136px)}
+.is-live .et-nota{position:absolute;left:var(--gut);bottom:clamp(28px,5vw,64px);margin:0}
+.is-live .et-capa img{position:absolute;right:8vw;bottom:4vh;height:calc(100vh - 80px - 8vh);height:calc(100svh - 80px - 8vh);margin:0}
+@media(max-width:860px) and (orientation:portrait){
+  .is-live .et-titulo{top:96px;width:auto;right:var(--gut);transform:none;font-size:clamp(36px,11.4vw,72px)}
+  .is-live .et-capa img{right:auto;left:50%;transform:translateX(-50%);bottom:72px;height:calc(100svh - 280px)}
+  .is-live .et-nota{bottom:28px}
+}
+.et-paso+.cs-section{padding-top:clamp(48px,6vw,96px)}
+
+/* cierre: los tres lugares donde salió la campaña */
+.et-salida{margin-top:clamp(56px,7vw,112px);padding:clamp(56px,7vw,112px) var(--gut);background:var(--et-azul);color:#fff}
+.et-salida .cs-label{color:#fff}
+.et-salida ul{list-style:none;margin:20px 0 28px}
+.et-salida li{font:400 clamp(34px,5vw,84px)/1.14 var(--titular);letter-spacing:-.012em;text-wrap:balance}
+.et-salida li+li{border-top:2px solid rgba(255,255,255,.35)}
+.et-salida li{padding:.14em 0 .2em}
+.et-salida .cs-text{color:#fff}
+.et-salida+.cs-credits{border-top:0;margin-top:clamp(40px,5vw,72px)}
+/* filmado con el celular: tamaño contenido, sin agrandarlo */
+.et-salida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,5vw,88px);align-items:center}
+.et-salida video{width:100%;height:auto;border-radius:var(--r)}
+.et-salida figcaption{margin-top:10px;font:500 13px var(--mono);letter-spacing:.04em}
+@media(max-width:860px){.et-salida{grid-template-columns:minmax(0,1fr)}.et-salida figure{max-width:400px}}

@@ -1028,6 +1028,11 @@ section[id],footer[id]{scroll-margin-top:88px}
 .avatar-stage.is-smiling .avatar-svg #ojos_sonrientes {
   visibility:visible;
 }
+/* Los dientes son los del cráneo, que se ve por la boca abierta: tiene que quedarse mientras dura la sonrisa. */
+.avatar-stage.is-smiling .avatar-svg #CRÁNEO {
+  opacity:1;
+  transition:none;
+}
 
 /* Dos dibujos discretos: ojos abiertos, cerrados y vuelta a abiertos. */
 .avatar-stage.is-blinking:not(.is-smiling):not(.is-hovering) .avatar-svg #cara_ojos_abiertos_neutro,
