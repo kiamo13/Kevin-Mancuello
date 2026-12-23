@@ -212,7 +212,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
  document.addEventListener('click',e=>{if(open&&!e.target.closest('#hands-menu')&&!e.target.closest('#avatar-stage'))set(false)});
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){set(false);stage.focus()}});
  // botón «Cerrar» dentro del menú
- const close=document.createElement('button');close.type='button';close.className='hands-close';close.textContent=t('CERRAR ✕','CLOSE ✕');close.tabIndex=-1;
+ const close=document.createElement('button');close.type='button';close.className='hands-close';close.textContent=t('Cerrar ✕','Close ✕');close.tabIndex=-1;
  close.addEventListener('click',e=>{e.stopPropagation();set(false);stage.focus()});
  nav.appendChild(close);
  // si se desliza lejos del hero con el menú abierto, se cierra solo
@@ -220,7 +220,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
  // cara chica flotante: aparece cuando el hero sale de la vista y abre el mismo menú desde cualquier parte
  const mini=document.createElement('button');
  mini.type='button';mini.className='avatar-mini';mini.setAttribute('aria-label',t('Abrir el menú de mis áreas de trabajo','Open the menu of my areas of work'));
- mini.innerHTML='<img src="'+(en?'../':'')+'assets/avatar-mini.jpg" alt="" width="96" height="96"><span>'+t('MENÚ','MENU')+'</span>';
+ mini.innerHTML='<img src="'+(en?'../':'')+'assets/avatar-mini.jpg" alt="" width="96" height="96"><span>'+t('Menú','Menu')+'</span>';
  document.body.appendChild(mini);
  // sobre el contacto, la cara flotante se esconde para no tapar los enlaces
  const foot=document.getElementById('contact');
@@ -252,7 +252,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
  const sec=document.getElementById('recorrido');
  if(!sec)return;
  const steps=[...sec.querySelectorAll('.journey-steps li')],marks=[...sec.querySelectorAll('.journey-line i')];
- const walker=sec.querySelector('.journey-walker'),wk=sec.querySelector('.wk'),road=sec.querySelector('.journey-road'),count=sec.querySelector('.journey-count b');
+ const walker=sec.querySelector('.journey-walker'),wk=sec.querySelector('.wk'),road=sec.querySelector('.journey-road');
  // Cada pose dura lo que avanza el pie de apoyo entre un cuadro y el siguiente, así el pie no patina.
  // STRIDE es lo que avanza un ciclo y PHASE dónde cambia cada pose, en unidades del dibujo.
  const N=steps.length,STRIDE=406,PHASE=[23.5,77.5,144,191.5,226.5,280.5,347,394.5];
@@ -264,7 +264,7 @@ function sceneBtn(S){                               // la mano oprime el botón 
   const i=Math.min(N-1,Math.floor(p*N*.999));
   if(i!==cur){
    cur=i;steps.forEach((s,k)=>s.classList.toggle('is-on',k===i));marks.forEach((m,k)=>m.classList.toggle('is-on',k<=i));
-   if(count)count.textContent=String(i+1).padStart(2,'0');
+   
    const a=+steps[i].dataset.age;
    age=a;
   }

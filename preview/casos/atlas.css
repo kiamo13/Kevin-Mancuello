@@ -2,8 +2,7 @@
    Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
 body{--at-rojo:#9a0033;--at-sombra:#b30a41;--at-luz:#f6be42;--violet:#9a0033}
 .cs-hero,.cs-feature{background:var(--at-rojo)}
-.cs-hero .cs-over,.cs-hero h1 span,.cs-feature .cs-feature-note b{color:var(--at-luz)}
-.cs-hero .cs-meta dt{color:#ffd3dd}
+.cs-hero h1 span{color:var(--at-luz)}
 .cs-feature .cs-feature-note{color:#ffe9ee}
 /* el video tiene el mismo rojo que la página: va sin marco */
 .cs-feature video{border-radius:0;background:var(--at-rojo)}

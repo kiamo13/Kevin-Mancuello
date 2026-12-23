@@ -10,7 +10,8 @@
     visual.dataset.fluid='tinta';visual.dataset.fluidColor='#84FF00';
     const button=document.createElement('button');
     button.type='button';button.className='project-toggle';
-    const label=on=>{const en=document.documentElement.lang==='en';button.textContent=en?(on?'See final':'See sketch'):(on?'Ver final':'Ver boceto');button.setAttribute('aria-label',(en?(on?'See the final piece of ':'See the sketch of '):(on?'Ver la pieza final de ':'Ver el boceto de '))+title);};
+    button.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.2-5L16.4 3.8a1.7 1.7 0 0 1 2.4 0l1.4 1.4a1.7 1.7 0 0 1 0 2.4L9 18.8zM14 6.2l3.8 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+    const label=on=>{const en=document.documentElement.lang==='en';button.title=en?(on?'See final':'See sketch'):(on?'Ver final':'Ver boceto');button.setAttribute('aria-label',(en?(on?'See the final piece of ':'See the sketch of '):(on?'Ver la pieza final de ':'Ver el boceto de '))+title);};
     label(false);
     button.addEventListener('click',()=>label(visual.classList.toggle('is-boceto')));
     item.appendChild(button);
@@ -1063,7 +1064,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   if(!video)return;
   const frame=document.createElement('div'),play=document.createElement('button');
   frame.className='reel-frame';video.before(frame);frame.append(video,play);
-  play.type='button';play.className='reel-play';play.textContent=document.documentElement.lang==='en'?'Watch reel · 42 s':'Ver reel · 42 s';
+  play.type='button';play.className='reel-play';play.textContent=document.documentElement.lang==='en'?'Watch reel':'Ver reel';
   video.controls=false;
   // v173 — dos composiciones: vertical en el celular, horizontal en el resto (los <source> eligen el video; acá, la portada)
   const movil=window.matchMedia('(max-width:680px)'),ancha=video.poster;

@@ -7,11 +7,11 @@
   const seq=(p,from,n)=>Array.from({length:n},(_,i)=>`${R}${p}_${String(from+i).padStart(2,'0')}.webp`);
   const BEH_J='https://www.behance.net/gallery/184029139/Jasypa';
   const BOOKS={
-    'jasypa-1':{title:t('Jasypa · Entrega 1','Jasypa · Episode 1'),pages:seq('jasypa',1,10),ar:.8,url:BEH_J},
-    'jasypa-2':{title:t('Jasypa · Entrega 2','Jasypa · Episode 2'),pages:seq('jasypa',11,10),ar:.8,url:BEH_J},
-    'jasypa-3':{title:t('Jasypa · Entrega 3','Jasypa · Episode 3'),pages:seq('jasypa',21,10),ar:.8,url:BEH_J},
-    'jasypa-4':{title:t('Jasypa · Entrega 4','Jasypa · Episode 4'),pages:seq('jasypa',31,10),ar:.8,url:BEH_J},
-    '1pct':{title:t('1% · Cómic de Halloween para Player','1% · Halloween comic for Player'),pages:seq('unopct',1,8),ar:1.046},
+    'jasypa-1':{title:t('Jasypa, entrega 1','Jasypa, episode 1'),pages:seq('jasypa',1,10),ar:.8,url:BEH_J},
+    'jasypa-2':{title:t('Jasypa, entrega 2','Jasypa, episode 2'),pages:seq('jasypa',11,10),ar:.8,url:BEH_J},
+    'jasypa-3':{title:t('Jasypa, entrega 3','Jasypa, episode 3'),pages:seq('jasypa',21,10),ar:.8,url:BEH_J},
+    'jasypa-4':{title:t('Jasypa, entrega 4','Jasypa, episode 4'),pages:seq('jasypa',31,10),ar:.8,url:BEH_J},
+    '1pct':{title:t('1%, cómic de Halloween para Player','1%, Halloween comic for Player'),pages:seq('unopct',1,8),ar:1.046},
     'luison':{title:'La noche del Luisón',pages:seq('luison',1,28),ar:.707}
   };
   const triggers=[...document.querySelectorAll('[data-comic]')];
@@ -52,7 +52,7 @@
     opener=el;k=0;build();
     title.textContent=B.title;
     $('.cr-link')?.remove();
-    if(B.url)$('.cr-bar').insertAdjacentHTML('beforeend',`<a class="cr-link" href="${B.url}" target="_blank" rel="noreferrer">Behance ↗</a>`);
+    if(B.url)$('.cr-bar').insertAdjacentHTML('beforeend',`<a class="cr-link" href="${B.url}" target="_blank" rel="noreferrer">Behance</a>`);
     draw(0);
     dlg.showModal();document.documentElement.classList.add('cr-open');
     next.disabled?$('.cr-close').focus():next.focus();
