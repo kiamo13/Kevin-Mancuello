@@ -1835,3 +1835,6 @@ html.is-lite #avatar-mount{filter:none}
 .visual-mariano{background:#f2f2f2!important}.visual-player{background:#2a2827!important}.visual-branding{background:#d8ceff!important}.visual-etidol{background:#ee6a1e!important}.visual-todegol{background:#0c1636!important}
 .visual-player video.project-img,.visual-branding video.project-img,.visual-etidol video.project-img{background:none}
 .works-intro{max-width:none;text-wrap:balance}
+/* v184 — franja de clientes: cada logo con su alto propio, para que todos pesen parecido y la separación sea pareja */
+.clients-row img[src]{height:calc(var(--h,40)*clamp(.82px,.0695vw,1.25px));max-width:none}
+.clients-row{gap:clamp(36px,4.4vw,76px);padding-right:clamp(36px,4.4vw,76px)}
