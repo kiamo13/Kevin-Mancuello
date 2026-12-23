@@ -1,10 +1,8 @@
 /* Jasypa — el caso es blanco y negro, como el cómic. Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
 body{--js-negro:#0b0b0c;--violet:#5a5a5e;--ink:#161617;--paper-2:#e4e4e4;background:#f3f3f3}
 .cs-hero,.cs-feature{background:var(--js-negro)}
-.cs-hero .cs-over,.cs-feature .cs-feature-note b{color:#b8b8bc}
 .cs-hero h1 span{color:#8f8f94}
 .cs-hero .cs-lead,.cs-feature .cs-feature-note{color:#ededed}
-.cs-hero .cs-meta dt{color:#a4a4a9}
 .cs-text{color:#3a3a3d}
 /* la tapa sale de la oscuridad, sin marco */
 .cs-feature.is-portrait img{border-radius:0;background:none;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}
@@ -18,7 +16,7 @@ body{--js-negro:#0b0b0c;--violet:#5a5a5e;--ink:#161617;--paper-2:#e4e4e4;backgro
 .js-paso{background:var(--js-negro);color:#fff}
 .js-lamina{position:relative;display:flex;width:100%}
 .js-lamina img{width:50%;height:auto}
-.js-leer{display:block;margin:24px auto;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#111;font:500 14px var(--mono);letter-spacing:.04em;white-space:nowrap;cursor:pointer}
+.js-leer{display:block;margin:24px auto;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#fff;color:#111;font:500 14px var(--display);letter-spacing:.04em;white-space:nowrap;cursor:pointer}
 .js-leer:hover{background:var(--acid)}
 
 /* con JS: la cámara recorre la doble página, viñeta por viñeta */

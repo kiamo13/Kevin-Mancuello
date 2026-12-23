@@ -4,8 +4,7 @@ body{--pl-naranja:#ff5a0f;--pl-tinta:#1f1c1b;--violet:#b93600}
 .cs-hero,.cs-feature{background:var(--pl-naranja)}
 .cs-hero{color:var(--pl-tinta)}
 .cs-hero h1{color:#fff}
-.cs-hero .cs-over,.cs-hero h1 span,.cs-hero .cs-lead,.cs-hero .cs-meta dt,.cs-hero .cs-meta dd{color:var(--pl-tinta)}
-.cs-hero .cs-meta{border-color:rgba(31,28,27,.3)}
+.cs-hero h1 span,.cs-hero .cs-lead{color:var(--pl-tinta)}
 .cs-feature img{background:#fff}
 
 /* del nombre al símbolo. Sin JS o con movimiento reducido: la marca completa */
@@ -26,7 +25,7 @@ body{--pl-naranja:#ff5a0f;--pl-tinta:#1f1c1b;--violet:#b93600}
 .is-live .pl-frases{position:absolute;inset:auto var(--gut) clamp(32px,6vh,64px);display:block}
 .is-live .pl-frases p{position:absolute;inset:auto 0 0;opacity:0;transition:opacity .25s}
 .is-live .pl-frases p.is-on{opacity:1}
-.is-live .pl-carga{position:absolute;left:var(--gut);top:112px;display:block;color:var(--pl-tinta);font:500 16px/1 var(--mono);letter-spacing:.06em}
+.is-live .pl-carga{position:absolute;left:var(--gut);top:112px;display:block;color:var(--pl-tinta);font:500 16px/1 var(--display);letter-spacing:.06em}
 .pl-pista{opacity:0}.is-live .pl-pista{opacity:.24}
 
 @media(max-width:860px) and (orientation:portrait){

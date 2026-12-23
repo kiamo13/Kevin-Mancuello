@@ -8,12 +8,11 @@ body{--tg-marino:#0c173d;--tg-azul:#2304b9;--tg-cian:#10efe9;--violet:#2304b9}
   box-shadow:0 0 0 4vw rgba(255,255,255,.05),0 0 0 9vw rgba(255,255,255,.045),0 0 0 16vw rgba(255,255,255,.04),0 0 0 26vw rgba(255,255,255,.03)}
 .cs-hero.has-art>*{position:relative}
 .cs-hero.has-art>.cs-hero-art{position:absolute}
-.cs-hero .cs-over,.cs-hero h1 span{color:var(--tg-cian)}
-.cs-hero .cs-meta dt{color:#d5dcff}
+.cs-hero h1 span{color:var(--tg-cian)}
 @media(max-width:1000px){
   .cs-hero.has-art{display:flex;flex-direction:column}
   .cs-hero.has-art>.cs-hero-art{display:block;position:relative;right:auto;top:auto;order:1;width:min(84vw,440px);margin:16px auto 0}
-  .cs-hero.has-art>.cs-meta{order:2;margin-top:24px}
+  .cs-hero.has-art>.cs-ficha{order:2;margin-top:24px}
   .cs-hero.has-art::before{right:auto;left:50%;top:44%;width:44vw;height:44vw;margin-left:-22vw;border-radius:10vw}
 }
 .cs-feature{margin:0;padding:0;background:var(--tg-marino)}

@@ -2,8 +2,7 @@
    Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
 body{--ma-petroleo:#1d5d56;--ma-sol:#f3c25a;--ma-perla:#f0f0f0;--violet:#1d5d56}
 .cs-hero,.cs-feature{background:var(--ma-petroleo)}
-.cs-hero .cs-over,.cs-hero h1 span{color:var(--ma-sol)}
-.cs-hero .cs-meta dt{color:#cfe3df}
+.cs-hero h1 span{color:var(--ma-sol)}
 
 /* las quince formas sobre una misma grilla. Sin JS o con movimiento reducido: la grilla ya armada */
 .ma-paso{margin-top:clamp(56px,7vw,112px);background:var(--ma-perla);color:var(--ink)}
