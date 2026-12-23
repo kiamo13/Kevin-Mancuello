@@ -6,9 +6,9 @@
   const caja=document.querySelector('.cs-feature'),spot=caja&&caja.querySelector('video');
   if(spot){
     const loop=document.createElement('video');
-    loop.muted=loop.loop=loop.playsInline=true;loop.poster=spot.poster;loop.src='../assets/video/etidol_loop.mp4';
+    loop.muted=loop.loop=loop.playsInline=true;loop.poster=spot.poster;loop.src=(document.documentElement.lang==='en'?'../../':'../')+'assets/video/etidol_loop.mp4';
     loop.setAttribute('aria-hidden','true');loop.tabIndex=-1;
-    const ver=document.createElement('button');ver.type='button';ver.className='et-ver';ver.textContent='▶ Ver el spot con sonido · 30 s';
+    const ver=document.createElement('button');ver.type='button';ver.className='et-ver';ver.textContent=document.documentElement.lang==='en'?'▶ Watch the spot with sound · 30 s':'▶ Ver el spot con sonido · 30 s';
     spot.replaceWith(loop);caja.append(ver);
     const io=new IntersectionObserver(([e])=>{e.isIntersecting?loop.play().catch(()=>{}):loop.pause()},{threshold:.1});
     io.observe(loop);

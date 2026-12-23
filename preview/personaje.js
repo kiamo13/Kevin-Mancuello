@@ -178,14 +178,15 @@ function sceneBtn(S){                               // la mano oprime el botón 
 
 /* ---------- menú: clic en la cara → se despliegan las 3 manos, cada una lleva a su área ---------- */
 (()=>{
+ const en=document.documentElement.lang==='en',t=(es,ing)=>en?ing:es;   // textos en los dos idiomas
  const hero=document.querySelector('.hero'),stage=document.getElementById('avatar-stage');
  if(!hero||!stage)return;
  const AREAS=[
-  {k:'ilu',href:'#illustration-projects',label:'Ilustración',scene:sceneIlu},
-  {k:'brand',href:'#branding-projects',label:'Branding y diseño',scene:sceneClick},
+  {k:'ilu',href:'#illustration-projects',label:t('Ilustración','Illustration'),scene:sceneIlu},
+  {k:'brand',href:'#branding-projects',label:t('Branding y diseño','Branding & design'),scene:sceneClick},
   {k:'motion',href:'#motion-projects',label:'Motion',scene:sceneBtn}];
  const nav=document.createElement('nav');
- nav.className='hands-menu';nav.id='hands-menu';nav.setAttribute('aria-label','Áreas de trabajo');
+ nav.className='hands-menu';nav.id='hands-menu';nav.setAttribute('aria-label',t('Áreas de trabajo','Areas of work'));
  const poses=AREAS.map((a,i)=>{
   const link=document.createElement('a');
   link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--i',i);link.tabIndex=-1;
@@ -195,8 +196,8 @@ function sceneBtn(S){                               // la mano oprime el botón 
  });
  hero.appendChild(nav);
  stage.setAttribute('aria-controls','hands-menu');stage.setAttribute('aria-expanded','false');
- stage.setAttribute('aria-label','Retrato interactivo. Muestra mis tres áreas de trabajo.');
- const hint=document.getElementById('avatar-hint');if(hint)hint.textContent='HACÉ CLIC PARA VER MIS ÁREAS';
+ stage.setAttribute('aria-label',t('Retrato interactivo. Muestra mis tres áreas de trabajo.','Interactive portrait. Shows my three areas of work.'));
+ const hint=document.getElementById('avatar-hint');if(hint)hint.textContent=t('HACÉ CLIC PARA VER MIS ÁREAS','CLICK TO SEE WHAT I DO');
  let frame=0,timer=0,open=false;
  const draw=f=>poses.forEach(p=>p(f));
  draw(reduced?2:0);
@@ -211,15 +212,15 @@ function sceneBtn(S){                               // la mano oprime el botón 
  document.addEventListener('click',e=>{if(open&&!e.target.closest('#hands-menu')&&!e.target.closest('#avatar-stage'))set(false)});
  document.addEventListener('keydown',e=>{if(open&&e.key==='Escape'){set(false);stage.focus()}});
  // botón «Cerrar» dentro del menú
- const close=document.createElement('button');close.type='button';close.className='hands-close';close.textContent='CERRAR ✕';close.tabIndex=-1;
+ const close=document.createElement('button');close.type='button';close.className='hands-close';close.textContent=t('CERRAR ✕','CLOSE ✕');close.tabIndex=-1;
  close.addEventListener('click',e=>{e.stopPropagation();set(false);stage.focus()});
  nav.appendChild(close);
  // si se desliza lejos del hero con el menú abierto, se cierra solo
  window.addEventListener('scroll',()=>{if(open&&window.scrollY>hero.offsetHeight*.35)set(false)},{passive:true});
  // cara chica flotante: aparece cuando el hero sale de la vista y abre el mismo menú desde cualquier parte
  const mini=document.createElement('button');
- mini.type='button';mini.className='avatar-mini';mini.setAttribute('aria-label','Abrir el menú de mis áreas de trabajo');
- mini.innerHTML='<img src="assets/avatar-mini.jpg" alt="" width="96" height="96"><span>MENÚ</span>';
+ mini.type='button';mini.className='avatar-mini';mini.setAttribute('aria-label',t('Abrir el menú de mis áreas de trabajo','Open the menu of my areas of work'));
+ mini.innerHTML='<img src="'+(en?'../':'')+'assets/avatar-mini.jpg" alt="" width="96" height="96"><span>'+t('MENÚ','MENU')+'</span>';
  document.body.appendChild(mini);
  // sobre el contacto, la cara flotante se esconde para no tapar los enlaces
  const foot=document.getElementById('contact');
@@ -228,10 +229,10 @@ function sceneBtn(S){                               // la mano oprime el botón 
   new IntersectionObserver(([e])=>mini.classList.toggle('is-on',!e.isIntersecting),{rootMargin:'0px 0px -55% 0px'}).observe(hero);
  }
  // v126 — la cara flotante abre un menú ahí mismo, sin perder el lugar en la página
- mini.setAttribute('aria-label','Abrir menú');mini.setAttribute('aria-expanded','false');mini.setAttribute('aria-controls','mini-menu');
+ mini.setAttribute('aria-label',t('Abrir menú','Open menu'));mini.setAttribute('aria-expanded','false');mini.setAttribute('aria-controls','mini-menu');
  const sheet=document.createElement('nav');
- sheet.id='mini-menu';sheet.className='mini-menu';sheet.setAttribute('aria-label','Menú rápido');
- sheet.innerHTML='<a href="#works">Proyectos</a><a href="#reel">Reel</a><a href="#about">Sobre mí</a><a href="#servicios">Qué hago</a><hr><a class="mini-menu-cta" href="https://wa.me/595981923361" target="_blank" rel="noreferrer">Escribime por WhatsApp</a><a href="mailto:kevin13.kiamo@gmail.com">Escribime por mail</a>';
+ sheet.id='mini-menu';sheet.className='mini-menu';sheet.setAttribute('aria-label',t('Menú rápido','Quick menu'));
+ sheet.innerHTML='<a href="#works">'+t('Proyectos','Work')+'</a><a href="#reel">Reel</a><a href="#about">'+t('Sobre mí','About')+'</a><a href="#servicios">'+t('Qué hago','What I do')+'</a><hr><a class="mini-menu-cta" href="https://wa.me/595981923361" target="_blank" rel="noreferrer">'+t('Escribime por WhatsApp','Message me on WhatsApp')+'</a><a href="mailto:kevin13.kiamo@gmail.com">'+t('Escribime por mail','Email me')+'</a>';
  document.body.appendChild(sheet);
  const links=[...sheet.querySelectorAll('a')];
  const setSheet=v=>{sheet.classList.toggle('is-open',v);sheet.inert=!v;mini.setAttribute('aria-expanded',String(v));links.forEach(a=>a.tabIndex=v?0:-1);if(v)links[0].focus({preventScroll:true});};

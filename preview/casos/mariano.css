@@ -1,0 +1,34 @@
+/* Mariano: el caso toma el verde petróleo, el amarillo y las quince formas del sistema de los 15 años.
+   Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--ma-petroleo:#1d5d56;--ma-sol:#f3c25a;--ma-perla:#f0f0f0;--violet:#1d5d56}
+.cs-hero,.cs-feature{background:var(--ma-petroleo)}
+.cs-hero .cs-over,.cs-hero h1 span{color:var(--ma-sol)}
+.cs-hero .cs-meta dt{color:#cfe3df}
+
+/* las quince formas sobre una misma grilla. Sin JS o con movimiento reducido: la grilla ya armada */
+.ma-paso{margin-top:clamp(56px,7vw,112px);background:var(--ma-perla);color:var(--ink)}
+.ma-escena{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;padding:clamp(40px,6vw,96px) var(--gut);overflow:hidden}
+.ma-titulo{font:400 clamp(36px,5.6vw,96px)/1.02 var(--titular);letter-spacing:-.012em;text-wrap:balance}
+.ma-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
+.ma-grilla{--c:min(10.8vw,23vh);--c:min(10.8vw,23svh);position:relative;width:calc(var(--c)*5);height:calc(var(--c)*3);justify-self:end}
+.ma-forma,.ma-foto{position:absolute;left:calc(var(--c)*var(--x));top:calc(var(--c)*var(--y));width:var(--c);height:var(--c)}
+.ma-forma{overflow:visible}
+.ma-foto{width:calc(var(--c)*var(--w,1));height:calc(var(--c)*var(--h,1));object-fit:cover;border-radius:calc(var(--c)*.13)}
+.ma-arco{border-radius:50% 50% 13% 13%}
+/* sin animación, las piezas que quedan debajo de una foto no se dibujan */
+.ma-paso:not(.is-live) :is([data-n=puzzle],[data-n=hoja],[data-n=campana],[data-n=trebol],[data-n=cuadro]){display:none}
+
+.ma-paso.is-live{height:300vh}
+.is-live .ma-escena{position:sticky;top:0;height:100vh;height:100svh;padding-block:56px 0}
+.is-live .ma-forma{will-change:transform}
+.is-live .ma-texto{position:relative;z-index:1}
+
+@media(max-width:860px) and (orientation:portrait){
+  .ma-escena{grid-template-columns:1fr;gap:28px}
+  .ma-titulo{font-size:clamp(34px,10.4vw,68px)}
+  .ma-nota{margin-top:10px}
+  .ma-grilla{--c:min(29vw,14vh);--c:min(29vw,calc((100svh - 284px)/5));width:calc(var(--c)*3);height:calc(var(--c)*5);justify-self:center}
+  .ma-forma,.ma-foto{left:calc(var(--c)*var(--mx));top:calc(var(--c)*var(--my))}
+  .is-live .ma-escena{align-content:start;padding-top:92px}
+}
+@media(max-height:500px) and (orientation:landscape){.is-live .ma-nota{display:none}.ma-titulo{font-size:34px}.is-live .ma-texto{align-self:start;padding-top:36px}}

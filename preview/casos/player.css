@@ -1,0 +1,40 @@
+/* Player: el caso toma el naranja de las cajas y el símbolo, que se carga como los productos de la línea.
+   Tipografías, grilla y barra siguen siendo las del sitio (case.css). */
+body{--pl-naranja:#ff5a0f;--pl-tinta:#1f1c1b;--violet:#b93600}
+.cs-hero,.cs-feature{background:var(--pl-naranja)}
+.cs-hero{color:var(--pl-tinta)}
+.cs-hero h1{color:#fff}
+.cs-hero .cs-over,.cs-hero h1 span,.cs-hero .cs-lead,.cs-hero .cs-meta dt,.cs-hero .cs-meta dd{color:var(--pl-tinta)}
+.cs-hero .cs-meta{border-color:rgba(31,28,27,.3)}
+.cs-feature img{background:#fff}
+
+/* del nombre al símbolo. Sin JS o con movimiento reducido: la marca completa */
+.pl-paso{margin-top:clamp(56px,7vw,112px);background:var(--pl-naranja);color:#fff}
+.pl-escena{position:relative;display:grid;justify-items:center;align-content:center;gap:32px;overflow:hidden;padding:clamp(56px,8vw,120px) var(--gut)}
+.pl-marca{display:flex;align-items:center;justify-content:center}
+.pl-simbolo{--s:min(24vw,42vh);--s:min(24vw,42svh);width:calc(var(--s)*.815);height:var(--s);overflow:visible}
+.pl-nombre{width:min(44vw,640px);height:auto;margin-left:3vw}
+.pl-frases{display:grid;gap:8px;text-align:center}
+.pl-frases p{font:400 clamp(28px,3.6vw,60px)/1.1 var(--titular);letter-spacing:-.012em}
+.pl-carga{display:none}
+
+.pl-paso.is-live{height:360vh}
+.is-live .pl-escena{position:sticky;top:0;display:block;height:100vh;height:100svh;padding:0}
+.is-live .pl-marca{position:absolute;inset:0}
+.is-live .pl-simbolo{position:absolute;left:50%;top:47%;--s:min(44vw,62vh);--s:min(44vw,62svh);margin:calc(var(--s)*-.5) 0 0 calc(var(--s)*-.4075);will-change:transform}
+.is-live .pl-nombre{position:absolute;left:50%;top:47%;width:min(46vw,72vh);width:min(46vw,72svh);margin:0;transform:translate(-33%,-50%);clip-path:inset(0 100% 0 0)}
+.is-live .pl-frases{position:absolute;inset:auto var(--gut) clamp(32px,6vh,64px);display:block}
+.is-live .pl-frases p{position:absolute;inset:auto 0 0;opacity:0;transition:opacity .25s}
+.is-live .pl-frases p.is-on{opacity:1}
+.is-live .pl-carga{position:absolute;left:var(--gut);top:112px;display:block;color:var(--pl-tinta);font:500 16px/1 var(--mono);letter-spacing:.06em}
+.pl-pista{opacity:0}.is-live .pl-pista{opacity:.24}
+
+@media(max-width:860px) and (orientation:portrait){
+  .pl-marca{flex-direction:column;gap:28px}
+  .pl-simbolo{--s:min(64vw,40vh);--s:min(64vw,40svh)}
+  .pl-nombre{width:64vw;margin-left:0}
+  .is-live .pl-simbolo{top:44%;--s:min(88vw,46vh);--s:min(88vw,46svh)}
+  .is-live .pl-nombre{width:66vw;top:62%;transform:translate(-50%,-50%)}
+  .pl-frases p{font-size:clamp(28px,8.4vw,54px)}
+}
+@media(max-height:500px) and (orientation:landscape){.is-live .pl-simbolo{top:52%;--s:min(44vw,46vh);--s:min(44vw,46svh)}.is-live .pl-nombre{top:52%}.is-live .pl-frases{bottom:16px}}
