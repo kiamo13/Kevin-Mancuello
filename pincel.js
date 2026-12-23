@@ -1,4 +1,4 @@
-// Ilustración: el cursor es un pincel. Garabatea sobre el título y la tarjeta sin boceto; en las otras dos siguen los rayos X.
+// Ilustración: el cursor es un pincel y es el único efecto de la sección (sin rayos X). Garabatea sobre el título y las tarjetas.
 // La franja ocupa todo el ancho, desde 60 px arriba del título hasta el final de la sección: el trazo se levanta, no se corta.
 // Los trazos van por debajo de los textos, no reciben clics y se borran solos desde el principio del trazo.
 (()=>{
@@ -87,7 +87,7 @@
   seccion.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch')return;
     if(!dentro(e.clientY)||e.target.closest('.motion-reel')){if(mano||icono.classList.contains('is-on'))salir();return;}
-    medir();const en=e.target.closest('a,button,[data-boceto]');
+    medir();const en=e.target.closest('a,button');
     seccion.classList.add('pincel-en-mano');icono.classList.toggle('is-on',!en);
     const s=seccion.getBoundingClientRect(),dx=meta?e.clientX-s.left-meta.x:0;
     icono.style.transform=`translate(${(e.clientX-s.left).toFixed(1)}px,${(e.clientY-s.top).toFixed(1)}px) rotate(${Math.max(-16,Math.min(16,dx*.7)).toFixed(1)}deg)`;

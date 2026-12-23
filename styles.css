@@ -1812,15 +1812,14 @@ html[lang=en] .footer-email span{display:none}
 html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-menu .hand span,.hands-close){transition:none!important}
 .hero.hands-mide .hero-character{scale:none!important;translate:none!important;transition:none!important}
 
-/* v187 — Ilustración: el pincel dibuja entre las piezas y los textos; las tarjetas con boceto quedan por encima */
+/* v187 — Ilustración: el pincel dibuja entre las piezas y los textos */
 .pincel-lienzo{position:absolute;left:0;z-index:1;pointer-events:none}
 .pincel-icono{position:absolute;left:0;top:0;z-index:4;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .12s}
 .pincel-icono svg{position:absolute;left:-4px;top:-120px;display:block;overflow:visible;transform-origin:4px 120px}
 .pincel-icono .cerda{fill:var(--c,#6E3FFF)}
 .pincel-icono.is-on{opacity:1}
-.con-pincel>.discipline-main,.con-pincel>.discipline-bottom,.con-pincel .project-caption,.con-pincel .project-visual[data-boceto],.con-pincel .project-toggle{position:relative;z-index:2}
-.con-pincel .project-toggle{position:absolute;z-index:3}
-.con-pincel .project-cover{z-index:3}.con-pincel .project-link,.con-pincel .project-toggle{z-index:4}
+.con-pincel>.discipline-main,.con-pincel>.discipline-bottom,.con-pincel .project-caption{position:relative;z-index:2}
+.con-pincel .project-cover{z-index:3}.con-pincel .project-link{z-index:4}
 @media(hover:hover) and (pointer:fine){.pincel-en-mano{cursor:none}}
 .works-section .motion-reel{position:relative;z-index:2}
 .hero.hands-mide .hand svg{transition:none!important}
@@ -1876,3 +1875,44 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 /* v200 — cierre: la pintura llega hasta el borde líquido y se mueve con él */
 .con-piscina.con-borde{overflow-x:clip;overflow-y:visible}
 .borde-vivo:has(+.con-piscina){visibility:hidden}
+
+/* v204 — celular: la portada entra entera en la pantalla (--H) y la cabeza ocupa lo que deja el nombre */
+@media(max-width:680px){
+  .hero{--H:max(600px,100svh);min-height:0!important;height:var(--H)!important;max-height:none!important;
+    --w:calc(100vw - 36px);--n:calc(var(--w)*.607);--cab:min((100vw - 24px)/.853,(var(--H) - 158px - var(--n))/.93);
+    --f:calc(var(--H) - 158px - var(--n) - .93*var(--cab))}
+  .hero .hero-greeting,.hero .hero-role{top:calc(80px + .4*var(--f));margin-top:0}
+  .hero .hero-giant{left:0;top:calc(150px + .5*var(--f));transform:none}
+  .hero .hero-character{width:calc(var(--cab)*.853)!important;height:var(--cab)!important;top:auto!important;bottom:calc(8px + .5*var(--f))!important;
+    left:calc(50% - .4265*var(--cab));transform:none;transform-origin:50% 50%}
+  .project-caption p,.discipline-bottom p,.about-text>p:not(.about-lead){font-size:16px!important}
+  .works-section .watch-link,.discipline-bottom a,.services-case{min-height:44px;display:inline-flex;align-items:center}
+  .avatar-mini span{transform-origin:100% 50%;transition:scale .22s cubic-bezier(.3,1,.4,1),opacity .16s}
+  .avatar-mini.is-corta:not([aria-expanded=true]) span{scale:0 1;opacity:0}
+}
+/* sin mouse, la luz de Sobre mí cruza el retrato mientras se desliza (retrato-luz.js) */
+.luz-pasa .about-section{background-color:#37208F}
+.luz-pasa .borde-luz path{fill:#37208F}
+.about-halo{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
+.about-halo::before{content:"";position:absolute;width:520px;height:520px;left:-260px;top:-260px;background:radial-gradient(closest-side,#8A5FFF,rgba(110,63,255,.62) 38%,rgba(110,63,255,.2) 70%,transparent)}
+.luz-pasa .about-halo{opacity:1}
+
+/* v205 — celular: el menú de las dos rayitas ocupa la pantalla entera, con los nombres de las secciones como títulos */
+@media(max-width:680px){
+  .menu-toggle{grid-column:2;justify-self:end;position:relative;z-index:32;margin-right:-11px}
+  .menu-toggle span{width:26px;height:2px;margin:6px auto}
+  .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .main-nav{position:fixed;inset:0;justify-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:center;gap:0;padding:72px 18px 24px;overflow:auto;background:var(--violet);border:0;box-shadow:none;
+    visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .34s cubic-bezier(.6,0,.2,1),visibility 0s .34s}
+  .main-nav.is-open{visibility:visible;clip-path:inset(0);transition:clip-path .42s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .main-nav a{min-height:0!important;padding:.17em 0;font:400 min(19.5vw,10.2svh)/1 var(--titular);text-transform:uppercase;letter-spacing:-.01em;color:var(--paper);text-decoration:none!important;
+    opacity:0;translate:0 24px;transition:opacity .15s,translate .15s}
+  .main-nav a[aria-current="location"],.main-nav a:active{color:var(--acid)}
+  .main-nav.is-open a{opacity:1;translate:0 0;transition:opacity .3s calc(.1s + var(--i,0)*45ms),translate .5s cubic-bezier(.2,.7,.2,1) calc(.1s + var(--i,0)*45ms)}
+  .main-nav a:nth-child(2){--i:1}.main-nav a:nth-child(3){--i:2}.main-nav a:nth-child(4){--i:3}.main-nav a:nth-child(5){--i:4}.main-nav a:nth-child(6){--i:5}
+  .main-nav .idioma{margin-top:3svh;min-height:44px!important;min-width:44px;padding:0;font:600 17px var(--display);text-transform:none;letter-spacing:0;text-decoration:underline!important;text-decoration-color:var(--acid)!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
+  .con-menu,.con-menu body{overflow:hidden}
+  section[id],footer[id]{scroll-margin-top:-72px}   /* sin barra fija, cada sección abre desde su borde (compensa el scroll-padding) */
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.main-nav,.main-nav.is-open,.main-nav a,.main-nav.is-open a{transition:none}}
