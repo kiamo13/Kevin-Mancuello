@@ -13,7 +13,7 @@
   const VERT='#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FRAG=`#version 300 es
 precision highp float;
-uniform sampler2D campo,letras;uniform vec2 tam;uniform float esc,t,suelo,em;uniform vec2 malla;uniform vec4 frase;out vec4 sale;
+uniform sampler2D campo,letras,volumen;uniform vec2 tam;uniform float esc,t,suelo,em;uniform vec2 malla;uniform vec4 frase;out vec4 sale;
 // interpolación cúbica: la malla es gruesa y así no se le ven las celdas
 vec4 suave(vec2 uv){
   vec2 x=uv*malla-.5,f=fract(x);x-=f;
@@ -21,6 +21,7 @@ vec4 suave(vec2 uv){
   vec2 g0=w0+w1,g1=w2+w3,a=(x-.5+w1/g0)/malla,b=(x+1.5+w3/g1)/malla;
   return g0.y*(g0.x*texture(campo,a)+g1.x*texture(campo,vec2(b.x,a.y)))+g1.y*(g0.x*texture(campo,vec2(a.x,b.y))+g1.x*texture(campo,b));
 }
+float bulto(vec2 q){return texture(volumen,q/tam).r;}
 // pliegues lentos de la pintura
 float pliegue(vec2 p){
   p/=520.;p+=.35*vec2(sin(p.y*2.1+t*.21),cos(p.x*1.7-t*.17));
@@ -34,22 +35,26 @@ void main(){
   // la pintura verde se revuelve entera; las letras solo se mecen con la onda, con tope, para no perder la forma
   vec2 onda=s.xy*em*.16+em*.006*vec2(sin(p.y/em*2.3+t*.9),sin(p.x/em*1.7+t*1.1));
   vec2 r=p+onda*em*.014/(em*.014+length(onda));
-  // pintura plana: la pendiente de la superficie se corta en tres verdes lisos, sin brillos ni relieve
-  float borde=smoothstep(0.,110.,p.y);
-  float e=3.,f0=pliegue(q);
-  vec2 g=s.xy*2.*(.35+.65*borde)+vec2(pliegue(q+vec2(e,0.))-f0,pliegue(q+vec2(0.,e))-f0)/e*50.*borde;
-  // cerca de la frase y de los enlaces la pintura queda lisa, para que siempre se lean
+  float borde=smoothstep(0.,110.,p.y),calma=mix(1.,.3,smoothstep(suelo-50.,suelo+30.,p.y));
+  float e=3.,f0=pliegue(q),am=50.*borde*calma;
+  vec2 g=s.xy*(.35+.65*borde)+vec2(pliegue(q+vec2(e,0.))-f0,pliegue(q+vec2(0.,e))-f0)/e*am*(1.-.8*texture(letras,r/tam).r);
+  float u=em*.012+2.;
+  vec2 rel=vec2(bulto(r+vec2(u,0.))-bulto(r-vec2(u,0.)),bulto(r+vec2(0.,u))-bulto(r-vec2(0.,u)));
+  g-=rel*.42;
+  vec3 n=normalize(vec3(-g,1.));vec2 v=2.*n.z*n.xy;
+  // la pintura oscura se hunde antes de llegar a los textos: los enlaces y la frase siempre se leen
   vec2 c0=(frase.xy+frase.zw)*.5,mf=abs(p-c0)-(frase.zw-frase.xy)*.5;
-  float lejos=length(max(mf,0.))+min(max(mf.x,mf.y),0.);
-  float luz=dot(-g,normalize(vec2(-.55,-.83)))*smoothstep(6.,90.,lejos)*(1.-smoothstep(suelo-80.,suelo-14.,p.y));
-  float w=max(fwidth(luz)*.75,1e-4);
-  vec3 c=vec3(.518,1.,0.);
-  c=mix(c,vec3(.361,.843,0.),smoothstep(-w,w,-luz-.2));
-  c=mix(c,vec3(.718,1.,.361),smoothstep(-w,w,luz-.24));
-  // las letras, índigo liso; la flecha no se mueve
-  float hueco=(1.-smoothstep(suelo-26.,suelo-4.,p.y))*smoothstep(2.,22.,max(mf.x,mf.y));
-  c=mix(c,vec3(.137,.122,.275),texture(letras,r/tam).r*hueco);
-  c=mix(c,vec3(.431,.247,1.),texture(letras,p/tam).g);
+  vec2 m=texture(letras,r/tam).rg*(1.-smoothstep(suelo-26.,suelo-4.,p.y))*smoothstep(2.,22.,max(mf.x,mf.y));
+  float luz=dot(n.xy,normalize(vec2(-.55,-.83)));
+  vec3 verde=vec3(.518,1.,0.),plum=vec3(.137,.122,.275);
+  verde=mix(verde,vec3(.19,.62,.0),clamp(-luz*1.5,0.,.85));verde=mix(verde,vec3(.74,1.,.36),clamp(luz*1.3,0.,.7));
+  plum=mix(plum,vec3(.07,.055,.17),clamp(-luz*1.1,0.,1.));plum=mix(plum,vec3(.27,.21,.62),clamp(luz*.75,0.,.6));
+  vec3 c=mix(mix(verde,plum,m.r),vec3(.431,.247,1.),m.g);
+  // reflejo de una ventana larga: es lo que hace que se lea como pintura fresca
+  vec2 k=mat2(.83,.55,-.55,.83)*v;
+  float brillo=smoothstep(.27,.335,-k.y)*(1.-smoothstep(.34,.60,-k.y))*(1.-smoothstep(.3,.6,abs(k.x)));
+  brillo+=.3*smoothstep(.34,.39,k.y)*(1.-smoothstep(.4,.62,k.y))*(1.-smoothstep(.16,.36,abs(k.x)));
+  c=mix(c,mix(vec3(.93,1.,.78),vec3(.72,.66,1.),m.r),brillo*mix(.92,.5,m.r)*calma);
   sale=vec4(c,1.);
 }`;
   const prog=gl.createProgram();
@@ -62,11 +67,11 @@ void main(){
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const at=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
-  const U={};for(const n of ['campo','letras','tam','esc','t','suelo','em','malla','frase'])U[n]=gl.getUniformLocation(prog,n);
+  const U={};for(const n of ['campo','letras','volumen','tam','esc','t','suelo','em','malla','frase'])U[n]=gl.getUniformLocation(prog,n);
   const textura=(i,min)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,min);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);};
-  textura(0,gl.LINEAR);textura(1,gl.LINEAR);gl.uniform1i(U.campo,0);gl.uniform1i(U.letras,1);
+  textura(0,gl.LINEAR);textura(1,gl.LINEAR);textura(2,gl.LINEAR);gl.uniform1i(U.campo,0);gl.uniform1i(U.letras,1);gl.uniform1i(U.volumen,2);
 
   let W=0,H=0,esc=1,tope=2,C=8,X=0,Y=0,h,hv,vx,vy,dx,dy,nx,ny,ux,uy,paleta=null,datos,centro={x:0,y:0},em=100,listo=false;
   function medir(){
@@ -95,11 +100,24 @@ void main(){
       x.moveTo(o-a,centro.y+a);x.lineTo(o+a,centro.y-a);x.moveTo(o-a*.55,centro.y-a);x.lineTo(o+a,centro.y-a);x.lineTo(o+a,centro.y+a*.55);x.stroke();
     }
     gl.activeTexture(gl.TEXTURE1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);
+    volumen(m);
     gl.uniform2f(U.tam,W,H);gl.uniform1f(U.esc,lienzo.width/W);gl.uniform1f(U.em,em);gl.uniform2f(U.malla,X,Y);
     gl.uniform1f(U.suelo,pie.querySelector('.footer-links').getBoundingClientRect().top-caja.top);
     const f=pie.querySelector('.footer-available'),rf=document.createRange();rf.selectNodeContents(f);const q=rf.getBoundingClientRect();
     gl.uniform4f(U.frase,q.left-caja.left,q.top-caja.top,q.right-caja.left,q.bottom-caja.top);
     listo=true;
+  }
+  // versión difusa de las letras: de su pendiente sale el espesor de la pintura
+  function volumen(m){
+    const w=Math.ceil(W/3),l=Math.ceil(H/3),c=document.createElement('canvas');c.width=w;c.height=l;
+    const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(m,0,0,w,l);
+    const px=x.getImageData(0,0,w,l).data,n=Math.max(1,Math.round(em*.0055));let a=new Float32Array(w*l),b=new Float32Array(w*l);
+    for(let i=0;i<a.length;i++)a[i]=px[i*4]+px[i*4+1]*.6;
+    const pasar=(o,d,largo,otro,p,q)=>{for(let j=0;j<otro;j++){let s=0;for(let i=-n;i<=n;i++)s+=o[j*q+Math.max(0,i)*p];
+      for(let i=0;i<largo;i++){d[j*q+i*p]=s/(2*n+1);s+=o[j*q+Math.min(largo-1,i+n+1)*p]-o[j*q+Math.max(0,i-n)*p];}}};
+    for(let k=0;k<2;k++){pasar(a,b,w,l,1,w);pasar(b,a,l,w,w,1);}
+    gl.activeTexture(gl.TEXTURE2);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.R16F,w,l,0,gl.RED,gl.FLOAT,a.map(v=>v/255));
   }
   const zona=(x,y,r,f)=>{ // recorre las celdas alrededor de un punto en px
     const a=x/C-.5,b=y/C-.5,q=r/C,n=Math.ceil(q*2.6);
@@ -173,9 +191,8 @@ void main(){
     if(!visible||!listo)return;
     const r=pie.getBoundingClientRect(),a={x:x-r.left,y:y-r.top,t:performance.now()};
     if(a.y>0){
-      const p=puntero&&a.t-puntero.t<400?puntero:a;   // si la paleta ya se había detenido, sale del último punto
-      if(!paleta||p===a)paleta={x:p.x,y:p.y,vx:0,vy:0};
-      paleta.tx=a.x;paleta.ty=a.y;
+      if(!paleta||!puntero||a.t-puntero.t>400)paleta={x:a.x,y:a.y,vx:0,vy:0,tx:a.x,ty:a.y};
+      else{paleta.tx=a.x;paleta.ty=a.y;}
     }
     puntero=a;
   };

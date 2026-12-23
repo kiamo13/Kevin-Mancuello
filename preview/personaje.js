@@ -215,18 +215,17 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
  const hero=document.querySelector('.hero'),stage=document.getElementById('avatar-stage');
  if(!hero||!stage)return;
  const AREAS=[
-  {k:'motion',href:'#motion-projects',label:'Motion',scene:sceneBtn},
+  {k:'ilu',href:'#illustration-projects',label:t('Ilustración','Illustration'),scene:sceneIlu},
   {k:'brand',href:'#branding-projects',label:t('Branding y diseño','Branding & design'),scene:sceneClick},
-  {k:'ilu',href:'#illustration-projects',label:t('Ilustración','Illustration'),scene:sceneIlu}];
+  {k:'motion',href:'#motion-projects',label:'Motion',scene:sceneBtn}];
  const nav=document.createElement('nav');
  nav.className='hands-menu';nav.id='hands-menu';nav.setAttribute('aria-label',t('Áreas de trabajo','Areas of work'));
  const poses=AREAS.map((a,i)=>{
   const link=document.createElement('a');
-  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--d',(.1+.15*i)+'s');link.style.setProperty('--giro',[-60,70,50][i]+'deg');link.tabIndex=-1;
+  link.className=`hand hand-${a.k}`;link.href=a.href;link.style.setProperty('--d',(.1+.15*i)+'s');link.style.setProperty('--giro',[-50,-70,60][i]+'deg');link.tabIndex=-1;
   link.innerHTML=`<svg viewBox="${i===1?'8 16 392 236':'0 0 400 300'}" aria-hidden="true"></svg><span>${a.label}</span>`;
   nav.appendChild(link);
-  // Kevin es zurdo: los tres dibujos van espejados
-  return a.scene(el('g',{transform:`translate(${i===1?408:400} 0) scale(-1 1)`},link.querySelector('svg')));
+  return a.scene(link.querySelector('svg'));
  });
  hero.appendChild(nav);
  stage.setAttribute('aria-controls','hands-menu');stage.setAttribute('aria-expanded','false');
