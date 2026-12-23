@@ -216,7 +216,7 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 .cs-book::after{top:12px;bottom:auto}
 .cs-grid figure.fit img{object-fit:contain;object-position:50% 50%;background:var(--paper-2)}
 /* v110 — cierre de cada caso: contacto */
-.cs-contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px);align-items:end;margin:clamp(56px,7vw,112px) var(--gut) 0;padding:clamp(32px,4vw,56px);background:var(--paper-2);border-radius:var(--r)}
+.cs-contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px);align-items:end;margin:clamp(56px,7vw,112px) var(--gut);padding:clamp(32px,4vw,56px);background:var(--paper-2);border-radius:var(--r)}
 .cs-contact h2{font-size:clamp(28px,3.4vw,52px);letter-spacing:-.04em;line-height:1;margin-top:10px}
 .cs-contact-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
 .cs-contact-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--plum);color:var(--paper);text-decoration:none;font:500 14px var(--display);letter-spacing:.04em}
@@ -279,7 +279,7 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 /* siguiente caso con su pieza */
 .cs-nextcase{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,28vw,420px);column-gap:clamp(24px,4vw,72px);align-items:center;padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(40px,4vw,64px)}
 .cs-nextcase small{align-self:end}
-.cs-nextcase strong{align-self:start;font-size:clamp(44px,7vw,112px)}
+.cs-nextcase strong{align-self:start;font-size:clamp(44px,6.2vw,112px)}
 .cs-nextcase img{grid-column:2;grid-row:1/3;width:100%;aspect-ratio:5/3;object-fit:cover;object-position:50% 30%;border-radius:var(--r);background:#14112a;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .cs-nextcase:hover img{transform:scale(1.03)}
 @media(max-width:680px){

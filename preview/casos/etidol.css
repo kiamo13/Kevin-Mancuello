@@ -24,7 +24,7 @@ body{--et-azul:#0978c0;--et-naranja:#e3631f;--violet:#0868a8}
 .et-titulo{font:400 clamp(36px,6.4vw,108px)/1.02 var(--titular);letter-spacing:-.012em}
 .et-nota{margin-top:20px;font:600 18px/1.4 var(--display)}
 .et-barro .et-nota{color:var(--ink)}
-.et-capa img{height:min(68vh,760px);width:auto;margin:24px auto 0}
+.et-capa img{height:min(68vh,760px);width:auto;object-fit:contain;margin:24px auto 0}
 /* el título se repite para que la ola lo repinte; quieto, se lee una sola vez */
 .et-paso:not(.is-live) .et-barro .et-titulo{visibility:hidden}
 @media(max-width:860px){.et-escena{grid-template-columns:1fr}.et-paso:not(.is-live) .et-barro .et-titulo{display:none}}
