@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Genera la versión en inglés (preview/en/) a partir del HTML en español y de textos.txt.
-Uso: python3 herramientas/ingles/traducir.py. Los archivos de preview/en/ no se editan a mano."""
+"""Genera la versión en inglés (en/) a partir del HTML en español y de textos.txt.
+Uso: python3 herramientas/ingles/traducir.py. Los archivos de en/ no se editan a mano."""
 import html,pathlib,re,sys
 AQUI=pathlib.Path(__file__).resolve().parent
-P=AQUI.parents[1]/'preview'
-BASE='https://kiamo13.github.io/Kevin-Mancuello/preview/'
+P=AQUI.parents[1]
+BASE='https://kiamo13.github.io/Kevin-Mancuello/'
 norm=lambda t:re.sub(r'\s+',' ',html.unescape(t).replace('\xa0',' ')).strip()
 T={}
 for l in (AQUI/'textos.txt').read_text('utf-8').splitlines():

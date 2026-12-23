@@ -1,0 +1,2 @@
+# Solo para Cloudflare Pages. GitHub Pages usa los puentes de preview/ y el 404.
+/preview/* /:splat 301

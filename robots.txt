@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kiamo13.github.io/Kevin-Mancuello/preview/sitemap.xml
+Sitemap: https://kiamo13.github.io/Kevin-Mancuello/sitemap.xml
