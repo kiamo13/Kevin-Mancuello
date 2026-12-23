@@ -1203,10 +1203,7 @@ video.project-img{background:#14112A}
 /* v73 — el recorrido en celular: la descripción sube para que la cara flotante «MENÚ» no la tape */
 @media(max-width:680px){.journey-steps li{bottom:clamp(96px,14svh,120px)}.journey-steps p{padding-right:8px}}
 
-/* v73 — nombre del hero más agresivo: más grande, KEVIN se sale por la izquierda y MANCUELLO por la derecha;
-   mientras el hero está fijo, cada línea se abre hacia su lado */
-.hero-giant span:first-child{translate:calc(var(--hd,0) * -1vw) 0}
-.hero-giant span:last-child{translate:calc(var(--hd,0) * 1vw) 0}
+/* v73 — nombre del hero más agresivo: más grande, KEVIN se sale por la izquierda y MANCUELLO por la derecha */
 @media(min-width:681px){
   .hero-giant{font-size:clamp(170px,31vw,480px);top:45%;line-height:.7}
   .hero-giant span:first-child{margin-left:-14vw}
@@ -1843,3 +1840,33 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .ojos-cerrados .avatar-svg :is(#cara_ojos_abiertos_neutro,#ojos,#pupila_1,#pupila_2,#brillito){visibility:hidden!important}
 .ojos-cerrados .avatar-svg #cara_ojos_abiertos_neutro_copia{visibility:visible!important}
 .apertura{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+
+/* v193 — portada: la cabeza entera, al centro, y el nombre pegado a ella. Todo sale del alto de la ventana (--H):
+   --cab es el alto de la cabeza; --w el ancho de MANCUELLO, medido para que «MAN» quede siempre a la izquierda de la
+   oreja; --k el ancho de KEVIN, que termina apenas detrás del pelo */
+@media(min-width:681px){
+  .hero{min-height:500px!important;height:100svh!important;max-height:none!important;
+    --H:max(500px,100svh);--gut:clamp(22px,5vw,76px);--aire:calc(210px + clamp(64px,8.5vh,104px));
+    --cab:min(var(--H)*.85,var(--H)*1.05 - 125px,(100vw - 2*var(--gut))*.5);
+    --w:min(100vw - 2*var(--gut),(var(--H) - var(--aire) + .083*var(--cab))/.387);
+    --k:calc(var(--w)/2 - .21*var(--cab));--x:calc(50% - var(--w)/2)}
+  .hero .hero-giant{left:var(--x);width:var(--w);transform:none;align-items:flex-start;line-height:.7;
+    top:calc(92px + (var(--H) - var(--aire) + .083*var(--cab) - .387*var(--w))/2);font-size:calc(var(--k)*.562)}
+  .hero .hero-giant span{align-self:flex-start;margin:0 0 0 -.033em}
+  .hero .hero-giant span:last-child{font-size:calc(var(--w)*.238);margin:.17em 0 0 -.033em}
+  .hero .hero-character{width:calc(var(--cab)*.853)!important;height:var(--cab)!important;bottom:1.5%!important;
+    left:calc(50% - .4265*var(--cab));transform:none;transform-origin:50% 50%}
+  .hero .hero-greeting,.hero .hero-scroll{left:var(--x)}
+  .hero .hero-role,.hero .hero-contact{right:var(--x)}
+}
+/* tableta vertical: el nombre arriba a todo el ancho y la cabeza debajo */
+@media(min-width:681px) and (max-aspect-ratio:1/1){
+  .hero{--w:calc(100vw - 2*var(--gut));--k:var(--w);--cab:min(var(--H) - 92px - .56*var(--w),86vw)}
+  .hero .hero-giant{top:100px}
+}
+/* celular: KEVIN y MANCUELLO con el mismo ancho */
+@media(max-width:680px){
+  .hero .hero-giant{font-size:calc((100vw - 36px)*.562)}
+  .hero .hero-giant span{align-self:flex-start;margin-left:calc(var(--gut) - .033em)}
+  .hero .hero-giant span:last-child{font-size:.424em}
+}

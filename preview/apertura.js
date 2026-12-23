@@ -46,18 +46,17 @@
   }
   // la actuación: cae estirada, se aplasta con el golpe, se vuelca con todo el peso, queda colgando un instante y vuelve pasándose dos veces
   const curva=(s,k)=>{for(let i=1;i<k.length;i++)if(s<k[i][0]){const [a,v,e=0]=k[i-1],[b,w]=k[i];let u=(s-a)/(b-a);u=e===1?1-(1-u)**2.4:e===2?u*u:suave(u);return v+(w-v)*u;}return k[k.length-1][1];};
-  const LADO=1;
   function pose(s){
     const cae=Math.min(1,s/GOLPE);
     const alto=s<GOLPE?-(base+cab.h*.02)*(1-cae**2):curva(s,[[GOLPE,0,1],[.50,-cab.h*.055,2],[.64,0]]);
     const estira=curva(s,[[0,1.1],[GOLPE-.02,1.15,1],[GOLPE+.045,.76,1],[.52,1.07],[.66,.95],[.82,1.015],[1,1]]);
-    const giro=(W<700?.55:1)*LADO*curva(s,[[0,-7],[GOLPE,-4,1],[.44,-2],[.74,19,1],[.86,20.5],[1.14,-7.5],[1.38,3.2],[1.6,-1],[TOTAL-.1,0]]);
+    const giro=(W<700?.55:1)*curva(s,[[0,-7],[GOLPE,-4,1],[.44,-2],[.74,19,1],[.86,20.5],[1.14,-7.5],[1.38,3.2],[1.6,-1],[TOTAL-.1,0]]);
     // al volcarse rueda sobre la pera: el apoyo se corre hacia el mismo lado
     return{y:alto,g:giro,x:W<700?0:giro/20*cab.w*.10,e:estira};
   }
   const mirar=(x,y)=>document.dispatchEvent(new CustomEvent('km:mirar',{detail:{x:caja.left+x*W,y:caja.top+y*H}}));
   // qué hacen los ojos: miran abajo al caer, se cierran con el golpe, buscan el equilibrio y vuelven a vos
-  const OJOS=[[0,()=>mirar(.5,1.3)],[.46,()=>mirar(LADO>0?.02:.98,.35)],[1.0,()=>mirar(LADO>0?.95:.05,.5)],[1.42,()=>mirar(.5,.6)]];
+  const OJOS=[[0,()=>mirar(.5,1.3)],[.46,()=>mirar(.02,.35)],[1.0,()=>mirar(.95,.5)],[1.42,()=>mirar(.5,.6)]];
   let t0=0,i=0,listo=false;
   function terminar(){
     if(listo)return;listo=true;
