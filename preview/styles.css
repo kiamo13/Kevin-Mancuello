@@ -978,7 +978,7 @@ section[id],footer[id]{scroll-margin-top:88px}
 .fluid-cursor{
   position:fixed;inset:0;z-index:24;display:block;
   width:100vw;height:100vh;pointer-events:none;
-  opacity:0;mix-blend-mode:difference;
+  opacity:0;
   transition:opacity .12s linear;image-rendering:auto;
 }
 .fluid-cursor.is-active{opacity:1}
@@ -1625,7 +1625,6 @@ html.is-lite #avatar-mount{filter:none}
     html:not(.is-lite) .about-portrait{animation:about-sube linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
   }
 }
-.luz-en-retrato #fluid-cursor{opacity:0;transition:opacity .35s ease}
 @keyframes about-sube{from{transform:translateY(96px)}to{transform:none}}
 
 /* Qué hago: lista a todo el ancho; cada servicio lleva a un trabajo que lo muestra */
@@ -1838,3 +1837,10 @@ html.is-lite #avatar-mount{filter:none}
 /* v184 — franja de clientes: cada logo con su alto propio, para que todos pesen parecido y la separación sea pareja */
 .clients-row img[src]{height:calc(var(--h,40)*clamp(.82px,.0695vw,1.25px));max-width:none}
 .clients-row{gap:clamp(36px,4.4vw,76px);padding-right:clamp(36px,4.4vw,76px)}
+/* v184 — borde líquido entre secciones (script.js): la curva reemplaza a la esquina redondeada fija */
+.borde-vivo{position:relative;height:0;pointer-events:none}
+.borde-vivo svg{position:absolute;left:0;width:100%;height:calc(152px + var(--km-r));top:calc(-150px - 2*var(--km-r));display:block}
+.con-borde{border-radius:0!important}
+.clients-band{padding-bottom:calc(clamp(40px,4.4vw,64px) + var(--km-r))}
+/* en Sobre mí la luz reemplaza al puntero; los enlaces conservan el suyo */
+.cursor-luz .about-section,.cursor-luz .about-section :not(a){cursor:none}
