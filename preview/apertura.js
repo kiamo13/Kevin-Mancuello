@@ -50,7 +50,7 @@
     const cae=Math.min(1,s/GOLPE);
     const alto=s<GOLPE?-(base+cab.h*.02)*(1-cae**2):curva(s,[[GOLPE,0,1],[.50,-cab.h*.055,2],[.64,0]]);
     const estira=curva(s,[[0,1.1],[GOLPE-.02,1.15,1],[GOLPE+.045,.76,1],[.52,1.07],[.66,.95],[.82,1.015],[1,1]]);
-    const giro=(W<700?.55:1)*(W>H?-1:1)*curva(s,[[0,-7],[GOLPE,-4,1],[.44,-2],[.74,19,1],[.86,20.5],[1.14,-7.5],[1.38,3.2],[1.6,-1],[TOTAL-.1,0]]);
+    const giro=(W<700?.55:1)*curva(s,[[0,-7],[GOLPE,-4,1],[.44,-2],[.74,19,1],[.86,20.5],[1.14,-7.5],[1.38,3.2],[1.6,-1],[TOTAL-.1,0]]);
     // al volcarse rueda sobre la pera: el apoyo se corre hacia el mismo lado
     return{y:alto,g:giro,x:W<700?0:giro/20*cab.w*.10,e:estira};
   }
