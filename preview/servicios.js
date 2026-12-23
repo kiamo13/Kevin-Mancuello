@@ -1,0 +1,75 @@
+// Qué hago: con el scroll, cada servicio se muestra haciendo lo que dice. Sin JS o con movimiento reducido queda la lista con enlaces.
+(()=>{
+  const paso=document.querySelector('.services-paso');
+  if(!paso||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const $=(q,d=paso)=>[...d.querySelectorAll(q)];
+  const items=$('.services-list li'),mundos=$('.sm'),muestra=$('.services-muestra')[0];
+  const piezas=$('.sm-piezas')[0],calcos=$('.sm-melvi i'),tira=$('.sm-tira')[0],vinetas=$('.sm-vinetas>div'),marco=$('.sm-marco')[0],formatos=$('.sm-marco img');
+  const N=24,COLS=6,FILAS=4;
+  const cuadro=(el,k)=>{el.style.backgroundPosition=`${k%COLS*100/(COLS-1)}% ${Math.floor(k/COLS)*100/(FILAS-1)}%`};
+  for(let k=0;k<N;k++)cuadro(tira.appendChild(document.createElement('i')),k);
+  // Página de historieta: cada viñeta es un polígono (en % de la muestra) y el lado desde el que se abre
+  const PAGINA=[
+    [[0,0],[39,0],[33,45],[0,49]],
+    [[41,0],[100,0],[100,38],[35.5,44.6]],
+    [[0,51],[47,46.2],[42,74],[0,72]],
+    [[49,46],[100,40.4],[100,70],[44,74.3]],
+    [[0,74],[30,75.4],[34,100],[0,100]],
+    [[32,75.6],[100,72.3],[100,100],[36,100]]
+  ];
+  // Las piezas reales de la campaña: horizontal, story y pantalla de vía pública
+  const FORMATOS=[1500/844,.7,478/596];
+  const marcos=FORMATOS.map(()=>muestra.querySelector('.sm-formatos').insertBefore(document.createElement('b'),marco));
+  vinetas.forEach((v,i)=>{
+    const x=PAGINA[i].map(p=>p[0]),y=PAGINA[i].map(p=>p[1]),im=v.firstElementChild;
+    const x0=Math.min(...x),y0=Math.min(...y);
+    im.style.cssText=`left:${x0}%;top:${y0}%;width:${Math.max(...x)-x0}%;height:${Math.max(...y)-y0}%`;
+  });
+  paso.classList.add('is-live');
+  const tope=v=>Math.min(1,Math.max(0,v)),suave=v=>v*v*(3-2*v),mezcla=(a,b,k)=>a+(b-a)*k;
+  let pedido=0,activo=-1;
+  const caja=r=>{const w=muestra.offsetWidth*.82,h=muestra.offsetHeight*.84;return r>w/h?[w,w/r]:[h*r,h]};
+  const pintar=()=>{
+    pedido=0;
+    const r=paso.getBoundingClientRect();
+    if(r.top>innerHeight||r.bottom<0)return;
+    const p=tope(-r.top/(r.height-innerHeight))*3.999,n=Math.floor(p),q=p-n;
+    if(n!==activo){activo=n;items.forEach((li,i)=>li.classList.toggle('is-on',i===n))}
+    // el mundo siguiente sube sobre el anterior en el último tramo de cada paso
+    const sube=n<3?suave(tope((q-.86)/.14)):0;
+    mundos.forEach((m,i)=>{
+      const k=i<=n?1:i===n+1?sube:0;
+      m.style.visibility=k?'visible':'hidden';
+      m.style.clipPath=k<1?`inset(${((1-k)*100).toFixed(2)}% 0 0)`:'none';
+    });
+    const avance=i=>i<n?1:i>n?0:q;
+    // 1. del logotipo solo a sus aplicaciones
+    let k=suave(tope((avance(0)-.12)/.5));
+    piezas.style.transform=`scale(${mezcla(2.08,1,k).toFixed(4)})`;
+    // 2. el scroll es la línea de tiempo
+    k=Math.round(tope(avance(1)/.78)*(N-1));
+    calcos.forEach((c,i)=>cuadro(c,Math.max(0,k-(calcos.length-1-i)*3)));
+    tira.style.setProperty('--k',k);
+    [...tira.children].forEach((c,i)=>c.classList.toggle('is-on',i===k));
+    // 3. las viñetas se abren en orden de lectura
+    vinetas.forEach((v,i)=>{
+      const a=suave(tope((avance(2)*1.35-i*.13+.05)/.26)),P=PAGINA[i],izq=i%2===0;
+      const pts=[mezcla(izq?P[0][0]:P[1][0],P[0][0],a),P[0][1],mezcla(izq?P[0][0]:P[1][0],P[1][0],a),P[1][1],mezcla(izq?P[3][0]:P[2][0],P[2][0],a),P[2][1],mezcla(izq?P[3][0]:P[2][0],P[3][0],a),P[3][1]];
+      v.style.clipPath=`polygon(${[0,2,4,6].map(j=>pts[j].toFixed(2)+'% '+pts[j+1].toFixed(2)+'%').join(',')})`;
+      v.firstElementChild.style.transform=`scale(${mezcla(1.3,1.02,a).toFixed(4)})`;
+    });
+    // 4. la misma campaña cambia de formato
+    const f=tope((avance(3)-.1)/.8)*2,j=Math.min(1,Math.floor(f)),c=suave(tope((f-j-.2)/.6)),A=caja(FORMATOS[j]),B=caja(FORMATOS[j+1]);
+    marco.style.width=mezcla(A[0],B[0],c).toFixed(1)+'px';marco.style.height=mezcla(A[1],B[1],c).toFixed(1)+'px';
+    formatos.forEach((im,i)=>{im.style.opacity=i<=j?1:i===j+1?tope((c-.3)/.4):0});
+    marcos.forEach((b,i)=>{const t=caja(FORMATOS[i]);b.style.width=t[0].toFixed(1)+'px';b.style.height=t[1].toFixed(1)+'px'});
+  };
+  const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
+  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);
+  // con teclado, el foco lleva la escena al servicio enfocado
+  items.forEach((li,i)=>li.querySelector('a').addEventListener('focus',e=>{
+    if(!e.target.matches(':focus-visible')||i===activo)return;
+    const r=paso.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.6)/4,behavior:'instant'});
+  }));
+  pintar();
+})();

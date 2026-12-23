@@ -1,0 +1,29 @@
+/* Ilustración: la máscara que cierra «La noche del Luisón» se dibuja desde los ojos. Tipografías, grilla y barra son las del sitio (case.css). */
+.lu-paso{margin-top:clamp(48px,6vw,96px);background:#15161a;color:#ece9e2}
+.lu-paso+#personal{margin-top:0}
+.lu-escena{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center;padding:clamp(48px,6vw,96px) var(--gut)}
+.lu-mascara img,.lu-mascara canvas{display:block;width:100%;height:auto}
+.lu-mascara img{clip-path:inset(0 0 0 1%)}
+.lu-texto h2{margin:0;font:400 clamp(44px,5.6vw,96px)/1.02 var(--titular);letter-spacing:-.012em}
+.lu-texto p{max-width:34ch;margin:clamp(18px,2vw,28px) 0 0;font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.lu-leer{min-height:52px;margin-top:clamp(22px,2.4vw,34px);padding:0 26px;border:0;border-radius:999px;background:#ece9e2;color:#15161a;font:600 16px var(--display);cursor:pointer}
+.lu-leer:hover{background:var(--acid)}
+.lu-leer:focus-visible{outline:3px solid var(--acid);outline-offset:4px}
+
+.lu-paso.is-live{height:320vh}
+.is-live .lu-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:56px;padding-bottom:0}
+.is-live .lu-mascara{order:2;justify-self:center}
+.is-live .lu-mascara canvas{width:auto;height:calc(100vh - 80px);height:calc(100svh - 80px);aspect-ratio:990/1400}
+@media(min-width:861px){.lu-mascara{order:2}}
+@media(max-width:860px) and (orientation:portrait){
+  .lu-escena{display:block}
+  .lu-texto{margin-top:28px}
+  .is-live .lu-escena{padding:0}
+  .is-live .lu-mascara{position:absolute;left:50%;top:64px;transform:translateX(-50%)}
+  .is-live .lu-mascara canvas{height:min(calc(100vh - 300px),141vw);height:min(calc(100svh - 300px),141vw)}
+  .is-live .lu-texto{position:absolute;inset:auto var(--gut) 22px;margin:0}
+  .lu-texto h2{font-size:clamp(34px,10.4vw,56px)}
+  .lu-texto p{margin-top:12px;font-size:17px;line-height:1.4}
+  .lu-leer{margin-top:16px}
+}
+@media(max-height:500px) and (orientation:landscape){.lu-texto h2{font-size:34px}.lu-texto p{margin-top:10px;font-size:16px}.lu-leer{min-height:44px;margin-top:14px}}
