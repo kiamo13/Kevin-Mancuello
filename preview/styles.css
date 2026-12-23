@@ -1844,3 +1844,10 @@ html.is-lite #avatar-mount{filter:none}
 .clients-band{padding-bottom:calc(clamp(40px,4.4vw,64px) + var(--km-r))}
 /* en Sobre mí la luz reemplaza al puntero; los enlaces conservan el suyo */
 .cursor-luz .about-section,.cursor-luz .about-section :not(a){cursor:none}
+.fluid-negativo{mix-blend-mode:difference}
+.fluid-negativo.is-active{opacity:.96}
+/* con la estela encendida el violeta baja, para que la luz se note; los textos no cambian */
+.about-section{transition:background-color .6s ease}
+.borde-luz path{transition:fill .6s ease}
+.cursor-luz .about-section{background-color:#37208F}
+.cursor-luz .borde-luz path{fill:#37208F}

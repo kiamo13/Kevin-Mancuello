@@ -576,19 +576,20 @@
   let fluidAlive=false,fluidBox={x0:0,y0:0,x1:0,y1:0};
   let fluidPendingSplats=[];
   /* v184 — cada sección tiene su propio efecto y termina justo en su borde: el sombreador resuelve por píxel qué zona hay debajo.
-     Contorno: solo la línea del fluido, con un filo del color del fondo para que se lea sobre los títulos.
-     Mapa (Mi recorrido): curvas de nivel. Luz (Sobre mí): el cursor es una estela de luz.
-     Los rayos X del avatar y de los bocetos quedan dentro de la línea. */
+     Negativo (portada): la mancha llena invierte los colores y deja ver el cráneo; va en un lienzo aparte, en «difference».
+     Contorno: solo el borde del fluido, en un color. Luz (Sobre mí): el cursor es una estela de luz.
+     Boceto: sobre esas tarjetas el dibujo ya ocupa la mancha, así que acá no se pinta nada. */
   const FLUID_ZONAS={
-    indigo:{linea:[132,255,0],fondo:[35,31,70],tipo:0},
-    papel:{linea:[110,63,255],fondo:[244,242,237],tipo:0},
-    luz:{linea:[255,255,255],fondo:[110,63,255],tipo:2},
-    mapa:{linea:[132,255,0],fondo:[35,31,70],tipo:1},
-    lima:{linea:[35,31,70],fondo:[132,255,0],tipo:0}
+    negativo:{linea:[255,255,255],tipo:3},
+    violeta:{linea:[110,63,255],tipo:0},
+    luz:{linea:[35,31,70],tipo:2},
+    lima:{linea:[132,255,0],tipo:0},
+    indigo:{linea:[35,31,70],tipo:0},
+    boceto:{linea:[0,0,0],tipo:4}
   };
-  const FLUID_MAX=4,LUZ_N=18;
-  const fluidZones=[...document.querySelectorAll('[data-fluid]')].map(el=>({el,z:FLUID_ZONAS[el.dataset.fluid]||FLUID_ZONAS.indigo,r:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,borde:null}));
-  const zRect=new Float32Array(FLUID_MAX*4),zLinea=new Float32Array(FLUID_MAX*4),zFondo=new Float32Array(FLUID_MAX*3),zBorde=new Float32Array(FLUID_MAX*2);
+  const FLUID_MAX=8,LUZ_N=18;
+  const fluidZones=[...document.querySelectorAll('[data-fluid],.project-visual[data-boceto]')].map(el=>({el,z:FLUID_ZONAS[el.dataset.fluid||'boceto']||FLUID_ZONAS.lima,r:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,borde:null}));
+  const zRect=new Float32Array(FLUID_MAX*4),zLinea=new Float32Array(FLUID_MAX*4),zBorde=new Float32Array(FLUID_MAX*2);
   let zCount=0;
   // zonas que toca la mancha (o la luz) en este cuadro, en el orden de la página: la última gana
   function readFluidZones(){
@@ -598,9 +599,8 @@
       if(zCount===FLUID_MAX)break;
       const r=f.el.getBoundingClientRect(),alto=f.borde?f.borde.reposo:0;
       if(r.bottom<=Math.max(y0,0)||r.top-160>=Math.min(y1,window.innerHeight))continue;
-      zRect.set([r.left,r.top-alto,r.right,r.bottom+60],zCount*4);
-      zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo],zCount*4);
-      zFondo.set(f.z.fondo.map(v=>v/255),zCount*3);
+      zRect.set([r.left,r.top-alto,r.right,r.bottom+(f.z.tipo===4?0:60)],zCount*4);
+      zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo===2&&fluidCoarse?0:f.z.tipo],zCount*4);
       zBorde.set([f.r,f.borde?f.borde.fila:-1],zCount*2);
       zCount++;
     }
@@ -633,7 +633,7 @@
     return luz.k!==luz.meta||(luz.k>0&&(Math.hypot(fluidTarget.x-luz.x,fluidTarget.y-luz.y)>.3||Math.hypot(fin.x-luz.x,fin.y-luz.y)>.3));
   }
   function luzMeta(on){
-    luz.meta=on?1:0;
+    luz.meta=on&&!fluidCoarse?1:0;
     document.documentElement.classList.toggle('cursor-luz',on&&!!glProg&&!fluidCoarse);
   }
 
@@ -642,8 +642,8 @@
   const BN=41,bordes=[];
   const bordeTex=new Uint8Array(64*4);
   if(!reducedMotion&&!document.documentElement.classList.contains('is-lite')){
-    fluidZones.filter(f=>f.r>0).slice(0,4).forEach((f,fila)=>{
-      const caja=document.createElement('div');caja.className='borde-vivo';caja.setAttribute('aria-hidden','true');
+    fluidZones.filter(f=>f.r>0&&f.z.tipo!==4).slice(0,4).forEach((f,fila)=>{
+      const caja=document.createElement('div');caja.className='borde-vivo'+(f.z.tipo===2?' borde-luz':'');caja.setAttribute('aria-hidden','true');
       caja.style.zIndex=getComputedStyle(f.el).zIndex;
       caja.innerHTML='<svg preserveAspectRatio="none"><path/></svg>';
       f.el.before(caja);f.el.classList.add('con-borde');
@@ -709,6 +709,20 @@
       if(bordes.some(b=>Math.abs(b.f.el.getBoundingClientRect().top-b.reposo-e.clientY)<140))despertarBordes();
     },{passive:true});
   }
+  // el negativo se copia a un lienzo propio porque la mezcla «difference» vale para todo el elemento
+  const negCanvas=document.createElement('canvas');negCanvas.className='fluid-cursor fluid-negativo';negCanvas.setAttribute('aria-hidden','true');
+  const negCtx=negCanvas.getContext('2d');let negOn=false;
+  if(fluidCanvas)fluidCanvas.after(negCanvas);
+  function hayNegativo(){for(let i=0;i<zCount;i++)if(zLinea[i*4+3]===3)return true;return false;}
+  function pintarNegativo(src){
+    if(negOn)negCtx.clearRect(0,0,negCanvas.width,negCanvas.height);
+    if(!!src!==negOn)negCanvas.classList.toggle('is-active',!!src);
+    negOn=!!src;if(!src)return;
+    if(negCanvas.width!==src.width||negCanvas.height!==src.height){negCanvas.width=src.width;negCanvas.height=src.height;}
+    const e=src.width/window.innerWidth,x=Math.max(0,Math.floor((fluidBox.x0-60)*e)),y=Math.max(0,Math.floor((fluidBox.y0-60)*e));
+    const w=Math.min(src.width,Math.ceil((fluidBox.x1+60)*e))-x,h=Math.min(src.height,Math.ceil((fluidBox.y1+60)*e))-y;
+    if(w>0&&h>0)negCtx.drawImage(src,x,y,w,h,x,y,w,h);
+  }
   let fluidOnSketch=false;
   // el enlace de la tarjeta cubre la pieza, así que la zona del boceto se busca por posición
   function sketchZoneAt(x,y){
@@ -728,39 +742,36 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D t;uniform sampler2D bt;uniform vec2 res;uniform vec2 win;uniform int num;uniform vec4 zr[${FLUID_MAX}];uniform vec4 zl[${FLUID_MAX}];uniform vec3 zf[${FLUID_MAX}];uniform vec2 zb[${FLUID_MAX}];uniform float mascara;uniform float luzk;uniform vec3 lp[${LUZ_N}];uniform vec4 lc;varying vec2 uv;
+uniform sampler2D t;uniform sampler2D bt;uniform vec2 res;uniform vec2 win;uniform int num;uniform vec4 zr[${FLUID_MAX}];uniform vec4 zl[${FLUID_MAX}];uniform vec2 zb[${FLUID_MAX}];uniform float mascara;uniform float luzk;uniform vec3 lp[${LUZ_N}];uniform vec4 lc;varying vec2 uv;
 vec4 cub(float v){vec4 n=vec4(1.,2.,3.,4.)-v;vec4 s=n*n*n;float x=s.x;float y=s.y-4.*s.x;float z=s.z-4.*s.y+6.*s.x;return vec4(x,y,z,6.-x-y-z)/6.;}
 float bic(vec2 c){c=c*res-.5;vec2 f=fract(c);c-=f;vec4 xc=cub(f.x);vec4 yc=cub(f.y);
 vec4 o=c.xxyy+vec2(-.5,1.5).xyxy;vec4 s=vec4(xc.xz+xc.yw,yc.xz+yc.yw);o=(o+vec4(xc.yw,yc.yw)/s)/res.xxyy;
 float a0=texture2D(t,o.xz).r;float a1=texture2D(t,o.yz).r;float a2=texture2D(t,o.xw).r;float a3=texture2D(t,o.yw).r;
 float sx=s.x/(s.x+s.y);float sy=s.z/(s.z+s.w);return mix(mix(a3,a2,sx),mix(a1,a0,sx),sy);}
-float banda(float d,float w){return smoothstep(-.7,.7,d)*(1.-smoothstep(w-.7,w+.7,d));}
 void main(){
   float a=bic(uv);
-  if(mascara>.5){float k=smoothstep(.27,.33,a);gl_FragColor=vec4(k);return;}
+  float k=smoothstep(.26,.34,a);
+  if(mascara>1.5){gl_FragColor=vec4(k);return;}
   if(a<.12&&luzk<=0.){gl_FragColor=vec4(0.);return;}
-  vec2 p=uv*win;vec4 l=vec4(0.);vec3 f=vec3(0.);
+  vec2 p=uv*win;vec4 l=vec4(0.);
   for(int i=0;i<${FLUID_MAX};i++){if(i>=num)break;vec4 r=zr[i];vec2 q=p;
     if(zb[i].y>=0.)q.y+=min(1.,max(0.,1.-(p.y-r.y-60.)/200.))*(texture2D(bt,vec2((p.x-r.x)/(r.z-r.x)*63./64.+.5/64.,(zb[i].y+.5)/4.)).r*200.-50.);
-    vec2 h=(r.zw-r.xy)*.5;vec2 e=abs(q-(r.xy+r.zw)*.5)-h;float o=q.y<(r.y+r.w)*.5?zb[i].x:0.;e+=o;
-    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));f=mix(f,zf[i],step(.5,c));}
+    vec2 h=(r.zw-r.xy)*.5;vec2 e=abs(q-(r.xy+r.zw)*.5)-h;float o=q.y<(r.y+r.w)*.5||zl[i].a>3.5?zb[i].x:0.;e+=o;
+    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));}
+  bool neg=l.a>2.5&&l.a<3.5;
+  if(mascara>.5){gl_FragColor=vec4(neg?k:0.);return;}
+  if(l.a>2.5){gl_FragColor=vec4(0.);return;}
   if(l.a>1.5){
-    // luz: un núcleo blanco que se afina y un resplandor que se suma a lo que hay debajo
+    // luz: el violeta que ilumina el retrato, sin núcleo duro; se suma a lo que hay debajo
     if(p.x<lc.x||p.y<lc.y||p.x>lc.z||p.y>lc.w){gl_FragColor=vec4(0.);return;}
     float n=0.,g=0.;
     for(int i=0;i<${LUZ_N-1};i++){vec3 A=lp[i],B=lp[i+1];vec2 ab=B.xy-A.xy,ap=p-A.xy;float h=clamp(dot(ap,ab)/max(dot(ab,ab),.001),0.,1.);
-      float d=length(ap-ab*h),w=mix(A.z,B.z,h),s=1.2+7.*w*w;
-      n=max(n,(1.-smoothstep(s*.35,s,d))*w);g=max(g,w*w*(exp(-d*d/(2.*pow(12.+22.*w,2.)))*.55+exp(-d/(30.+110.*w))*.34)*(1.-smoothstep(110.,270.,d)));}
-    vec3 c=(vec3(1.,.97,.9)*n+vec3(.62,.46,.3)*g)*luzk;
-    gl_FragColor=vec4(c,n*luzk*.6);return;
+      float d=length(ap-ab*h),w=mix(A.z,B.z,h),s=8.+18.*w;
+      n=max(n,w*exp(-d*d/(2.*s*s)));g=max(g,w*(exp(-d*d/(2.*pow(26.+44.*w,2.)))*.5+exp(-d/(40.+70.*w))*.4)*(1.-smoothstep(110.,270.,d)));}
+    gl_FragColor=vec4((vec3(.24,.27,.30)*n+vec3(.40,.20,.92)*g)*luzk,0.);return;
   }
-  if(a<.12){gl_FragColor=vec4(0.);return;}
-  // distancia en píxeles al contorno; donde el fluido se disuelve la línea engorda como un pincel cargado
-  vec2 px=1.5/win;vec2 gr=vec2(bic(uv+vec2(px.x,0.))-a,bic(uv+vec2(0.,px.y))-a)/1.5;float m=max(length(gr),.0025);
-  float w=mix(9.,2.2,smoothstep(.006,.022,m));
-  float d=(a-.3)/m,k=banda(d,w),halo=banda(d+1.8,w+3.6);
-  if(l.a>.5){float w2=1.4;k=max(k*.999,max(banda((a-.5)/m,w2),banda((a-.7)/m,w2)*step(.7,a+.2)));halo=k;}
-  gl_FragColor=vec4(mix(f,l.rgb,k)*halo,halo);
+  k=max(0.,k-smoothstep(.42,.5,a));
+  gl_FragColor=vec4(l.rgb*k,k);
 }`);
     const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn('Fluido: no compiló el sombreador',gl.getShaderInfoLog(fs));glProg=null;return;}
@@ -778,7 +789,7 @@ void main(){
     [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]));
     gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,64,4,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bordeTex);
     gl.uniform1i(gl.getUniformLocation(pr,'bt'),1);gl.activeTexture(gl.TEXTURE0);
-    glU={res:gl.getUniformLocation(pr,'res'),win:gl.getUniformLocation(pr,'win'),num:gl.getUniformLocation(pr,'num'),zr:gl.getUniformLocation(pr,'zr'),zl:gl.getUniformLocation(pr,'zl'),zf:gl.getUniformLocation(pr,'zf'),zb:gl.getUniformLocation(pr,'zb'),mascara:gl.getUniformLocation(pr,'mascara'),luzk:gl.getUniformLocation(pr,'luzk'),lp:gl.getUniformLocation(pr,'lp'),lc:gl.getUniformLocation(pr,'lc')};
+    glU={res:gl.getUniformLocation(pr,'res'),win:gl.getUniformLocation(pr,'win'),num:gl.getUniformLocation(pr,'num'),zr:gl.getUniformLocation(pr,'zr'),zl:gl.getUniformLocation(pr,'zl'),zb:gl.getUniformLocation(pr,'zb'),mascara:gl.getUniformLocation(pr,'mascara'),luzk:gl.getUniformLocation(pr,'luzk'),lp:gl.getUniformLocation(pr,'lp'),lc:gl.getUniformLocation(pr,'lc')};
     gl.clearColor(0,0,0,0);glTexW=glTexH=0;
   }
   if(fluidGL){
@@ -797,7 +808,7 @@ void main(){
     const gl=fluidGL;
     gl.viewport(0,0,fluidCanvas.width,fluidCanvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    if((!any&&!luz.k)||!glProg){composeFaceRaster();composeSketches();return;}
+    if((!any&&!luz.k)||!glProg){pintarNegativo(null);composeFaceRaster();composeSketches();return;}
     const R=(gKer.length-1)>>1,n=GW*GH;
     for(let id=0;id<n;id++){const v=gD[id];gBA[id]=v>1?1:v;}
     for(let j=0;j<GH;j++){const row=j*GW;for(let i=0;i<GW;i++){let acc=0;for(let k=-R;k<=R;k++){const x=i+k;acc+=gKer[k+R]*gBA[row+(x<0?0:x>=GW?GW-1:x)];}gBB[row+i]=acc;}}
@@ -806,12 +817,13 @@ void main(){
     if(glTexW!==GW||glTexH!==GH){gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GW,GH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);glTexW=GW;glTexH=GH;}
     else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GW,GH,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);
     gl.uniform2f(glU.res,GW,GH);gl.uniform2f(glU.win,window.innerWidth,window.innerHeight);
-    gl.uniform1i(glU.num,zCount);gl.uniform4fv(glU.zr,zRect);gl.uniform4fv(glU.zl,zLinea);gl.uniform3fv(glU.zf,zFondo);gl.uniform2fv(glU.zb,zBorde);
+    gl.uniform1i(glU.num,zCount);gl.uniform4fv(glU.zr,zRect);gl.uniform4fv(glU.zl,zLinea);gl.uniform2fv(glU.zb,zBorde);
     gl.uniform1f(glU.luzk,luz.k);gl.uniform3fv(glU.lp,luz.pts);gl.uniform4f(glU.lc,luz.caja[0],luz.caja[1],luz.caja[2],luz.caja[3]);
     gl.activeTexture(gl.TEXTURE1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,64,4,gl.LUMINANCE,gl.UNSIGNED_BYTE,bordeTex);gl.activeTexture(gl.TEXTURE0);
     // primero la mancha llena, que recorta los rayos X del avatar y de los bocetos; después, lo que se ve
-    if(any&&(fieldNearAvatar()||sketchLayers.some(s=>sketchNear(s)))){gl.uniform1f(glU.mascara,1);gl.drawArrays(gl.TRIANGLES,0,3);}
+    if(any&&(fieldNearAvatar()||sketchLayers.some(s=>sketchNear(s)))){gl.uniform1f(glU.mascara,2);gl.drawArrays(gl.TRIANGLES,0,3);}
     composeFaceRaster();composeSketches();
+    if(any&&hayNegativo()){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,1);gl.drawArrays(gl.TRIANGLES,0,3);pintarNegativo(fluidCanvas);}else pintarNegativo(null);
     gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,0);gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
@@ -985,20 +997,22 @@ void main(){
     fluidBlurCtx.restore();
     const pixels=fluidBlurCtx.getImageData(0,0,fluidWidth,fluidHeight);
     const data=pixels.data;
-    const linea=fluidSourceCtx.createImageData(fluidWidth,fluidHeight),ld=linea.data;
+    const linea=fluidSourceCtx.createImageData(fluidWidth,fluidHeight),ld=linea.data,neg=fluidSourceCtx.createImageData(fluidWidth,fluidHeight);let hayNeg=false;
     for(let i=0,px=0;i<data.length;i+=4,px++){
       const a=data[i+3]/255;
       let t=clamp((a-.26)/.08,0,1);t=t*t*(3-2*t);
       data[i+3]=Math.round(t*255);
       if(!t)continue;
-      const y=((px/fluidWidth)|0)/fluidScale;
-      let z=zCount-1;while(z>0&&(y<zRect[z*4+1]||y>=zRect[z*4+3]))z--;
-      if(z<0)continue;
+      const y=((px/fluidWidth)|0)/fluidScale,x=(px%fluidWidth)/fluidScale;
+      let z=zCount-1;while(z>=0&&(y<zRect[z*4+1]||y>=zRect[z*4+3]||x<zRect[z*4]||x>=zRect[z*4+2]))z--;
+      if(z<0||zLinea[z*4+3]===4)continue;
+      if(zLinea[z*4+3]===3){const n=neg.data;n[i]=n[i+1]=n[i+2]=255;n[i+3]=data[i+3];hayNeg=true;continue;}
       let u=clamp((a-.42)/.08,0,1);u=u*u*(3-2*u);
       for(let c=0;c<3;c++)ld[i+c]=zLinea[z*4+c]*255;
       ld[i+3]=Math.round(Math.max(0,t-u)*255);
     }
     fluidBlurCtx.putImageData(pixels,0,0);
+    fluidSourceCtx.putImageData(neg,0,0);pintarNegativo(hayNeg?fluidSource:null);
     fluidSourceCtx.putImageData(linea,0,0);
     composeFaceRaster();composeSketches();
     fluidCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
