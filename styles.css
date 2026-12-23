@@ -1896,3 +1896,23 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .about-halo{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
 .about-halo::before{content:"";position:absolute;width:520px;height:520px;left:-260px;top:-260px;background:radial-gradient(closest-side,#8A5FFF,rgba(110,63,255,.62) 38%,rgba(110,63,255,.2) 70%,transparent)}
 .luz-pasa .about-halo{opacity:1}
+
+/* v205 — celular: el menú de las dos rayitas ocupa la pantalla entera, con los nombres de las secciones como títulos */
+@media(max-width:680px){
+  .menu-toggle{grid-column:2;justify-self:end;position:relative;z-index:32;margin-right:-11px}
+  .menu-toggle span{width:26px;height:2px;margin:6px auto}
+  .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .main-nav{position:fixed;inset:0;justify-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:center;gap:0;padding:72px 18px 24px;overflow:auto;background:var(--violet);border:0;box-shadow:none;
+    visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .34s cubic-bezier(.6,0,.2,1),visibility 0s .34s}
+  .main-nav.is-open{visibility:visible;clip-path:inset(0);transition:clip-path .42s cubic-bezier(.2,.7,.2,1),visibility 0s}
+  .main-nav a{min-height:0!important;padding:.17em 0;font:400 min(19.5vw,10.2svh)/1 var(--titular);text-transform:uppercase;letter-spacing:-.01em;color:var(--paper);text-decoration:none!important;
+    opacity:0;translate:0 24px;transition:opacity .15s,translate .15s}
+  .main-nav a[aria-current="location"],.main-nav a:active{color:var(--acid)}
+  .main-nav.is-open a{opacity:1;translate:0 0;transition:opacity .3s calc(.1s + var(--i,0)*45ms),translate .5s cubic-bezier(.2,.7,.2,1) calc(.1s + var(--i,0)*45ms)}
+  .main-nav a:nth-child(2){--i:1}.main-nav a:nth-child(3){--i:2}.main-nav a:nth-child(4){--i:3}.main-nav a:nth-child(5){--i:4}.main-nav a:nth-child(6){--i:5}
+  .main-nav .idioma{margin-top:3svh;min-height:44px!important;min-width:44px;padding:0;font:600 17px var(--display);text-transform:none;letter-spacing:0;text-decoration:underline!important;text-decoration-color:var(--acid)!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
+  .con-menu,.con-menu body{overflow:hidden}
+  section[id],footer[id]{scroll-margin-top:-72px}   /* sin barra fija, cada sección abre desde su borde (compensa el scroll-padding) */
+}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){.main-nav,.main-nav.is-open,.main-nav a,.main-nav.is-open a{transition:none}}

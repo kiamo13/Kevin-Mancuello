@@ -1169,13 +1169,13 @@ void main(){
   const nav=document.querySelector('.main-nav');
   if(menuButton&&nav){
     const closeMenu=({restoreFocus=false}={})=>{
-      nav.classList.remove('is-open');
+      nav.classList.remove('is-open');document.documentElement.classList.remove('con-menu');
       menuButton.setAttribute('aria-expanded','false');
       menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');
       if(restoreFocus)menuButton.focus();
     };
     menuButton.addEventListener('click',()=>{
-      const open=nav.classList.toggle('is-open');
+      const open=nav.classList.toggle('is-open');document.documentElement.classList.toggle('con-menu',open);
       menuButton.setAttribute('aria-expanded',String(open));
       menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
       if(open&&window.matchMedia('(max-width: 680px)').matches){
