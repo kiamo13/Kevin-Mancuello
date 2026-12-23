@@ -7,7 +7,7 @@
     img.className='project-sketch';img.alt='';img.decoding='async';
     img.style.objectPosition=visual.dataset.bocetoPos||'';
     visual.appendChild(img);
-    visual.dataset.fluid='tinta';visual.dataset.fluidColor='#84FF00';
+    
     const button=document.createElement('button');
     button.type='button';button.className='project-toggle';
     button.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.2-5L16.4 3.8a1.7 1.7 0 0 1 2.4 0l1.4 1.4a1.7 1.7 0 0 1 0 2.4L9 18.8zM14 6.2l3.8 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -564,7 +564,7 @@
   const fluidBlurCtx=fluidBlur.getContext('2d',{alpha:true,willReadFrequently:true});
   let fluidRaf=0,fluidActive=false,fluidInitialized=false,fluidScale=1,fluidLastFrame=0,fluidIdleTimer=0,fluidLastPointerTime=0;
   let fluidVisualScale=0,fluidScaleTarget=0,fluidCursorSpeed=0,fluidCursorAngle=0;
-  let fluidWidth=0,fluidHeight=0;
+  let fluidWidth=0,fluidHeight=0,fluidDpr=1.5,fluidLentos=0;
   let fluidTarget={x:0,y:0},fluidCurrent={x:0,y:0},fluidPrevious={x:0,y:0};
   /* v68 — fluido tipo Buttermax: una grilla chica de velocidad y densidad (fluido estable:
      advección semilagrangiana + proyección + confinamiento de vorticidad). El cursor empuja
@@ -575,21 +575,171 @@
   let GW=0,GH=0,gU,gV,gU0,gV0,gD,gD0,gP,gDiv,gCurl,gImg=null;
   let fluidAlive=false,fluidBox={x0:0,y0:0,x1:0,y1:0};
   let fluidPendingSplats=[];
-  // v77 — cada zona de la página elige cómo se comporta el fluido (atributos data-fluid y data-fluid-color)
-  let fluidMode={m:'negativo',c:'#FFFFFF',r:255,g:255,b:255};
-  const FLUID_BLEND={negativo:'difference',tinta:'multiply',contorno:'normal'};
+  /* v184 — cada sección tiene su propio efecto y termina justo en su borde: el sombreador resuelve por píxel qué zona hay debajo.
+     Negativo (portada): la mancha llena invierte los colores y deja ver el cráneo; va en un lienzo aparte, en «difference».
+     Contorno: solo el borde del fluido, en un color. Luz (Sobre mí): el cursor es una estela de luz.
+     Boceto: sobre esas tarjetas el dibujo ya ocupa la mancha, así que acá no se pinta nada. */
+  const FLUID_ZONAS={
+    negativo:{linea:[255,255,255],tipo:3},
+    violeta:{linea:[110,63,255],tipo:0},
+    luz:{linea:[35,31,70],tipo:2},
+    lima:{linea:[132,255,0],tipo:0},
+    indigo:{linea:[35,31,70],tipo:0},
+    boceto:{linea:[0,0,0],tipo:4}
+  };
+  const FLUID_MAX=8,LUZ_N=18;
+  const fluidZones=[...document.querySelectorAll('[data-fluid],.project-visual[data-boceto]')].map(el=>({el,z:FLUID_ZONAS[el.dataset.fluid||'boceto']||FLUID_ZONAS.lima,r:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,borde:null}));
+  const zRect=new Float32Array(FLUID_MAX*4),zLinea=new Float32Array(FLUID_MAX*4),zBorde=new Float32Array(FLUID_MAX*2);
+  let zCount=0;
+  // zonas que toca la mancha (o la luz) en este cuadro, en el orden de la página: la última gana
+  function readFluidZones(){
+    zCount=0;
+    const y0=Math.min(fluidAlive?fluidBox.y0:1e6,luz.k>0?-1e6:1e6)-40,y1=Math.max(fluidAlive?fluidBox.y1:-1e6,luz.k>0?1e6:-1e6)+40;
+    for(const f of fluidZones){
+      if(zCount===FLUID_MAX)break;
+      const r=f.el.getBoundingClientRect(),alto=f.borde?f.borde.reposo:0;
+      if(r.bottom<=Math.max(y0,0)||r.top-160>=Math.min(y1,window.innerHeight))continue;
+      zRect.set([r.left,r.top-alto,r.right,r.bottom+(f.z.tipo===4?0:60)],zCount*4);
+      zLinea.set([f.z.linea[0]/255,f.z.linea[1]/255,f.z.linea[2]/255,f.z.tipo===2&&fluidCoarse?0:f.z.tipo],zCount*4);
+      zBorde.set([f.r,f.borde?f.borde.fila:-1],zCount*2);
+      zCount++;
+    }
+  }
+
+  /* v184 — estela de luz de Sobre mí: guarda el recorrido reciente del cursor y lo dibuja como un trazo que se afina */
+  const luz={k:0,meta:0,x:0,y:0,hist:[],pts:new Float32Array(LUZ_N*3),caja:[0,0,0,0],zona:fluidZones.find(f=>f.z.tipo===2)};
+  function luzPaso(now,dt){
+    if(!luz.zona)return false;
+    if(luz.meta){
+      const r=luz.zona.el.getBoundingClientRect();
+      if(fluidTarget.y<r.top+8||fluidTarget.y>r.bottom)luzMeta(false);
+    }
+    luz.k+=(luz.meta-luz.k)*(1-Math.pow(luz.meta?.8:.86,dt));
+    if(Math.abs(luz.meta-luz.k)<.01)luz.k=luz.meta;
+    luz.x+=(fluidTarget.x-luz.x)*(1-Math.pow(.42,dt));luz.y+=(fluidTarget.y-luz.y)*(1-Math.pow(.42,dt));
+    luz.hist.unshift({x:luz.x,y:luz.y,t:now});
+    while(luz.hist.length>2&&now-luz.hist[luz.hist.length-1].t>520)luz.hist.pop();
+    // el recorrido de los últimos 520 ms, repartido en puntos iguales en el tiempo
+    let j=0;const h=luz.hist;
+    for(let i=0;i<LUZ_N;i++){
+      const t=now-i/(LUZ_N-1)*500;
+      while(j<h.length-2&&h[j+1].t>t)j++;
+      const a=h[j],b=h[Math.min(j+1,h.length-1)],q=a.t>b.t?clamp((a.t-t)/(a.t-b.t),0,1):0;
+      luz.pts.set([a.x+(b.x-a.x)*q,a.y+(b.y-a.y)*q,1-i/(LUZ_N-1)],i*3);
+    }
+    luz.caja=[1e6,1e6,-1e6,-1e6];
+    for(let i=0;i<LUZ_N;i++){const x=luz.pts[i*3],y=luz.pts[i*3+1],c=luz.caja;c[0]=Math.min(c[0],x-270);c[1]=Math.min(c[1],y-270);c[2]=Math.max(c[2],x+270);c[3]=Math.max(c[3],y+270);}
+    const fin=h[h.length-1];
+    return luz.k!==luz.meta||(luz.k>0&&(Math.hypot(fluidTarget.x-luz.x,fluidTarget.y-luz.y)>.3||Math.hypot(fin.x-luz.x,fin.y-luz.y)>.3));
+  }
+  function luzMeta(on){
+    luz.meta=on&&!fluidCoarse?1:0;
+    document.documentElement.classList.toggle('cursor-luz',on&&!!glProg&&!fluidCoarse);
+  }
+
+  /* v184 — borde líquido entre secciones: en lugar del corte recto, una superficie elástica que el cursor estira al cruzar
+     y que se arquea con el envión del scroll. Es una cuerda de 41 puntos con resorte; en reposo es el borde de siempre. */
+  const BN=41,bordes=[];
+  const bordeTex=new Uint8Array(64*4);
+  if(!reducedMotion&&!document.documentElement.classList.contains('is-lite')){
+    fluidZones.filter(f=>f.r>0&&f.z.tipo!==4).slice(0,4).forEach((f,fila)=>{
+      const caja=document.createElement('div');caja.className='borde-vivo'+(f.z.tipo===2?' borde-luz':'');caja.setAttribute('aria-hidden','true');
+      caja.style.zIndex=getComputedStyle(f.el).zIndex;
+      caja.innerHTML='<svg preserveAspectRatio="none"><path/></svg>';
+      f.el.before(caja);f.el.classList.add('con-borde');
+      f.borde={f,fila,caja,svg:caja.firstChild,path:caja.querySelector('path'),reposo:f.r,y:new Float32Array(BN),v:new Float32Array(BN),vivo:true};
+      f.borde.path.setAttribute('fill','rgb('+getComputedStyle(f.el).backgroundColor.match(/[\d.]+/g).slice(0,3).join(',')+')');
+      bordes.push(f.borde);
+    });
+  }
+  let bordeRaf=0,bordeUlt=0,scrollUlt=window.scrollY,envion=0,puntero=null;
+  const BORDE_ALTO=150;
+  function dibujarBorde(b){
+    const w=b.svg.clientWidth||window.innerWidth,r=b.reposo,h=BORDE_ALTO+r+2;
+    b.svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    // en las puntas el borde baja con la curva de la esquina redondeada
+    const pt=[];
+    for(let i=0;i<BN;i++)pt.push([w*i/(BN-1),BORDE_ALTO-b.y[i]]);
+    const en=x=>{const q=clamp(x/w*(BN-1),0,BN-1.001),i=q|0;return pt[i][1]+(pt[i+1][1]-pt[i][1])*(q-i);};
+    let d='M0 '+h+'V'+(en(0)+r).toFixed(1)+'Q0 '+en(0).toFixed(1)+' '+r+' '+en(r).toFixed(1);
+    let ant=[r,en(r)];
+    for(let i=0;i<BN;i++){const p=pt[i];if(p[0]<=r||p[0]>=w-r)continue;d+='Q'+ant[0].toFixed(1)+' '+ant[1].toFixed(1)+' '+((ant[0]+p[0])/2).toFixed(1)+' '+((ant[1]+p[1])/2).toFixed(1);ant=p;}
+    d+='L'+(w-r).toFixed(1)+' '+en(w-r).toFixed(1)+'Q'+w+' '+en(w).toFixed(1)+' '+w+' '+(en(w)+r).toFixed(1)+'V'+h+'Z';
+    b.path.setAttribute('d',d);
+    for(let i=0;i<64;i++){const q=i/63*(BN-1),j=Math.min(BN-2,q|0);bordeTex[b.fila*64+i]=clamp(b.y[j]+(b.y[j+1]-b.y[j])*(q-j)+50,0,200)/200*255;}
+  }
+  function pasoBordes(now){
+    bordeRaf=0;
+    const dt=Math.min(2,Math.max(.4,(now-bordeUlt)/16.67||1));bordeUlt=now;
+    envion*=Math.pow(.86,dt);if(Math.abs(envion)<.05)envion=0;
+    let sigue=false;
+    for(const b of bordes){
+      const r=b.f.el.getBoundingClientRect(),y0=r.top-b.reposo;
+      if(y0<-200||y0>window.innerHeight+200){if(b.vivo){b.y.fill(0);b.v.fill(0);dibujarBorde(b);b.vivo=false;}continue;}
+      const arco=clamp(envion*1.1,-22,70);
+      const tira=puntero&&now-puntero.t<130&&Math.abs(puntero.y-y0)<120;
+      let e=0;
+      for(let paso=0;paso<2;paso++){
+        const h=dt*.5;
+        for(let i=0;i<BN;i++){
+          const x=i/(BN-1),izq=b.y[i?i-1:0],der=b.y[i<BN-1?i+1:i];
+          let F=(izq+der-2*b.y[i])*.34+(arco*Math.sin(Math.PI*x)-b.y[i])*(.035+.22*Math.pow(Math.abs(2*x-1),10));
+          if(b.y[i]<-8)F+=(-8-b.y[i])*.2;   // hacia abajo cede poco: ahí termina la sección
+          if(tira){const dx=(x*r.width-(puntero.x-r.left))/105,g=Math.exp(-dx*dx),q=1-Math.abs(puntero.y-y0)/120;F+=(clamp(y0-puntero.y,-24,95)-b.y[i])*g*q*.16;}
+          b.v[i]=(b.v[i]+F*h)*Math.pow(.93,h);
+        }
+        for(let i=0;i<BN;i++){b.y[i]=clamp(b.y[i]+b.v[i]*h,2-b.reposo,130);e=Math.max(e,Math.abs(b.y[i]),Math.abs(b.v[i])*4);}
+      }
+      if(e<.25&&!envion&&!tira){b.y.fill(0);b.v.fill(0);b.vivo=false;}else{b.vivo=true;sigue=true;}
+      dibujarBorde(b);
+    }
+    if(sigue)despertarBordes();
+  }
+  function despertarBordes(){if(bordes.length&&!bordeRaf){if(performance.now()-bordeUlt>100)bordeUlt=performance.now()-16;bordeRaf=requestAnimationFrame(pasoBordes);}}
+  if(bordes.length){
+    bordes.forEach(dibujarBorde);
+    window.addEventListener('scroll',()=>{
+      const y=window.scrollY,d=y-scrollUlt;scrollUlt=y;
+      envion+=(clamp(d,-90,90)-envion)*.3;despertarBordes();
+      if(luz.meta&&!fluidRaf)fluidRaf=requestAnimationFrame(renderFluidCursor);
+    },{passive:true});
+    window.addEventListener('resize',()=>{bordes.forEach(dibujarBorde);},{passive:true});
+    window.addEventListener('pointermove',e=>{
+      puntero={x:e.clientX,y:e.clientY,t:performance.now()};
+      if(bordes.some(b=>Math.abs(b.f.el.getBoundingClientRect().top-b.reposo-e.clientY)<140))despertarBordes();
+    },{passive:true});
+  }
+  // el negativo se copia a un lienzo propio porque la mezcla «difference» vale para todo el elemento
+  const negCanvas=document.createElement('canvas');negCanvas.className='fluid-cursor fluid-negativo';negCanvas.setAttribute('aria-hidden','true');
+  const negCtx=negCanvas.getContext('2d');let negOn=false;
+  if(fluidCanvas)fluidCanvas.after(negCanvas);
+  function hayNegativo(){for(let i=0;i<zCount;i++)if(zLinea[i*4+3]===3)return true;return false;}
+  function pintarNegativo(src){
+    if(negOn)negCtx.clearRect(0,0,negCanvas.width,negCanvas.height);
+    if(!!src!==negOn)negCanvas.classList.toggle('is-active',!!src);
+    negOn=!!src;if(!src)return;
+    if(negCanvas.width!==src.width||negCanvas.height!==src.height){negCanvas.width=src.width;negCanvas.height=src.height;}
+    const e=src.width/window.innerWidth,x=Math.max(0,Math.floor((fluidBox.x0-60)*e)),y=Math.max(0,Math.floor((fluidBox.y0-60)*e));
+    const w=Math.min(src.width,Math.ceil((fluidBox.x1+60)*e))-x,h=Math.min(src.height,Math.ceil((fluidBox.y1+60)*e))-y;
+    if(w>0&&h>0)negCtx.drawImage(src,x,y,w,h,x,y,w,h);
+  }
+  // la estela se copia a un lienzo dentro de Sobre mí, por detrás del retrato y de las letras: ilumina sin tapar
+  const luzCanvas=document.createElement('canvas');luzCanvas.className='about-estela';luzCanvas.setAttribute('aria-hidden','true');
+  const luzCtx=luzCanvas.getContext('2d');let luzOn=false;
+  if(luz.zona&&fluidGL)luz.zona.el.prepend(luzCanvas);
+  function pintarLuz(src){
+    if(luzOn)luzCtx.clearRect(0,0,luzCanvas.width,luzCanvas.height);
+    luzOn=!!src;if(!src)return;
+    if(luzCanvas.width!==src.width||luzCanvas.height!==src.height){luzCanvas.width=src.width;luzCanvas.height=src.height;luzCanvas.style.width=window.innerWidth+'px';luzCanvas.style.height=window.innerHeight+'px';}
+    const z=luz.zona.el.getBoundingClientRect();luzCanvas.style.transform='translate('+(-z.left)+'px,'+(-z.top)+'px)';
+    const e=src.width/window.innerWidth,c=luz.caja,x=Math.max(0,Math.floor(c[0]*e)),y=Math.max(0,Math.floor(c[1]*e));
+    const w=Math.min(src.width,Math.ceil(c[2]*e))-x,h=Math.min(src.height,Math.ceil(c[3]*e))-y;
+    if(w>0&&h>0)luzCtx.drawImage(src,x,y,w,h,x,y,w,h);
+  }
+  let fluidOnSketch=false;
   // el enlace de la tarjeta cubre la pieza, así que la zona del boceto se busca por posición
   function sketchZoneAt(x,y){
-    for(const s of sketchLayers){const r=s.canvas.getBoundingClientRect();if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return s.canvas.parentNode;}
-    return null;
-  }
-  function setFluidMode(x,y){
-    const el=document.elementFromPoint(x,y),z=el&&(sketchZoneAt(x,y)||el.closest('[data-fluid]'));
-    const m=z?z.dataset.fluid:'negativo',c=(z&&z.dataset.fluidColor)||'#FFFFFF';
-    if(m===fluidMode.m&&c===fluidMode.c)return;
-    const n=parseInt(c.slice(1),16);
-    fluidMode={m,c,sketch:!!(z&&z.dataset.boceto),r:n>>16&255,g:n>>8&255,b:n&255};
-    if(fluidCanvas)fluidCanvas.style.mixBlendMode=FLUID_BLEND[m]||'difference';
+    return sketchLayers.some(s=>{const r=s.canvas.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;});
   }
 
   // v79 — WebGL: un triángulo que cubre la pantalla; el sombreador lee la densidad de la grilla con
@@ -605,13 +755,41 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform sampler2D t;uniform vec2 res;uniform vec3 col;uniform float ring;varying vec2 uv;
+uniform sampler2D t;uniform sampler2D bt;uniform vec2 res;uniform vec2 win;uniform int num;uniform vec4 zr[${FLUID_MAX}];uniform vec4 zl[${FLUID_MAX}];uniform vec2 zb[${FLUID_MAX}];uniform float mascara;uniform float luzk;uniform vec3 lp[${LUZ_N}];uniform vec4 lc;varying vec2 uv;
 vec4 cub(float v){vec4 n=vec4(1.,2.,3.,4.)-v;vec4 s=n*n*n;float x=s.x;float y=s.y-4.*s.x;float z=s.z-4.*s.y+6.*s.x;return vec4(x,y,z,6.-x-y-z)/6.;}
 float bic(vec2 c){c=c*res-.5;vec2 f=fract(c);c-=f;vec4 xc=cub(f.x);vec4 yc=cub(f.y);
 vec4 o=c.xxyy+vec2(-.5,1.5).xyxy;vec4 s=vec4(xc.xz+xc.yw,yc.xz+yc.yw);o=(o+vec4(xc.yw,yc.yw)/s)/res.xxyy;
 float a0=texture2D(t,o.xz).r;float a1=texture2D(t,o.yz).r;float a2=texture2D(t,o.xw).r;float a3=texture2D(t,o.yw).r;
 float sx=s.x/(s.x+s.y);float sy=s.z/(s.z+s.w);return mix(mix(a3,a2,sx),mix(a1,a0,sx),sy);}
-void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smoothstep(.42,.5,a));gl_FragColor=vec4(col*k,k);}`);
+void main(){
+  float a=bic(uv);
+  float k=smoothstep(.26,.34,a);
+  if(mascara>1.5){gl_FragColor=vec4(k);return;}
+  if(a<.12&&luzk<=0.){gl_FragColor=vec4(0.);return;}
+  vec2 p=uv*win;vec4 l=vec4(0.);float techo=0.;
+  for(int i=0;i<${FLUID_MAX};i++){if(i>=num)break;vec4 r=zr[i];vec2 q=p;
+    if(zb[i].y>=0.)q.y+=min(1.,max(0.,1.-(p.y-r.y-60.)/200.))*(texture2D(bt,vec2((p.x-r.x)/(r.z-r.x)*63./64.+.5/64.,(zb[i].y+.5)/4.)).r*200.-50.);
+    vec2 h=(r.zw-r.xy)*.5;vec2 e=abs(q-(r.xy+r.zw)*.5)-h;float o=q.y<(r.y+r.w)*.5||zl[i].a>3.5?zb[i].x:0.;e+=o;
+    float c=clamp(.5-(length(max(e,0.))+min(max(e.x,e.y),0.)-o),0.,1.);l=mix(l,zl[i],step(.5,c));if(c>.5)techo=r.y+zb[i].x;}
+  bool neg=l.a>2.5&&l.a<3.5;
+  if(mascara>.75){gl_FragColor=vec4(neg?k:0.);return;}
+  if(mascara>.25&&l.a!=2.){gl_FragColor=vec4(0.);return;}
+  if(l.a>2.5){gl_FragColor=vec4(0.);return;}
+  if(l.a>1.5){
+    // delante de todo queda solo un punto suave que hace de puntero
+    if(mascara<.25){float m=length(p-lp[0].xy);gl_FragColor=vec4(.80,.68,1.,1.)*exp(-m*m/26.)*.85*luzk;return;}
+    // luz: el violeta que ilumina el retrato, sin núcleo duro. Va en un lienzo detrás del retrato y del texto
+    if(p.x<lc.x||p.y<lc.y||p.x>lc.z||p.y>lc.w){gl_FragColor=vec4(0.);return;}
+    float n=0.,g=0.;
+    for(int i=0;i<${LUZ_N-1};i++){vec3 A=lp[i],B=lp[i+1];vec2 ab=B.xy-A.xy,ap=p-A.xy;float h=clamp(dot(ap,ab)/max(dot(ab,ab),.001),0.,1.);
+      float d=length(ap-ab*h),w=mix(A.z,B.z,h),s=8.+18.*w;
+      n=max(n,w*exp(-d*d/(2.*s*s)));g=max(g,w*(exp(-d*d/(2.*pow(26.+44.*w,2.)))*.5+exp(-d/(40.+70.*w))*.4)*(1.-smoothstep(110.,270.,d)));}
+    vec3 c=(vec3(.24,.27,.30)*n+vec3(.40,.20,.92)*g)*luzk*smoothstep(-6.,60.,p.y-techo),fondo=vec3(.216,.125,.561);
+    vec3 q=c/(1.-fondo);float al=min(1.,max(q.r,max(q.g,q.b)));gl_FragColor=vec4(min(c+fondo*al,vec3(al)),al);return;
+  }
+  k=max(0.,k-smoothstep(.42,.5,a));
+  gl_FragColor=vec4(l.rgb*k,k);
+}`);
     const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
     if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){console.warn('Fluido: no compiló el sombreador',gl.getShaderInfoLog(fs));glProg=null;return;}
     glProg=pr;gl.useProgram(pr);
@@ -623,7 +801,12 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.uniform1i(gl.getUniformLocation(pr,'t'),0);
-    glU={res:gl.getUniformLocation(pr,'res'),col:gl.getUniformLocation(pr,'col'),ring:gl.getUniformLocation(pr,'ring')};
+    // alturas del borde líquido, una fila por sección
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]));
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,64,4,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,bordeTex);
+    gl.uniform1i(gl.getUniformLocation(pr,'bt'),1);gl.activeTexture(gl.TEXTURE0);
+    glU={res:gl.getUniformLocation(pr,'res'),win:gl.getUniformLocation(pr,'win'),num:gl.getUniformLocation(pr,'num'),zr:gl.getUniformLocation(pr,'zr'),zl:gl.getUniformLocation(pr,'zl'),zb:gl.getUniformLocation(pr,'zb'),mascara:gl.getUniformLocation(pr,'mascara'),luzk:gl.getUniformLocation(pr,'luzk'),lp:gl.getUniformLocation(pr,'lp'),lc:gl.getUniformLocation(pr,'lc')};
     gl.clearColor(0,0,0,0);glTexW=glTexH=0;
   }
   if(fluidGL){
@@ -642,7 +825,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     const gl=fluidGL;
     gl.viewport(0,0,fluidCanvas.width,fluidCanvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    if(!any||!glProg)return;
+    if((!any&&!luz.k)||!glProg){pintarNegativo(null);pintarLuz(null);composeFaceRaster();composeSketches();return;}
     const R=(gKer.length-1)>>1,n=GW*GH;
     for(let id=0;id<n;id++){const v=gD[id];gBA[id]=v>1?1:v;}
     for(let j=0;j<GH;j++){const row=j*GW;for(let i=0;i<GW;i++){let acc=0;for(let k=-R;k<=R;k++){const x=i+k;acc+=gKer[k+R]*gBA[row+(x<0?0:x>=GW?GW-1:x)];}gBB[row+i]=acc;}}
@@ -650,9 +833,16 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     gl.bindTexture(gl.TEXTURE_2D,glTex);
     if(glTexW!==GW||glTexH!==GH){gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GW,GH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);glTexW=GW;glTexH=GH;}
     else gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,GW,GH,gl.LUMINANCE,gl.UNSIGNED_BYTE,gTex);
-    const fm=fluidMode;
-    gl.uniform2f(glU.res,GW,GH);gl.uniform3f(glU.col,fm.r/255,fm.g/255,fm.b/255);gl.uniform1f(glU.ring,fm.m==='contorno'?1:0);
-    gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform2f(glU.res,GW,GH);gl.uniform2f(glU.win,window.innerWidth,window.innerHeight);
+    gl.uniform1i(glU.num,zCount);gl.uniform4fv(glU.zr,zRect);gl.uniform4fv(glU.zl,zLinea);gl.uniform2fv(glU.zb,zBorde);
+    gl.uniform1f(glU.luzk,luz.k);gl.uniform3fv(glU.lp,luz.pts);gl.uniform4f(glU.lc,luz.caja[0],luz.caja[1],luz.caja[2],luz.caja[3]);
+    gl.activeTexture(gl.TEXTURE1);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,64,4,gl.LUMINANCE,gl.UNSIGNED_BYTE,bordeTex);gl.activeTexture(gl.TEXTURE0);
+    // primero la mancha llena, que recorta los rayos X del avatar y de los bocetos; después, lo que se ve
+    if(any&&(fieldNearAvatar()||sketchLayers.some(s=>sketchNear(s)))){gl.uniform1f(glU.mascara,2);gl.drawArrays(gl.TRIANGLES,0,3);}
+    composeFaceRaster();composeSketches();
+    if(any&&hayNegativo()){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,1);gl.drawArrays(gl.TRIANGLES,0,3);pintarNegativo(fluidCanvas);}else pintarNegativo(null);
+    if(luz.k>0){gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,.5);gl.drawArrays(gl.TRIANGLES,0,3);pintarLuz(fluidCanvas);}else pintarLuz(null);
+    gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(glU.mascara,0);gl.drawArrays(gl.TRIANGLES,0,3);
   }
 
   function resizeFluidCanvas(){
@@ -661,7 +851,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     // en celular y pantallas táctiles el campo se procesa a menor resolución (menos trabajo por cuadro)
     const coarse=window.matchMedia("(pointer: coarse)").matches||width<680;
     fluidCoarse=coarse;
-    const dpr=Math.min(window.devicePixelRatio||1,coarse?1.25:1.5);
+    const dpr=Math.min(window.devicePixelRatio||1,coarse?1.25:1.5,fluidDpr);
     fluidCanvas.width=Math.round(width*dpr);
     fluidCanvas.height=Math.round(height*dpr);
     fluidCanvas.style.width=width+'px';
@@ -694,8 +884,12 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     if(!fluidOn||reducedMotion)return;
     const x=e.clientX,y=e.clientY;
     const pointerNow=performance.now();
-    // elementFromPoint fuerza el cálculo de la página: con leerlo cada 100 ms alcanza para saber la zona
-    if(pointerNow-fluidModeAt>100){fluidModeAt=pointerNow;setFluidMode(x,y);}
+    if(pointerNow-fluidModeAt>100){fluidModeAt=pointerNow;fluidOnSketch=sketchZoneAt(x,y);}
+    if(luz.zona){
+      const r=luz.zona.el.getBoundingClientRect(),en=y>r.top+8&&y<r.bottom;
+      if(en&&luz.k<.02){luz.x=x;luz.y=y;luz.hist.length=0;}
+      if(en!==!!luz.meta)luzMeta(en);
+    }
     clearTimeout(fluidIdleTimer);
     fluidIdleTimer=window.setTimeout(hideFluidCursor,320);
     if(!fluidInitialized){
@@ -763,6 +957,9 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
   function renderFluidCursor(now){
     fluidRaf=0;
     if(!fluidOn||!GW)return;
+    // si el equipo no sostiene unos 40 cuadros por segundo, se dibuja con menos píxeles
+    const demora=now-fluidLastFrame;
+    if(fluidDpr>1&&demora>25&&demora<300){if(++fluidLentos>24){fluidDpr=1;resizeFluidCanvas();}}else if(fluidLentos)fluidLentos--;
     const elapsed=Math.min(34,Math.max(1,now-fluidLastFrame||16.67));
     const dt=elapsed/16.67;
     fluidLastFrame=now;
@@ -778,7 +975,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     fluidPrevious={...fluidCurrent};
 
     // empuje del cursor: cada tramo del recorrido inyecta velocidad y tinta a lo largo del camino
-    const cp=cellPx(),rCells=clamp((fluidMode.sketch?76:40)/cp,3,12);   // sobre un boceto la mancha es más grande: hay dibujo para leer
+    const cp=cellPx(),rCells=clamp((fluidOnSketch?76:40)/cp,3,12);   // sobre un boceto la mancha es más grande: hay dibujo para leer
     for(const s of fluidPendingSplats){
       const len=Math.hypot(s.dx,s.dy),steps=Math.max(1,Math.min(16,Math.ceil(len/(cp*1.5))));
       const fx=s.dx/cp*.22/steps,fy=s.dy/cp*.22/steps;
@@ -799,7 +996,9 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     }
     fluidAlive=any;
     fluidBox={x0:x0*cp,y0:y0*cp,x1:(x1+1)*cp,y1:(y1+1)*cp};
-    if(fluidGL){drawFluidGL(any);fluidFrameEnd();return;}
+    const luzViva=luzPaso(now,dt);
+    if(any||luz.k)readFluidZones();
+    if(fluidGL){drawFluidGL(any);fluidFrameEnd(luzViva);return;}
 
     // camino 2D (sin WebGL): densidad → alfa
     const d=gImg.data;
@@ -816,26 +1015,35 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     fluidBlurCtx.restore();
     const pixels=fluidBlurCtx.getImageData(0,0,fluidWidth,fluidHeight);
     const data=pixels.data;
-    // v77 — el modo depende de la zona: negativo (relleno blanco + difference), tinta (relleno de color + multiply)
-    // o contorno (solo el borde del fluido, en color). El borde es más duro para que se sienta como un gel.
-    const fm=fluidMode,ring=fm.m==='contorno';
-    for(let i=0;i<data.length;i+=4){
+    const linea=fluidSourceCtx.createImageData(fluidWidth,fluidHeight),ld=linea.data,neg=fluidSourceCtx.createImageData(fluidWidth,fluidHeight);let hayNeg=false;
+    for(let i=0,px=0;i<data.length;i+=4,px++){
       const a=data[i+3]/255;
       let t=clamp((a-.26)/.08,0,1);t=t*t*(3-2*t);
-      if(ring){let u=clamp((a-.42)/.08,0,1);u=u*u*(3-2*u);t=Math.max(0,t-u);}
-      data[i]=fm.r;data[i+1]=fm.g;data[i+2]=fm.b;data[i+3]=Math.round(t*255);
+      data[i+3]=Math.round(t*255);
+      if(!t)continue;
+      const y=((px/fluidWidth)|0)/fluidScale,x=(px%fluidWidth)/fluidScale;
+      let z=zCount-1;while(z>=0&&(y<zRect[z*4+1]||y>=zRect[z*4+3]||x<zRect[z*4]||x>=zRect[z*4+2]))z--;
+      if(z<0||zLinea[z*4+3]===4)continue;
+      if(zLinea[z*4+3]===3){const n=neg.data;n[i]=n[i+1]=n[i+2]=255;n[i+3]=data[i+3];hayNeg=true;continue;}
+      let u=clamp((a-.42)/.08,0,1);u=u*u*(3-2*u);
+      for(let c=0;c<3;c++)ld[i+c]=zLinea[z*4+c]*255;
+      ld[i+3]=Math.round(Math.max(0,t-u)*255);
     }
     fluidBlurCtx.putImageData(pixels,0,0);
+    fluidSourceCtx.putImageData(neg,0,0);pintarNegativo(hayNeg?fluidSource:null);
+    fluidSourceCtx.putImageData(linea,0,0);
+    composeFaceRaster();composeSketches();
     fluidCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
-    fluidCtx.drawImage(fluidBlur,0,0,fluidWidth,fluidHeight,0,0,window.innerWidth,window.innerHeight);
+    fluidCtx.drawImage(fluidSource,0,0,fluidWidth,fluidHeight,0,0,window.innerWidth,window.innerHeight);
     fluidFrameEnd();
   }
-  function fluidFrameEnd(){
-    composeFaceRaster();
-    composeSketches();
-    if(fluidAlive||fluidActive){
+  function fluidFrameEnd(luzViva){
+    if(fluidAlive||fluidActive||luzViva){
       fluidCanvas.classList.add('is-active');
       fluidRaf=requestAnimationFrame(renderFluidCursor);
+    }else if(luz.k>0&&fluidGL){
+      // cursor quieto sobre Sobre mí: la luz queda encendida en su lugar, sin gastar cuadros
+      fluidInitialized=false;fluidLastFrame=0;fluidVisualScale=0;
     }else{
       fluidCanvas.classList.remove('is-active');
       if(fluidGL)fluidGL.clear(fluidGL.COLOR_BUFFER_BIT);else fluidCtx.clearRect(0,0,window.innerWidth,window.innerHeight);
@@ -855,12 +1063,15 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     const [px,py]=(visual.dataset.bocetoPos||'50% 50%').split(' ').map(v=>parseFloat(v)/100);
     return {canvas,ctx:canvas.getContext('2d'),img,px,py,on:false};
   });
+  function sketchNear(s,r){
+    if(!fluidAlive||!s.img||!s.img.complete||!s.img.naturalWidth)return false;
+    if(!r||!r.width)r=s.canvas.getBoundingClientRect();
+    return r.width>1&&r.bottom>0&&r.top<window.innerHeight&&fluidBox.x1>r.left-20&&fluidBox.x0<r.right+20&&fluidBox.y1>r.top-20&&fluidBox.y0<r.bottom+20;
+  }
   function composeSketches(){
     for(const s of sketchLayers){
       const r=s.canvas.getBoundingClientRect();
-      const near=fluidAlive&&s.img&&s.img.complete&&s.img.naturalWidth&&r.width>1&&r.bottom>0&&r.top<window.innerHeight&&
-        fluidBox.x1>r.left-20&&fluidBox.x0<r.right+20&&fluidBox.y1>r.top-20&&fluidBox.y0<r.bottom+20;
-      if(!near){if(s.on){s.on=false;s.ctx.clearRect(0,0,s.canvas.width,s.canvas.height);}continue;}
+      if(!sketchNear(s,r)){if(s.on){s.on=false;s.ctx.clearRect(0,0,s.canvas.width,s.canvas.height);}continue;}
       s.on=true;
       const dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
       if(s.canvas.width!==w||s.canvas.height!==h){s.canvas.width=w;s.canvas.height=h;}
@@ -868,6 +1079,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
       const c=s.ctx;
       c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);
       c.drawImage(s.img,(w-iw*k)*s.px,(h-ih*k)*s.py,iw*k,ih*k);
+      c.globalCompositeOperation='multiply';c.fillStyle='#84FF00';c.fillRect(0,0,w,h);
       c.globalCompositeOperation='destination-in';
       const src=fluidGL?fluidCanvas:fluidBlur,fx=src.width/Math.max(1,window.innerWidth),fy=src.height/Math.max(1,window.innerHeight);
       c.drawImage(src,r.left*fx,r.top*fy,r.width*fx,r.height*fy,0,0,w,h);
@@ -916,7 +1128,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     if(supportsHover){
       window.addEventListener('pointermove',handlePointer,{passive:true});
       window.addEventListener('pointerout',e=>{
-        if(!e.relatedTarget){hideFluidCursor();closeReveal();}
+        if(!e.relatedTarget){luzMeta(false);hideFluidCursor();closeReveal();}
       },{passive:true});
     }else{
       let touchActive=false;
@@ -936,7 +1148,7 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
       },{passive:true});
       const finishTouch=()=>{
         touchActive=false;
-        hideFluidCursor();
+        luzMeta(false);hideFluidCursor();
         clearTimeout(touchRevealTimer);
         touchRevealTimer=window.setTimeout(closeReveal,650);
       };

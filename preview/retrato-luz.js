@@ -85,16 +85,14 @@
     if(!still)wake();
   }
   function wake(){if(ready&&!raf){if(!now.k)last=performance.now();raf=requestAnimationFrame(draw);}}
-  // sobre el retrato, la luz reemplaza a la mancha del cursor, que si no taparía la cara
   function encender(on){to.k=on?1:0;document.documentElement.classList.toggle('luz-en-retrato',on&&ready);wake();}
   zone.addEventListener('pointermove',e=>{
     if(e.pointerType==='touch')return;
     if(!starting)start();
     const r=img.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    // el retrato se enciende al acercarse, no desde la columna de texto
-    const near=x>-.12&&x<1.12&&y>-.12&&y<1.05;
-    if(near){const b=box||{x:0,w:1,h:1};to.x=b.x+x*b.w;to.y=y*b.h;if(now.k<.01){now.x=to.x;now.y=to.y;}}
-    encender(near);
+    // la estela y el retrato comparten la misma luz: lejos lo deja en penumbra, cerca lo modela
+    const b=box||{x:0,w:1,h:1};to.x=b.x+x*b.w;to.y=y*b.h;if(now.k<.01){now.x=to.x;now.y=to.y;}
+    encender(true);
   },{passive:true});
   zone.addEventListener('pointerleave',()=>encender(false));
   window.addEventListener('resize',fit,{passive:true});
