@@ -7,7 +7,7 @@
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('is-lite')||scrollY>innerHeight*.4){fin();return;}
   const FRAG=`#version 300 es
 precision highp float;
-uniform sampler2D nitido,campo;uniform vec2 tam;uniform float esc,t,baja,resta,blanco,brilla,lejos;uniform int capa;out vec4 sale;
+uniform sampler2D nitido,campo;uniform vec2 tam;uniform float esc,t,baja,resta,blanco,brilla;uniform int capa;out vec4 sale;
 float pliegue(vec2 p){
   p/=480.;p+=.35*vec2(sin(p.y*2.1+t*.9),cos(p.x*1.7-t*.8));p+=.22*vec2(sin(p.y*3.7-t+1.3),cos(p.x*3.1+t*.8));
   return sin(p.x*2.6+p.y*3.4+t*.7)*.5+sin(p.x*-2.2+p.y*4.6-t*.5+2.)*.32;
@@ -18,7 +18,7 @@ float lomos(float x){return sin(x*.0062+.9)*.5+sin(x*.0137+2.3+t*.5)*.3+sin(x*.0
 // distancia (en px) hacia adentro de la pintura: positiva donde hay
 float cuanto(vec2 p){
   if(capa==1)return p.y-(mix(-150.,tam.y+150.,baja)-lomos(p.x)*150.*smoothstep(0.,.3,baja));
-  float d=(texture(campo,p/tam).r-.5)*lejos;                     // distancia a las letras de KEVIN
+  float d=texture(campo,p/tam).r;                     // distancia a las letras de KEVIN
   return resta+olas(p)*min(resta*.32,95.)-d;
 }
 void main(){
@@ -40,7 +40,7 @@ void main(){
   float br=smoothstep(.27,.335,-b.y)*(1.-smoothstep(.36,.66,-b.y))*(1.-smoothstep(.35,.7,abs(b.x)));
   c=mix(c,vec3(.93,1.,.78),br*.92);
   if(capa==0){                                                     // MANCUELLO crece desde el centro de cada trazo
-    float d=(texture(campo,p/tam).g-.5)*lejos,m=n.g*smoothstep(-1.2,1.2,blanco-d);
+    float d=texture(campo,p/tam).g,m=n.g*smoothstep(-1.2,1.2,blanco-d);
     c=mix(c,vec3(.957,.949,.929),m);hay=max(hay,m);
   }
   sale=vec4(c*hay,hay);
@@ -57,7 +57,7 @@ void main(){
     gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return null;gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const a=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    const U={};for(const n of ['nitido','campo','tam','esc','t','baja','resta','blanco','brilla','lejos','capa'])U[n]=gl.getUniformLocation(prog,n);
+    const U={};for(const n of ['nitido','campo','tam','esc','t','baja','resta','blanco','brilla','capa'])U[n]=gl.getUniformLocation(prog,n);
     const tex=(i,fmt,w,h,tipo,src)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
       for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
       if(w)gl.texImage2D(gl.TEXTURE_2D,0,fmt,w,h,0,gl.RGBA,tipo,src);else gl.texImage2D(gl.TEXTURE_2D,0,fmt,gl.RGBA,tipo,src);};
@@ -69,15 +69,17 @@ void main(){
   const capas=[fondo,frente];
   const quitar=()=>{capas.forEach(k=>{k.c.remove();const x=k.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();});};
 
-  // distancia exacta al borde de una forma (Felzenszwalb), en celdas; borde trae la cobertura, para que no se vea la grilla
-  function distancia(borde,w,h){
-    const f=new Float32Array(w*h),n=Math.max(w,h),v=new Int32Array(n),z=new Float32Array(n+1),a=new Float32Array(n);
-    for(let i=0;i<f.length;i++)f[i]=borde[i]<=0?1e9:Math.max(0,.5-borde[i])**2;
-    const pasa=(o,p,l)=>{for(let i=0;i<l;i++)a[i]=f[o+i*p];let k=0;v[0]=0;z[0]=-1e9;z[1]=1e9;
+  // distancia al borde de una forma (Felzenszwalb), en celdas. Recuerda qué celda del borde es la más cercana y le suma
+  // cuánto cubre la letra en ella: así los trazos inclinados salen lisos
+  function distancia(cubre,w,h){
+    const f=new Float32Array(w*h),de=new Int32Array(w*h),n=Math.max(w,h),v=new Int32Array(n),z=new Float32Array(n+1),a=new Float32Array(n),b=new Int32Array(n);
+    for(let i=0;i<f.length;i++){f[i]=cubre[i]>.02?0:1e9;de[i]=i;}
+    const pasa=(o,p,l)=>{for(let i=0;i<l;i++){a[i]=f[o+i*p];b[i]=de[o+i*p];}let k=0;v[0]=0;z[0]=-1e9;z[1]=1e9;
       for(let q=1;q<l;q++){let s;do{const r=v[k];s=(a[q]+q*q-a[r]-r*r)/(2*q-2*r);}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e9;}
-      k=0;for(let q=0;q<l;q++){while(z[k+1]<q)k++;f[o+q*p]=(q-v[k])*(q-v[k])+a[v[k]];}};
+      k=0;for(let q=0;q<l;q++){while(z[k+1]<q)k++;f[o+q*p]=(q-v[k])*(q-v[k])+a[v[k]];de[o+q*p]=b[v[k]];}};
     for(let i=0;i<w;i++)pasa(i,w,h);for(let j=0;j<h;j++)pasa(j*w,1,w);
-    return f.map(Math.sqrt);
+    for(let i=0;i<f.length;i++)f[i]=Math.sqrt(f[i])+.5-cubre[de[i]];
+    return f;
   }
   let W=0,H=0,lejos=1;
   function preparar(){
@@ -94,12 +96,12 @@ void main(){
     const px=y.getImageData(0,0,w,h).data,datos=new Float32Array(w*h*4),paso=W/w;
     for(let k=0;k<2;k++){
       const den=new Float32Array(w*h),fue=new Float32Array(w*h);for(let i=0;i<den.length;i++){den[i]=px[i*4+k]/255;fue[i]=1-den[i];}
-      const a=distancia(den,w,h),b=distancia(fue,w,h);for(let i=0;i<a.length;i++)datos[i*4+k]=(a[i]-b[i])*paso/lejos+.5;
+      const a=distancia(den,w,h),b=distancia(fue,w,h);for(let i=0;i<a.length;i++)datos[i*4+k]=(den[i]>.98?-b[i]:a[i])*paso;
     }
     for(const k of capas){
       k.c.width=m.width;k.c.height=m.height;k.gl.viewport(0,0,m.width,m.height);
       k.tex(0,k.gl.RGBA,0,0,k.gl.UNSIGNED_BYTE,m);k.tex(1,k.gl.RGBA16F,w,h,k.gl.FLOAT,datos);
-      k.gl.uniform2f(k.U.tam,W,H);k.gl.uniform1f(k.U.esc,m.width/W);k.gl.uniform1f(k.U.lejos,lejos);
+      k.gl.uniform2f(k.U.tam,W,H);k.gl.uniform1f(k.U.esc,m.width/W);
     }
   }
   const entre=(a,b,t)=>Math.min(1,Math.max(0,(t-a)/(b-a))),suave=t=>t*t*(3-2*t);
