@@ -1000,14 +1000,47 @@ void main(){float a=bic(uv);float k=smoothstep(.26,.34,a);k=max(0.,k-ring*smooth
     if(revealRaf)cancelAnimationFrame(revealRaf);
   });
 })();
-// Loops de las tarjetas de proyecto: corren solo cuando se ven; nunca en modo Lite ni con movimiento reducido.
+// v183 — tarjetas de proyecto: en reposo muestran su portada quieta y entera. Con mouse o teclado cobra vida la elegida;
+// en pantallas táctiles, la que está en el centro (o las dos, si comparten fila). Nunca en modo Lite ni con movimiento reducido.
 (()=>{
-  const loops=[...document.querySelectorAll('video[data-loop]')];
-  if(!loops.length)return;
-  const still=document.documentElement.classList.contains('is-lite')||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still||!('IntersectionObserver' in window))return;
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause();}),{threshold:.3});
-  loops.forEach(v=>io.observe(v));
+  if(document.documentElement.classList.contains('is-lite')||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  const tarjetas=[...document.querySelectorAll('.project-item')].filter(t=>t.querySelector('video[data-loop]'));
+  if(!tarjetas.length)return;
+  const videos=t=>[...t.querySelectorAll('video[data-loop]')];
+  tarjetas.forEach(t=>{
+    const v=t.querySelector('.project-visual video[data-loop]');if(!v)return;
+    // la portada queda sobre el video y vuelve al salir
+    const p=new Image();p.className='project-img project-portada';p.alt='';p.src=v.getAttribute('poster');v.after(p);
+    v.addEventListener('playing',()=>{if(vivas.has(t))t.classList.add('is-viva')});
+  });
+  const vivas=new Set();
+  const dejar=t=>{
+    t.classList.remove('is-viva');
+    setTimeout(()=>{if(vivas.has(t))return;videos(t).forEach(v=>{v.pause();if(t.querySelector('.project-portada'))v.currentTime=0})},360);
+  };
+  const elegir=(...nuevas)=>{
+    [...vivas].filter(t=>!nuevas.includes(t)).forEach(t=>{vivas.delete(t);dejar(t)});
+    nuevas.filter(t=>!vivas.has(t)).forEach(t=>{
+      vivas.add(t);
+      videos(t).forEach(v=>v.play().then(()=>{if(vivas.has(t)&&t.querySelector('.project-portada'))t.classList.add('is-viva')},()=>{}));
+    });
+  };
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const cerca=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){videos(e.target).forEach(v=>{v.preload='auto'});cerca.unobserve(e.target)}}),{rootMargin:'200px'});
+    tarjetas.forEach(t=>{
+      cerca.observe(t);
+      t.addEventListener('pointerenter',()=>elegir(t));t.addEventListener('pointerleave',()=>{if(vivas.has(t))elegir()});
+      t.addEventListener('focusin',()=>elegir(t));t.addEventListener('focusout',()=>{if(vivas.has(t)&&!t.matches(':hover'))elegir()});
+    });
+    return;
+  }
+  let raf=0;
+  const medir=()=>{
+    raf=0;const c=innerHeight*.5;
+    elegir(...tarjetas.filter(t=>{const r=(t.querySelector('.project-visual')||t.querySelector('.motion-trio')).getBoundingClientRect();return r.top<c&&r.bottom>c}));
+  };
+  const pedir=()=>{if(!raf)raf=requestAnimationFrame(medir)};
+  window.addEventListener('scroll',pedir,{passive:true});window.addEventListener('resize',pedir,{passive:true});medir();
 })();
 // v71 — al empezar a deslizar, el hero se queda quieto un tramo (45 % de la pantalla) para jugar con la cara
 // y el rayo X antes de que la página siga. Va en un contenedor más alto con el hero en position:sticky.

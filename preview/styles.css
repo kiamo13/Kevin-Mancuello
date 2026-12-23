@@ -1811,3 +1811,26 @@ html.is-lite #avatar-mount{filter:none}
   .is-live .services-list h3{font-size:22px}
   .is-live .services-list p{padding-top:6px;font-size:15px;line-height:1.35}
 }
+
+/* v183 — Proyectos: el título ocupa todo el ancho y las disciplinas quedan un escalón abajo, alineadas con las tarjetas */
+.works-heading h2{font-size:20.6vw;line-height:.8;padding-top:.04em}
+.works-heading{border-bottom:0;padding-bottom:0}
+.discipline-main h3{font-size:clamp(48px,6vw,104px);line-height:1}
+@media(min-width:861px){
+  .discipline{align-items:end}
+  .works-heading+.discipline{margin-top:clamp(36px,4vw,64px);border-top:1px solid rgba(35,31,70,.42)}
+}
+@media(max-width:680px){
+  .works-heading h2{font-size:20.8vw}
+  .discipline-main h3{font-size:10.4vw}
+}
+@media(max-width:860px){.discipline-main,.discipline-illustration .discipline-main{min-height:0;padding:22px 0 14px}}
+/* La portada queda quieta y entera; la pieza se mueve al elegirla */
+.project-portada{pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.is-viva .project-portada{opacity:0}
+.project-caption h4{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .25s}
+.project-link{transition:translate .25s}
+@media(hover:hover){.project-item:hover h4{text-decoration-color:var(--violet)}.project-item:hover .project-link{translate:4px -4px}}
+.visual-mariano{background:#f2f2f2!important}.visual-player{background:#2a2827!important}.visual-branding{background:#d8ceff!important}.visual-etidol{background:#ee6a1e!important}.visual-todegol{background:#0c1636!important}
+.visual-player video.project-img,.visual-branding video.project-img,.visual-etidol video.project-img{background:none}
+.works-intro{max-width:none;text-wrap:balance}

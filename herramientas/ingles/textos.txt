@@ -486,3 +486,4 @@ Exhibidor para puntos de venta ⇒ Point-of-sale display
 Banner de Player en la página de inicio de todegol.com ⇒ Player banner on the todegol.com home page
 Productos de Player en todegol.com, en un celular ⇒ Player products on todegol.com, on a phone
 Banner de Player y catálogo de la línea en todegol.com ⇒ Player banner and product range on todegol.com
+Ilustración para el Día de los Héroes ⇒ Illustration for Heroes’ Day
