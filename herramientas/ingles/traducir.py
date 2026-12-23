@@ -38,7 +38,7 @@ def pagina(rel):
         s=s.replace('"../assets/','"../../assets/').replace('"../favicon.svg','"../../favicon.svg')
         s=re.sub(r'(href|src)="([a-z]+\.(?:css|js)\?)',r'\1="../../casos/\2',s)
     else:
-        s=re.sub(r'(href|src|poster|data-boceto|data-relieve)="(assets/|favicon\.svg|styles\.css|script\.js|personaje\.js|retrato-luz\.js|sitemap\.xml)',r'\1="../\2',s)
+        s=re.sub(r'(href|src|poster|data-poster-movil|data-boceto|data-relieve)="(assets/|favicon\.svg|styles\.css|script\.js|personaje\.js|retrato-luz\.js|sitemap\.xml)',r'\1="../\2',s)
         s=s.replace('"jobTitle": "Diseñador Visual Sénior"','"jobTitle": "Senior Visual Designer"')
         s=s.replace('"Diseño Visual","Branding","Packaging","Ilustración Digital","Diseño de Personajes","Motion Design","Modelado 3D"','"Visual Design","Branding","Packaging","Digital Illustration","Character Design","Motion Design","3D Modeling"')
     s=s.replace('CV_Kevin-Mancuello.pdf','CV_Kevin-Mancuello_EN.pdf')   # el CV también tiene versión en inglés
