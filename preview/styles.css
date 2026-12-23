@@ -1205,11 +1205,10 @@ video.project-img{background:#14112A}
 
 /* v73 — nombre del hero más agresivo: más grande, KEVIN se sale por la izquierda y MANCUELLO por la derecha;
    entra cuadro por cuadro desde los costados y, mientras el hero está fijo, cada línea se abre hacia su lado */
-@keyframes km-espera{from{visibility:hidden}to{visibility:hidden}}
-.hero-giant span:first-child{translate:calc(var(--hd,0) * -1vw) 0}
-.hero-giant span:last-child{translate:calc(var(--hd,0) * 1vw) 0}
-/* el nombre aparece con la salpicadura (personaje.js); sin JS, a los 2 segundos */
-.hero:not(.ya-entro) .hero-giant span{animation:km-espera 2s}
+@keyframes km-in-left{from{translate:-70vw 0}to{translate:calc(var(--hd,0) * -1vw) 0}}
+@keyframes km-in-right{from{translate:70vw 0}to{translate:calc(var(--hd,0) * 1vw) 0}}
+.hero-giant span:first-child{translate:calc(var(--hd,0) * -1vw) 0;animation:km-in-left .66s steps(6) .1s backwards}
+.hero-giant span:last-child{translate:calc(var(--hd,0) * 1vw) 0;animation:km-in-right .66s steps(6) .24s backwards}
 @media(min-width:681px){
   .hero-giant{font-size:clamp(170px,31vw,480px);top:45%;line-height:.7}
   .hero-giant span:first-child{margin-left:-14vw}
@@ -1796,7 +1795,7 @@ html[lang=en] .footer-email span{display:none}
 /* v187 — menú de manos: las tres salen de la cabeza y cada una hace lo suyo por turno. Tamaños y lugares los calcula
    personaje.js con la parte de la portada que se ve, para que nada se pise ni quede cortado en ventanas bajas */
 .mancha{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.mancha-entrada{z-index:1}.mancha-menu{z-index:9}
+.mancha-menu{z-index:9}
 .hands-tintada .hero-character{z-index:10}
 .hands-tintada :is(.hero-scroll,.hero-contact){pointer-events:none}
 .hero-character{transform-origin:0 50%;transition:scale .42s cubic-bezier(.3,1.25,.5,1),translate .42s cubic-bezier(.3,1.1,.5,1)}

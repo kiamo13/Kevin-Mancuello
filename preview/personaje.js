@@ -209,39 +209,6 @@ function mancha(padre,antes,color,clase){
 }
 const quietud=reduced||document.documentElement.classList.contains('is-lite');
 
-/* ---------- apertura: la cabeza cae, el golpe salpica pintura verde y al retirarse queda el nombre ---------- */
-(()=>{
- const hero=document.querySelector('.hero'),stage=document.getElementById('avatar-stage');
- if(!hero||!stage)return;
- const listo=()=>hero.classList.add('ya-entro');
- if(quietud||scrollY>innerHeight*.4||!stage.animate){listo();return;}
- const verde=mancha(hero,hero.querySelector('.hero-giant'),C.lime,'mancha-entrada'),sombra=[...hero.querySelectorAll('.character-shadow,.character-ring')];
- let salio=false,c=null;
- const golpe=()=>{
-  const h=hero.getBoundingClientRect(),x=c.left+c.width/2-h.left,y=c.top+c.height*.62-h.top,R=Math.hypot(Math.max(x,h.width-x),Math.max(y,h.height-y))*.96;
-  verde.va(1,330,k=>1-Math.pow(1-k,2.6),x,y,R,()=>{listo();verde.va(0,520,k=>k*k*(3-2*k),x,y,R,()=>verde.S.remove());});
- };
- const caer=()=>{
-  if(salio)return;salio=true;c=stage.getBoundingClientRect();
-  const alto=stage.getBoundingClientRect().bottom+40;
-  stage.style.transformOrigin='50% 100%';
-  stage.animate([
-   {translate:`0 ${-alto}px`,scale:'.94 1.1',easing:'cubic-bezier(.55,0,.95,.55)',offset:0},
-   {translate:'0 0',scale:'.95 1.08',easing:'cubic-bezier(.1,.8,.4,1)',offset:.36},
-   {translate:'0 0',scale:'1.13 .8',easing:'cubic-bezier(.4,0,.4,1)',offset:.46},
-   {translate:'0 -14px',scale:'.96 1.06',easing:'cubic-bezier(.4,0,.5,1)',offset:.66},
-   {translate:'0 0',scale:'1.025 .97',easing:'ease-in-out',offset:.83},
-   {translate:'0 0',scale:'1 1',offset:1}],{duration:1000}).finished.finally(()=>{stage.style.transformOrigin=''});
-  sombra.forEach(e=>e.animate([{opacity:0},{opacity:0,offset:.7},{}],{duration:560}));
-  setTimeout(golpe,350);
- };
- if(stage.classList.contains('avatar-ready'))caer();
- else{
-  const mo=new MutationObserver(()=>{if(stage.classList.contains('avatar-ready')){mo.disconnect();caer();}});mo.observe(stage,{attributes:true,attributeFilter:['class']});
-  setTimeout(()=>{if(!salio){salio=true;mo.disconnect();c=stage.getBoundingClientRect();golpe();}},1600);      // conexión lenta: el nombre no espera al dibujo
- }
-})();
-
 /* ---------- menú: clic en la cara → se despliegan las 3 manos, cada una lleva a su área ---------- */
 (()=>{
  const en=document.documentElement.lang==='en',t=(es,ing)=>en?ing:es;   // textos en los dos idiomas

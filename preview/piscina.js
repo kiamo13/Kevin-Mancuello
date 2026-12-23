@@ -1,5 +1,5 @@
-// Cierre: una piscina de pintura. HABLEMOS es pintura violeta oscura sobre pintura verde: el cursor (o el dedo) la revuelve
-// y la palabra se vuelve a formar. Sin WebGL2 quedan el fondo plano y el texto de siempre; con movimiento reducido, un cuadro quieto.
+// Cierre: una piscina de pintura. HABLEMOS flota sobre pintura verde: el cursor (o el dedo) la revuelve
+// y las letras se mecen sin perder la forma. Sin WebGL2 quedan el fondo plano y el texto de siempre; con movimiento reducido, un cuadro quieto.
 (()=>{
   const pie=document.querySelector('.footer'),palabra=pie&&pie.querySelector('.footer-email');
   if(!palabra)return;
@@ -28,7 +28,10 @@ float pliegue(vec2 p){
 void main(){
   vec2 p=vec2(gl_FragCoord.x,tam.y*esc-gl_FragCoord.y)/esc;
   vec4 s=suave(p/tam);
-  vec2 q=p+s.zw,r=q+s.xy*46.;
+  vec2 q=p+s.zw;
+  // la pintura verde se revuelve entera; las letras solo se mecen con la onda, con tope, para no perder la forma
+  vec2 onda=s.xy*em*.16+em*.006*vec2(sin(p.y/em*2.3+t*.9),sin(p.x/em*1.7+t*1.1));
+  vec2 r=p+onda*em*.03/(em*.03+length(onda));
   float borde=smoothstep(0.,110.,p.y),calma=mix(1.,.3,smoothstep(suelo-50.,suelo+30.,p.y));
   float e=3.,f0=pliegue(q),am=50.*borde*calma;
   vec2 g=s.xy*(.35+.65*borde)+vec2(pliegue(q+vec2(e,0.))-f0,pliegue(q+vec2(0.,e))-f0)/e*am;
@@ -167,7 +170,7 @@ void main(){
     if(arriba!==null){const s=Math.max(-60,Math.min(60,r.top-arriba));if(Math.abs(s)>1)for(let i=0;i<X;i++){const o=.6+.4*Math.sin(i/X*9+tiempo);for(let j=0;j<4;j++)h[j*X+i]+=s*.011*o;}}
     arriba=r.top;
     if(!entro&&r.top<innerHeight*.55){entro=true;const b=palabra.getBoundingClientRect(),y=centro.y;
-      for(let i=0;i<5;i++)remolino(b.left-r.left+b.width*(.1+.2*i),y+(i%2?1:-1)*em*.12,Math.min(b.width*.13,em*.5),(i%2?-1:1)*2.1);
+      for(let i=0;i<5;i++)remolino(b.left-r.left+b.width*(.1+.2*i),y+(i%2?1:-1)*em*.12,Math.min(b.width*.13,em*.5),(i%2?-1:1)*1.5);
       proxima=ahora+2600;}
     if(entro&&ahora>proxima){gota(centro.x,centro.y,Math.max(9,em*.05),2.2);proxima=ahora+5200;}
     resto+=ms;let n=0;while(resto>=15&&n++<3){paso();resto-=16.667;}
