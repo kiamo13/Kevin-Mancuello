@@ -1180,7 +1180,7 @@ void main(){
       menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
       if(open&&window.matchMedia('(max-width: 680px)').matches){
         const firstLink=nav.querySelector('a');
-        if(firstLink)firstLink.focus();
+        if(firstLink)firstLink.focus({preventScroll:true});
       }
     });
     nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>closeMenu()));
@@ -1188,7 +1188,7 @@ void main(){
       if(e.key==='Escape'&&nav.classList.contains('is-open'))closeMenu({restoreFocus:true});
     });
     document.addEventListener('pointerdown',e=>{
-      if(nav.classList.contains('is-open')&&!nav.contains(e.target)&&!menuButton.contains(e.target))closeMenu();
+      if(nav.classList.contains('is-open')&&!nav.contains(e.target)&&!menuButton.contains(e.target)&&!e.target.closest('.avatar-mini'))closeMenu();
     });
   }
 
