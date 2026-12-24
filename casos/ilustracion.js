@@ -47,7 +47,7 @@
   if(!paso||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const escena=paso.querySelector('.ma-escena'),hoja=paso.querySelector('.ma-hoja'),pista=document.createElement('div');
   pista.className='ma-pista';escena.before(pista);pista.append(escena);paso.classList.add('is-live');
-  const FX=.7,FY=.36; // el punto del dibujo desde el que se aleja: la melena, al lado del ojo
+  const FX=.47,FY=.35; // el punto del dibujo desde el que se aleja: la mano con la guampa
   let g,pedido=0;
   const medir=()=>{
     hoja.style.transform='none';
