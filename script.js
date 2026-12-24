@@ -1338,3 +1338,30 @@ void main(){
   }));
   window.addEventListener('pageshow',clear);
 })();
+
+// v220 — al volver de un caso, la fila de proyectos queda en la tarjeta de ese caso (en celular se pasa de costado)
+(()=>{
+  const filas=[...document.querySelectorAll('.project-shelf')],clave='km-tarjeta';
+  const guardada=()=>{try{return sessionStorage.getItem(clave)}catch{return null}};
+  filas.forEach(fila=>fila.addEventListener('click',e=>{
+    const item=e.target.closest('a[href]')?.closest('.project-item');
+    if(item)try{sessionStorage.setItem(clave,item.id)}catch{}
+  }));
+  const ruta=url=>new URL(url,location.href).pathname;
+  const elegida=document.getElementById(guardada()||'');
+  const atras=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  let tarjeta=atras?elegida:null;
+  if(!atras&&document.referrer.includes('/casos/')){
+    const caso=ruta(document.referrer);
+    const del=[...document.querySelectorAll('.project-item')].filter(i=>[...i.querySelectorAll('a[href]')].some(a=>ruta(a.href)===caso));
+    tarjeta=del.includes(elegida)?elegida:del.find(i=>i.closest(location.hash||'body'))||del[0];
+  }
+  const fila=tarjeta?.closest('.project-shelf');
+  if(fila)fila.scrollLeft+=tarjeta.getBoundingClientRect().left-fila.getBoundingClientRect().left-parseFloat(getComputedStyle(fila).paddingLeft);
+
+  // el enlace «Proyectos» de los casos enfoca la fila entera y le dibuja el marco del teclado: se suelta hasta que alguien use el teclado
+  const soltar=e=>{if(filas.includes(e.target))e.target.blur()};
+  if(filas.includes(document.activeElement))document.activeElement.blur();
+  document.addEventListener('focusin',soltar);
+  document.addEventListener('keydown',()=>document.removeEventListener('focusin',soltar),{once:true,capture:true});
+})();
