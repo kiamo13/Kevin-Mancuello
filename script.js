@@ -1255,10 +1255,13 @@ void main(){
   let raf=0;
   const medir=()=>{
     raf=0;const c=innerHeight*.5;
-    elegir(...tarjetas.filter(t=>{const r=(t.querySelector('.project-visual')||t.querySelector('.motion-trio')).getBoundingClientRect();return r.top<c&&r.bottom>c}));
+    // en un estante que se pasa de costado, solo la tarjeta que está al medio
+    const alMedio=(t,r)=>{const e=t.parentElement;return e.scrollWidth<=e.clientWidth+1||(r.left<innerWidth*.5&&r.right>innerWidth*.5)};
+    elegir(...tarjetas.filter(t=>{const r=(t.querySelector('.project-visual')||t.querySelector('.motion-trio')).getBoundingClientRect();return r.top<c&&r.bottom>c&&alMedio(t,r)}));
   };
   const pedir=()=>{if(!raf)raf=requestAnimationFrame(medir)};
   window.addEventListener('scroll',pedir,{passive:true});window.addEventListener('resize',pedir,{passive:true});medir();
+  document.querySelectorAll('.project-shelf').forEach(e=>e.addEventListener('scroll',pedir,{passive:true}));
 })();
 // v71 — al empezar a deslizar, el hero se queda quieto un tramo (45 % de la pantalla) para jugar con la cara
 // y el rayo X antes de que la página siga. Va en un contenedor más alto con el hero en position:sticky.

@@ -79,3 +79,6 @@
 /* Ma Natural se mira más desde arriba: el lomo amarillo va en la tapa y los costados no llevan arte */
 .cj-ancha{transform:perspective(calc(var(--h)*5)) rotateX(-17deg) rotateY(var(--g,-32deg))}
 .cj-liso{background:#f3f1ea}
+
+/* v218 — celular: las mismas escenas con menos recorrido de dedo */
+@media(max-width:680px){.ar.is-live{height:320vh}.hu.is-live{height:190vh}.dz.is-live{height:190vh}}

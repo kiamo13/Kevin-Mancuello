@@ -1,4 +1,4 @@
-// Qué hago: con el scroll, cada servicio se muestra haciendo lo que dice. Sin JS o con movimiento reducido queda la lista con enlaces.
+// Qué hago: con el scroll, cada servicio se muestra haciendo lo que dice. En el celular se pasan de costado y cada escena corre sola al llegar. Sin JS o con movimiento reducido queda la lista con enlaces.
 (()=>{
   const paso=document.querySelector('.services-paso');
   if(!paso||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -28,22 +28,29 @@
   paso.classList.add('is-live');
   const tope=v=>Math.min(1,Math.max(0,v)),suave=v=>v*v*(3-2*v),mezcla=(a,b,k)=>a+(b-a)*k;
   let pedido=0,activo=-1;
+  // celular: la lista es la que se desliza; tiempo guarda cuánto corrió cada escena
+  const lista=$('.services-list')[0],movil=matchMedia('(max-width:680px) and (orientation:portrait)'),tiempo=[0,0,0,0],DURA=[2200,3200,2600,4200];let ult=0;
   const caja=r=>{const w=muestra.offsetWidth*.82,h=muestra.offsetHeight*.84;return r>w/h?[w,w/r]:[h*r,h]};
-  const pintar=()=>{
+  const pintar=ahora=>{
     pedido=0;
     const r=paso.getBoundingClientRect();
     if(r.top>innerHeight||r.bottom<0)return;
-    const p=tope(-r.top/(r.height-innerHeight))*3.999,n=Math.floor(p),q=p-n;
+    const m=movil.matches,p=m?Math.min(3,Math.max(0,lista.scrollLeft/(items[1].offsetLeft-items[0].offsetLeft))):tope(-r.top/(r.height-innerHeight))*3.999,n=Math.floor(p+.004),q=Math.max(0,p-n);
     // el mundo siguiente sube sobre el anterior en el último tramo de cada paso
-    const sube=n<3?suave(tope((q-.86)/.14)):0;
+    const sube=n<3?(m?q:suave(tope((q-.86)/.14))):0;
     const visto=n+(sube>.5?1:0);
     if(visto!==activo){activo=visto;items.forEach((li,i)=>li.classList.toggle('is-on',i===visto))}
-    mundos.forEach((m,i)=>{
-      const k=i<=n?1:i===n+1?sube:0;
-      m.style.visibility=k?'visible':'hidden';
-      m.style.clipPath=k<1?`inset(${((1-k)*100).toFixed(2)}% 0 0)`:'none';
+    mundos.forEach((mundo,i)=>{
+      const k=i<=n?1:i===n+1?sube:0,tapa=((1-k)*100).toFixed(2)+'%';
+      mundo.style.visibility=k?'visible':'hidden';
+      mundo.style.clipPath=k<1?(m?`inset(0 0 0 ${tapa})`:`inset(${tapa} 0 0)`):'none';
     });
-    const avance=i=>i<n?1:i>n?0:q;
+    if(m){
+      const dt=ult?Math.min(50,ahora-ult):0,corre=r.top<innerHeight*.55&&tiempo[visto]<1;
+      tiempo.forEach((_,i)=>{if(Math.abs(p-i)>=.99)tiempo[i]=0});   // al salir del todo, la escena vuelve a empezar
+      if(corre){tiempo[visto]=Math.min(1,tiempo[visto]+dt/DURA[visto]);ult=ahora;pedir()}else ult=0;
+    }
+    const avance=i=>m?tiempo[i]:i<n?1:i>n?0:q;
     // 1. del logotipo solo a sus aplicaciones
     let k=suave(tope((avance(0)-.12)/.5));
     piezas.style.transform=`scale(${mezcla(2.08,1,k).toFixed(4)})`;
@@ -66,11 +73,11 @@
     marcos.forEach((b,i)=>{const t=caja(FORMATOS[i]);b.style.width=t[0].toFixed(1)+'px';b.style.height=t[1].toFixed(1)+'px'});
   };
   const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
-  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);
+  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);lista.addEventListener('scroll',pedir,{passive:true});
   // con teclado, el foco lleva la escena al servicio enfocado
   items.forEach((li,i)=>li.querySelector('a').addEventListener('focus',e=>{
-    if(!e.target.matches(':focus-visible')||i===activo)return;
+    if(movil.matches||!e.target.matches(':focus-visible')||i===activo)return;
     const r=paso.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i+.6)/4,behavior:'instant'});
   }));
-  pintar();
+  pedir();
 })();
