@@ -23,10 +23,10 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="case.css?v=20261223-201">
-  <link rel="stylesheet" href="ilustracion.css?v=20261224-213">
+  <link rel="stylesheet" href="ilustracion.css?v=20261224-214">
   <script src="case.js?v=20261224-207" defer></script>
   <script src="comic.js?v=20261223-179" defer></script>
-  <script src="ilustracion.js?v=20261224-213" defer></script>
+  <script src="ilustracion.js?v=20261224-214" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#caso">Saltar al caso</a>
@@ -37,12 +37,15 @@
   </header>
 
   <main id="caso">
-    <section class="cs-hero">
-      <h1>Ilustración<br><span>del boceto al&nbsp;color</span></h1>
-      <p class="cs-lead">Escenas para marcas, cómics para leer de noche y criaturas que dibujo por mi cuenta.</p>
+    <section class="di-paso">
+      <div class="di-escena">
+        <div class="di-texto">
+          <h1>Ilustración <span>del boceto al&nbsp;color</span></h1>
+          <p>Escenas para marcas, cómics para leer de noche y criaturas que dibujo por mi cuenta.</p>
+        </div>
+        <div class="di-pila" data-boceto="../assets/casos/ilustracion/capa-boceto.webp"><img src="../assets/casos/ilustracion/ig_cyborg.jpg" alt="Cyborg: media cara de un hombre joven se rompe y deja ver un cráneo mecánico verde" width="1000" height="1000"></div>
+      </div>
     </section>
-
-    <div class="cs-feature is-portrait"><img src="../assets/casos/ilustracion/sanjuan.jpg" alt="Ilustración San Juan Ára" width="1080" height="1080"></div>
 
     <section class="cs-section" id="seleccion">
       <div class="cs-cols">
@@ -92,16 +95,15 @@
     <section class="cs-section">
       <div class="cs-cols">
         <div><h2>Un silbido en la&nbsp;oscuridad</h2></div>
-        <div><p class="cs-text">Adelanto de un cómic que todavía no terminé, con guion de Ernesto Irrazábal. Un forastero llega a un pueblo y pregunta por el Pombero.</p></div>
-      </div>
-      <div class="cs-grid">
-        <figure class="s4 m6"><img src="../assets/casos/ilustracion/silbido-tapa.webp" alt="Tapa de Un silbido en la oscuridad: un montículo de piedras entre yuyos, en blanco sobre negro" width="1100" height="1553" loading="lazy" decoding="async"><figcaption>Tapa</figcaption></figure>
-        <figure class="s4 m6"><img src="../assets/casos/ilustracion/silbido-1.webp" alt="Página 1 de Un silbido en la oscuridad: el forastero llega al pueblo, al pie del cerro" width="1100" height="1553" loading="lazy" decoding="async"><figcaption>Página 1</figcaption></figure>
-        <figure class="s4 si-ultima"><img src="../assets/casos/ilustracion/silbido-3.webp" alt="Página 3 de Un silbido en la oscuridad: el forastero pregunta por el Pombero en el bar" width="1100" height="1553" loading="lazy" decoding="async"><figcaption>Página 3</figcaption></figure>
+        <div><p class="cs-text">Del Pombero se dice que es petiso, peludo y dueño de la noche. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y&nbsp;tabaco.</p><p class="cs-text">En este cómic, que todavía no terminé, un forastero llega a un pueblo y pregunta por él. El guion es de Ernesto&nbsp;Irrazábal.</p></div>
       </div>
       <div class="cs-grid row si-pueblo">
-        <figure style="--a:1.457"><img src="../assets/casos/ilustracion/silbido-dia.webp" alt="Viñeta del pueblo de día: el forastero mira el cerro desde el camino" width="1600" height="1098" loading="lazy" decoding="async"><figcaption>El pueblo cuando llega</figcaption></figure>
-        <figure style="--a:2.765"><img src="../assets/casos/ilustracion/silbido-noche.webp" alt="Viñeta del mismo pueblo de noche: un hombre vuelve abrazado a sí mismo" width="1800" height="651" loading="lazy" decoding="async"><figcaption>El mismo pueblo, de noche</figcaption></figure>
+        <figure style="--a:1.457"><img src="../assets/casos/ilustracion/silbido-dia.webp" alt="Viñeta del pueblo de día: el forastero mira el cerro desde el camino" width="1600" height="1098" loading="lazy" decoding="async"></figure>
+        <figure style="--a:0.708"><img src="../assets/casos/ilustracion/silbido-1.webp" alt="Página 1 de Un silbido en la oscuridad: el forastero llega al pueblo, al pie del cerro" width="1100" height="1553" loading="lazy" decoding="async"></figure>
+        <figure style="--a:0.708"><img src="../assets/casos/ilustracion/silbido-3.webp" alt="Página 3 de Un silbido en la oscuridad: el forastero pregunta por el Pombero en el bar" width="1100" height="1553" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="cs-grid si-pueblo">
+        <figure class="s12"><img src="../assets/casos/ilustracion/silbido-noche.webp" alt="Viñeta del mismo pueblo de noche: un hombre vuelve abrazado a sí mismo" width="1800" height="651" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -131,16 +133,6 @@
           <figure style="--a:1.545"><button type="button" class="ma-lupa"><img src="../assets/casos/ilustracion/mano-conejos.webp" alt="Dibujo a mano: dos conejos se tocan el hocico, rodeados por una bestia" width="2200" height="1424" loading="lazy" decoding="async"></button></figure>
           <figure style="--a:.664"><button type="button" class="ma-lupa"><img src="../assets/casos/ilustracion/mano-sed.webp" alt="Dibujo a mano: una criatura de piel y hueso agarra a un muchacho por la espalda" width="1700" height="2561" loading="lazy" decoding="async"></button></figure>
         </div>
-      </div>
-    </section>
-
-    <section class="di-paso" aria-labelledby="capas">
-      <div class="di-escena">
-        <div class="di-texto">
-          <h2 id="capas">Acá sí hay&nbsp;capas</h2>
-          <p>En la pantalla, un dibujo es una pila: el boceto, el color, la línea y, arriba de todo, las luces. La tecla Z ya casi no tiene&nbsp;letra.</p>
-        </div>
-        <div class="di-pila" data-boceto="../assets/casos/ilustracion/capa-boceto.webp"><img src="../assets/casos/ilustracion/ig_cyborg.jpg" alt="Cyborg: media cara de un hombre joven se rompe y deja ver un cráneo mecánico verde" width="1000" height="1000" loading="lazy" decoding="async"></div>
       </div>
     </section>
 

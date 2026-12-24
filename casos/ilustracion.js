@@ -16,7 +16,7 @@
     const pagina=caja.querySelector('img');
     lienzo.setAttribute('role','img');lienzo.setAttribute('aria-label',pagina.alt);pagina.replaceWith(lienzo);
     paso.classList.add('is-live');
-    let pedido=0,previo=-1;
+    let pedido=0,previo=-1,inicio=0;
     const pintar=()=>{
       pedido=0;
       const r=paso.getBoundingClientRect();
@@ -34,7 +34,7 @@
       g.putImageData(cuadro,0,0);
     };
     const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
-    addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pintar();
+    addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pedir();
   };
   // el mapa se baja recién cuando la escena está cerca
   const cargar=()=>{mapa.src=caja.dataset.mapa};
@@ -91,7 +91,7 @@
     document.addEventListener('pointerdown',e=>{if(!b.contains(e.target))no()});
   });
 })();
-// Digital — primero se dibuja el boceto, desde los ojos; después la pila se inclina, se abre en las capas del archivo original y se vuelve a juntar ya terminada.
+// Portada — al entrar se dibuja el boceto, desde los ojos, y la hoja se inclina. Al bajar se abre en las capas del archivo original y se vuelve a juntar ya terminada.
 // Sin JS o con movimiento reducido se ve el dibujo terminado.
 (()=>{
   const paso=document.querySelector('.di-paso');
@@ -112,7 +112,7 @@
     pila.setAttribute('role','img');pila.setAttribute('aria-label',foto.alt);
     final.alt='';pila.replaceChildren(hoja,lienzo,...pintadas,final);
     const pista=document.createElement('div');pista.className='di-pista';escena.before(pista);pista.append(escena);paso.classList.add('is-live');
-    let pedido=0,previo=-1;
+    let pedido=0,previo=-1,inicio=0;
     const trazar=t=>{
       if(t===previo)return;previo=t;
       for(let v=0;v<256;v++){
@@ -124,13 +124,16 @@
       g.putImageData(cuadro,0,0);
     };
     const capas=[lienzo,...pintadas,final];
-    const pintar=()=>{
-      pedido=0;const r=pista.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-      const entra=Math.min(1,Math.max(0,1-r.top/innerHeight)),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-      trazar(Math.round((entra*30+Math.min(1,p/.36)*250)*2)/2);
+    const pintar=ahora=>{
+      pedido=0;if(!inicio)inicio=ahora;
+      const s1=(ahora-inicio)/1000,q=.36*Math.min(1,s1/2.4)+.1*tramo(s1,2.4,3.6); // lo que avanza solo; el resto lo pone el scroll
+      if(q<.46)pedir();
+      const r=pista.getBoundingClientRect();if(r.bottom<0)return;
+      const baja=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),p=q+(1-q)*baja;
+      trazar(Math.round(Math.min(1,p/.36)*280*2)/2);
       hoja.style.setProperty('--f',tramo(p,.42,.52));lienzo.style.opacity=1-tramo(p,.8,.9);final.style.opacity=tramo(p,.9,.94); // al cerrar, el boceto se apaga
       const inclina=tramo(p,.36,.52)*(1-tramo(p,.76,.94)),abre=tramo(p,.42,.6)*(1-tramo(p,.74,.92)),s=pila.offsetWidth,alto=innerHeight>innerWidth;
-      pila.style.transform=`perspective(${s*3.4}px) translateY(${inclina*s*(alto?.2:.18)}px) scale(${1-inclina*(alto?.24:.2)}) rotateX(${inclina*58}deg) rotateZ(${inclina*-36}deg)`;
+      pila.style.transform=`perspective(${s*3.4}px) translateY(${inclina*(.05+(alto?.15:.13)*abre)*s}px) scale(${1-inclina*(alto?.24:.2)}) rotateX(${inclina*58}deg) rotateZ(${inclina*-36}deg)`;
       capas.forEach((c,k)=>{
         const z=Math.min(k,3)+1;c.style.transform=`translateZ(${(z*.6+z*abre*s*.21).toFixed(1)}px)`;
         if(k&&k<4)c.style.opacity=tramo(p,.42+k*.04,.52+k*.04); // de abajo hacia arriba: color, línea y luces
@@ -138,11 +141,10 @@
       });
     };
     const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
-    addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pintar();
+    addEventListener('scroll',pedir,{passive:true});addEventListener('resize',pedir);pedir();
   };
-  const cargar=()=>Promise.all(['boceto','color','linea','luces','final'].map(n=>pedirImagen(ruta.replace('boceto',n)))).then(armar).catch(()=>{});
-  if(!('IntersectionObserver' in window))return cargar();
-  const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();cargar()}},{rootMargin:'250% 0px'});io.observe(paso);
+  const cargar=()=>Promise.all(['boceto','color','linea','luces','final'].map(n=>pedirImagen(ruta.replace('boceto',n)))).then(armar).catch(()=>paso.classList.add('is-quieta'));
+  cargar();
 })();
 // Muro — al pasar el cursor, el dibujo se acerca justo donde se mira.
 document.querySelectorAll('.di-muro figure').forEach(f=>f.addEventListener('pointermove',e=>{

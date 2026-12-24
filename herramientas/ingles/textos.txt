@@ -512,17 +512,10 @@ Caja de Blue Egg para doce huevos azules, con un huevo abierto en el frente ⇒ 
 Blue Egg, propuesta de caja para doce huevos azules ⇒ Blue Egg, proposed box for twelve blue eggs
 Ma Natural, caja para treinta huevos ⇒ Ma Natural, box for thirty eggs
 Selección de ilustraciones de Kevin Mancuello: escenas, personajes, cómics, dibujo a mano y obra personal. ⇒ A selection of illustrations by Kevin Mancuello: scenes, characters, comics, hand drawing and personal work.
-Adelanto de un cómic que todavía no terminé, con guion de Ernesto Irrazábal. Un forastero llega a un pueblo y pregunta por el Pombero. ⇒ A preview of a comic I haven’t finished yet, with a script by Ernesto Irrazábal. A stranger comes to a town and asks about the Pombero.
-Tapa de Un silbido en la oscuridad: un montículo de piedras entre yuyos, en blanco sobre negro ⇒ Cover of Un silbido en la oscuridad: a mound of stones among weeds, white on black
-Tapa ⇒ Cover
 Página 1 de Un silbido en la oscuridad: el forastero llega al pueblo, al pie del cerro ⇒ Page 1 of Un silbido en la oscuridad: the stranger reaches the town at the foot of the hill
-Página 1 ⇒ Page 1
 Página 3 de Un silbido en la oscuridad: el forastero pregunta por el Pombero en el bar ⇒ Page 3 of Un silbido en la oscuridad: the stranger asks about the Pombero at the bar
-Página 3 ⇒ Page 3
 Viñeta del pueblo de día: el forastero mira el cerro desde el camino ⇒ Panel of the town by day: the stranger looks at the hill from the road
-El pueblo cuando llega ⇒ The town when he arrives
 Viñeta del mismo pueblo de noche: un hombre vuelve abrazado a sí mismo ⇒ Panel of the same town by night: a man comes back hugging himself
-El mismo pueblo, de noche ⇒ The same town, at night
 Esto es una hoja de papel ⇒ This is a sheet of paper
 Estos dibujos están hechos a mano, línea por línea, sin capas y sin Ctrl + Z. ⇒ These drawings are made by hand, line by line, with no layers and no Ctrl + Z.
 Dibujo a mano sobre papel: un hombre toma tereré sentado en un tronco, descalzo y con el balde a los pies ⇒ Hand drawing on paper: a barefoot man sits on a log drinking tereré, with the bucket at his feet
@@ -546,8 +539,6 @@ Caja de la Vintage de 8 W ⇒ Box of the 8 W Vintage bulb
 Troquel de la caja del cargador de auto de Player, con medidas y pliegues, que se dobla hasta quedar armada ⇒ Die line of the Player car charger box, with measurements and folds, which folds up into the finished box
 Cargador de auto Player, del plano a la caja. ⇒ Player car charger, from flat sheet to box.
 Caja de Ma Natural para treinta huevos camperos, verde a cuadros, con una gallina en el frente ⇒ Ma Natural box for thirty free-range eggs, in green gingham, with a hen on the front
-Acá sí hay capas ⇒ This one does have layers
-En la pantalla, un dibujo es una pila: el boceto, el color, la línea y, arriba de todo, las luces. La tecla Z ya casi no tiene letra. ⇒ On screen, a drawing is a stack: the sketch, the color, the line and, on top of it all, the lights. The Z on my keyboard has almost worn off.
 Cyborg: media cara de un hombre joven se rompe y deja ver un cráneo mecánico verde ⇒ Cyborg: half of a young man’s face breaks apart to reveal a green mechanical skull
 Retrato de perfil de un hombre de barba larga y pelo atado ⇒ Profile portrait of a man with a long beard and tied-back hair
 Retrato ⇒ Portrait
@@ -557,3 +548,5 @@ Pombero ⇒ Pombero
 El Luisón aúlla en cuclillas sobre un hombre caído ⇒ The Luisón howls, crouching over a fallen man
 El Luisón, con las fauces abiertas, levanta a un hombre del brazo ⇒ The Luisón, jaws wide open, lifts a man by the arm
 El Luisón ⇒ The Luisón
+Del Pombero se dice que es petiso, peludo y dueño de la noche. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y tabaco. ⇒ They say the Pombero is short, hairy and owns the night. Never say his name, never answer his whistle, and it helps to leave him some cane liquor and tobacco.
+En este cómic, que todavía no terminé, un forastero llega a un pueblo y pregunta por él. El guion es de Ernesto Irrazábal. ⇒ In this comic, which I haven’t finished yet, a stranger arrives in a village and asks about him. Written by Ernesto Irrazábal.
