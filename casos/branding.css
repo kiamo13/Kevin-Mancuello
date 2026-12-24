@@ -7,3 +7,32 @@
 .is-live .lf figcaption{align-items:center;text-align:center}
 .tn-rubro{position:absolute;inset:auto var(--gut) clamp(40px,9vh,96px);max-width:34ch;margin:0 auto;text-wrap:balance;text-align:center;font:500 clamp(20px,1.9vw,30px)/1.2 var(--display);letter-spacing:-.02em;color:#161617}
 .is-live .lf figcaption span{text-wrap:balance}
+
+/* Las doce en color: cada una sobre un campo de su marca, sin aire entre medio. --c color del campo, --w ancho del logo */
+.co-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0}
+.co-grid li{display:grid;place-items:center;aspect-ratio:4/3;background:var(--c)}
+.co-grid img{width:var(--w)}
+.co-gol{background:url("../assets/casos/branding/gol-patron.webp") 50% 34%/150% no-repeat var(--c)!important}
+
+/* Descartes: en gris las propuestas que no siguieron, a color la elegida */
+.pr-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2vw,30px);margin-top:clamp(28px,3vw,48px)}
+.pr-lista figure:first-child{grid-column:1/-1}
+.pr-lista figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
+.pr-tabla{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:20px;overflow:hidden}
+.pr-tabla li{position:relative;flex:0 0 var(--col);aspect-ratio:var(--ar)}
+.pr-tabla img{position:absolute;inset:0;margin:auto;width:auto;max-width:66%;max-height:62%;filter:grayscale(1);opacity:.42;transition:opacity .25s,filter .25s}
+.pr-tabla li:hover img{filter:none;opacity:1}
+.pr-tabla .si img{filter:none;opacity:1}
+.pr-player{--col:10%;--ar:1}
+.pr-player img{max-width:46%;max-height:46%;opacity:.3}
+.pr-player .si{background:#f4762c}
+.pr-player .si img{filter:invert(1) brightness(1.2);mix-blend-mode:screen}
+.pr-estrella,.pr-gol{--ar:1.5;align-content:flex-start;padding-bottom:clamp(12px,2vw,28px)}
+.pr-estrella{--col:33.333%}.pr-gol{--col:25%;--ar:1.125}
+.pr-estrella .si,.pr-gol .si{flex-basis:100%;aspect-ratio:2.4}
+.pr-estrella .si img,.pr-gol .si img{max-width:58%;max-height:66%}
+.es-pasos{margin-top:clamp(28px,3vw,48px);padding:clamp(0px,1vw,16px) 0;background:#fff;border-radius:var(--r)}
+.es-pasos img{width:100%}
+.es-pasos+.cs-grid{margin-top:var(--gap)}
+@media(max-width:860px){.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-lista{grid-template-columns:minmax(0,1fr)}.pr-player{--col:20%}}
+@media(prefers-reduced-motion:reduce){.pr-tabla img{transition:none}}

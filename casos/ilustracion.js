@@ -41,3 +41,53 @@
   if(!('IntersectionObserver' in window))return cargar();
   const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();cargar()}},{rootMargin:'250% 0px'});io.observe(paso);
 })();
+// Hecho a mano — la hoja arranca ampliada sobre el trazo y se aleja con el scroll. Sin JS o con movimiento reducido se ve entera desde el principio.
+(()=>{
+  const paso=document.querySelector('.ma-paso');
+  if(!paso||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const escena=paso.querySelector('.ma-escena'),hoja=paso.querySelector('.ma-hoja'),pista=document.createElement('div');
+  pista.className='ma-pista';escena.before(pista);pista.append(escena);paso.classList.add('is-live');
+  const FX=.7,FY=.36; // el punto del dibujo desde el que se aleja: la melena, al lado del ojo
+  let g,pedido=0;
+  const medir=()=>{
+    hoja.style.transform='none';
+    const e=escena.getBoundingClientRect(),b=hoja.getBoundingClientRect(),W=e.width,H=e.height,w=b.width,h=b.height;
+    // la ampliación alcanza para que la hoja cubra toda la pantalla
+    g={x:b.left-e.left,y:b.top-e.top,W,H,w,h,S:Math.max(3.4,W/2/(w*Math.min(FX,1-FX))*1.03,H/2/(h*Math.min(FY,1-FY))*1.03)};
+    pintar();
+  };
+  const pintar=()=>{
+    pedido=0;
+    const r=pista.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+    const p=Math.min(1,Math.max(0,(-r.top/(r.height-innerHeight)-.06)/.76)),q=p*p*(3-2*p),s=g.S**(1-q),k=(s-1)/(g.S-1);
+    // el foco va del centro de la pantalla a su lugar en la hoja
+    const cx=g.x+FX*g.w+(g.W/2-g.x-FX*g.w)*k,cy=g.y+FY*g.h+(g.H/2-g.y-FY*g.h)*k;
+    hoja.style.transform=`translate(${(cx-g.x-FX*g.w*s).toFixed(2)}px,${(cy-g.y-FY*g.h*s).toFixed(2)}px) scale(${s.toFixed(4)})`;
+  };
+  const pedir=()=>{if(!pedido)pedido=requestAnimationFrame(pintar)};
+  addEventListener('scroll',pedir,{passive:true});addEventListener('resize',medir);medir();
+  document.fonts?.ready.then(medir);
+})();
+// Lupa — sigue al cursor; en pantallas táctiles aparece donde se toca y se va al tocar de nuevo o afuera.
+(()=>{
+  document.querySelectorAll('.ma-lupa').forEach(b=>{
+    const im=b.querySelector('img'),l=document.createElement('span');l.className='ma-lente';l.setAttribute('aria-hidden','true');b.append(l);
+    const ver=(x,y)=>{
+      const w=im.offsetWidth,h=im.offsetHeight,z=Math.max(2.2,Math.min(4,im.naturalWidth/w)),d=l.offsetWidth/2;
+      if(!l.style.backgroundImage)l.style.backgroundImage=`url("${im.currentSrc||im.src}")`;
+      l.style.backgroundSize=`${w*z}px ${h*z}px`;l.style.backgroundPosition=`${d-x*z}px ${d-y*z}px`;
+      l.style.transform=`translate(${x}px,${y}px)`;l.classList.add('is-on');
+    };
+    const no=()=>l.classList.remove('is-on'),en=e=>{const r=im.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+    let tactil=false;
+    b.addEventListener('pointerdown',e=>{tactil=e.pointerType!=='mouse'});
+    b.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')ver(...en(e))});
+    b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')no()});
+    b.addEventListener('click',e=>{
+      if(!e.detail)l.classList.contains('is-on')?no():ver(im.offsetWidth/2,im.offsetHeight*.4); // con teclado
+      else tactil&&l.classList.contains('is-on')?no():ver(...en(e));
+    });
+    b.addEventListener('blur',no);
+    document.addEventListener('pointerdown',e=>{if(!b.contains(e.target))no()});
+  });
+})();
