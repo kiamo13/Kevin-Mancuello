@@ -12,12 +12,12 @@
     {n:'b-3',w:7.9,h:20,d:7.9,x:17,z:-7,g:[46,20],solapa:3},
     {n:'b-1',w:10.3,h:11.5,d:10.2,x:-13,z:11,g:[44,22],solapa:3.4},
     {n:'b-2',w:9.9,h:11.5,d:10.2,x:9,z:11,g:[46,18],solapa:0},
-    {n:'v-5',w:12.8,h:21,d:12.5,x:S-20,z:-5,g:[68,42],solapa:0,luz:[.52,.4,.33,.21],foco:[4.3,15.8,3.3]},
+    {n:'v-5',w:12.8,h:21,d:12.5,x:S-20,z:-5,g:[68,50],solapa:0,luz:[.52,.4,.33,.21],foco:1},
     {n:'v-3',w:4.9,h:27,d:6.9,x:S-5,z:-7,g:[58,24],solapa:0,luz:[.5,.42,.4,.3]},
     {n:'v-4',w:9,h:22,d:10,x:S+8,z:-4,g:[60,26],solapa:3.9,luz:[.5,.4,.36,.24]},
-    {n:'v-2',w:11.6,h:19,d:11.7,x:S+25,z:-1,g:[56,41],solapa:0,luz:[.48,.41,.34,.22],foco:[3.95,14.5,3.1]}
+    {n:'v-2',w:11.6,h:19,d:11.7,x:S+25,z:-1,g:[64,50],solapa:0,luz:[.48,.41,.34,.22],foco:1}
   ];
-  // foco: medio ancho, techo y piso, en las medidas de la caja. Estas dos llevan una ventana troquelada en el costado y adentro se ve la lámpara
+  // foco: estas dos llevan una ventana troquelada en el costado y adentro se ve la lámpara
   const lienzo=document.createElement('canvas'),gl=lienzo.getContext('webgl2',{antialias:true,alpha:false});if(!gl)return;
   const N=CAJAS.length,{programa,textura}=motor(gl);
   // Fondo y piso: cada caja apoya su sombra y, de noche, deja un charco de luz adelante
@@ -41,24 +41,25 @@ void main(){
   const V_CARA=`layout(location=0) in vec3 a;layout(location=1) in vec2 b;uniform mat4 vp;uniform vec3 med,donde;uniform vec2 rot;uniform float espejo;uniform vec3 norma;out vec2 uv;out vec3 n,loc;out float alto;
 vec3 g(vec3 v){return vec3(v.x*rot.x+v.z*rot.y,v.y,-v.x*rot.y+v.z*rot.x);}
 void main(){loc=a*med;vec3 p=g(loc)+donde;alto=p.y;p.y*=espejo;uv=b;n=g(norma);gl_Position=vp*vec4(p,1.);}`;
-  const F_CARA=`in vec2 uv;in vec3 n,loc;in float alto;out vec4 sale;uniform sampler2D foto,lampara;uniform vec3 ojo,med,foco;uniform float noche,prende,espejo,dorso;uniform vec4 luz;uniform vec2 tam;uniform vec3 liso;
-// Mirada hacia adentro: paredes de cartón y, en el eje de la caja, la lámpara siempre de cara al ojo
+  const F_CARA=`in vec2 uv;in vec3 n,loc;in float alto;out vec4 sale;uniform sampler2D foto,lampara;uniform vec3 ojo,med;uniform float foco,noche,prende,espejo,dorso;uniform vec4 luz;uniform vec2 tam;uniform vec3 liso;
+// Mirada hacia adentro: paredes de cartón y la lámpara, siempre de cara al ojo y centrada en la ventana
 vec4 adentro(){
   vec3 r=normalize(loc-ojo),lim=vec3(med.x*.5,med.y,med.z*.5),a=(vec3(-lim.x,0.,-lim.z)-loc)/r,b=(lim-loc)/r,m=max(a,b);float t=min(min(m.x,m.y),m.z);
-  vec3 q=loc+r*t,c=vec3(0.,(foco.y+foco.z)*.5+2.,0.);float cerca=1./(1.+dot(q-c,q-c)*.022),y=q.y/med.y;
+  vec3 q=loc+r*t,c=vec3(0.,med.y*.55,0.);float cerca=1./(1.+dot(q-c,q-c)*.022),y=q.y/med.y;
   vec3 papel=vec3(.40,.37,.35)*(.55+.45*y);vec3 v=mix(papel*(.75+.3*cerca),vec3(.075,.06,.055)*(.6+.6*y)+prende*vec3(.80,.42,.16)*cerca*.62,noche);
-  vec2 f=normalize(ojo.xz),w=vec2(-med.x*.5,0.),h=normalize(w-ojo.xz);
-  vec2 eje=mix(vec2(0.),w+h*min(4.4/max(h.x,.2),9.),.96); // apenas corrida hacia la ventana, para que no se esconda al girar
-  float s=dot(eje-loc.xz,f)/dot(r.xz,f);vec3 p=loc+r*s;p.xz-=eje;vec2 e=vec2(dot(p.xz,vec2(f.y,-f.x))/foco.x*.5+.5,(foco.y-p.y)/(foco.y-foco.z));
+  vec3 w=vec3(-med.x*.5,med.y*.51,0.),h=normalize(w-ojo),eje=w+h*min(4.4/max(h.x,.01),(med.z*.5-1.5)/max(abs(h.z),.01));vec2 f=normalize(ojo.xz);
+  // medida: entra en el alto de la ventana y, si el giro la angosta, se achica para verse entera
+  float largo=2.*(.293*med.y-.35)*.95,ancho=largo*.71,k=min(1.,3.67*abs(f.x)*.94/(.43*ancho));ancho*=k;largo*=mix(1.,k,.65);
+  float s=dot(eje.xz-loc.xz,f)/dot(r.xz,f);vec3 p=loc+r*s-eje;vec2 e=vec2(dot(p.xz,vec2(f.y,-f.x))/ancho,-p.y/largo)+.5;
   if(s>0.&&s<t&&e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){
     vec4 l=textureLod(lampara,e,0.);float g=dot(l.rgb,vec3(.3,.6,.1)),globo=1.-smoothstep(.62,.72,e.y);
-    vec3 k=mix(l.rgb*1.02,l.rgb*(.36+prende*(.5+globo*(.02+.62*smoothstep(.55,1.,g)))),noche);v=mix(v,k,l.a);
+    vec3 luces=mix(l.rgb*1.02,l.rgb*(.36+prende*(.5+globo*(.02+.62*smoothstep(.55,1.,g)))),noche);v=mix(v,luces,l.a);
   }
   return vec4(v,1.);
 }
 void main(){
   vec4 c=texture(foto,uv);bool abre=false;float marco=0.;
-  if(foco.x>0.){vec2 h=abs(uv-vec2(.488,.490))*tam-vec2(4.02,.293*tam.y)+.35;float d=length(max(h,0.))+min(max(h.x,h.y),0.)-.35;abre=d<0.;marco=smoothstep(-.55,0.,d);}if(liso.x>=0.)c=vec4(liso,1.);if(c.a<.5)discard;
+  if(foco>0.){vec2 h=abs(uv-vec2(.488,.490))*tam-vec2(4.02,.293*tam.y)+.35;float d=length(max(h,0.))+min(max(h.x,h.y),0.)-.35;abre=d<0.;marco=smoothstep(-.55,0.,d);}if(liso.x>=0.)c=vec4(liso,1.);if(c.a<.5)discard;
   vec3 k=normalize(vec3(-.22,.60,.77));float d=max(dot(n,k),0.);
   vec2 m=min(uv,1.-uv)*tam;float filo=1.-smoothstep(0.,.16,min(m.x,m.y));
   vec3 dia=c.rgb*(.62+.52*d)+filo*.07;
@@ -121,7 +122,7 @@ void main(){
             const sol=f.k==='solapa';if(sol&&!c.solapa)return;
             gl.uniform3f(cara.u.med,c.w,sol?c.solapa:c.h,c.d);gl.uniform3f(cara.u.donde,c.x,sol?c.h:0,c.z);gl.uniform3fv(cara.u.norma,f.nm);
             gl.uniform2f(cara.u.tam,i===1||i===3?c.d:c.w,i===2?c.d:sol?99:c.h);
-            const luz=c.luz&&i===0?c.luz:[9,9,.1,.1];gl.uniform4fv(cara.u.luz,luz);gl.uniform3fv(cara.u.foco,c.foco&&i===1?c.foco:[0,0,0]);
+            const luz=c.luz&&i===0?c.luz:[9,9,.1,.1];gl.uniform4fv(cara.u.luz,luz);gl.uniform1f(cara.u.foco,c.foco&&i===1?1:0);
             if(c.foco&&i===1){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,c.t.foco);gl.activeTexture(gl.TEXTURE0);const ex=ojo[0]-c.x,ez=ojo[2]-c.z;gl.uniform3f(cara.u.ojo,ex*c.co-ez*c.si,ojo[1]*espejo,ex*c.si+ez*c.co)}
             const t=c.t[f.k];gl.uniform3fv(cara.u.liso,t?[-1,0,0]:c.n[0]==='b'?[.95,.95,.95]:[.09,.05,.05]);if(t)gl.bindTexture(gl.TEXTURE_2D,t);
             gl.drawArrays(gl.TRIANGLES,i*6,6);
