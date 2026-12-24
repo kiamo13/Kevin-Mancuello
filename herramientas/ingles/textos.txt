@@ -8,9 +8,10 @@ Kevin Mancuello — Diseñador Visual Sénior | Branding, Ilustración y Motion 
 Saltar al contenido ⇒ Skip to content
 Navegación principal ⇒ Main navigation
 Abrir menú ⇒ Open menu
-DISEÑO VISUAL ⇒ VISUAL DESIGN
+LOGOS, CAJAS, ⇒ LOGOS, PACKAGING,
+PERSONAJES ⇒ CHARACTERS
 ILUSTRACIÓN ⇒ ILLUSTRATION
-Y MOVIMIENTO ⇒ AND MOTION
+Y ANIMACIÓN ⇒ AND ANIMATION
 DISEÑADOR ⇒ SENIOR VISUAL
 VISUAL SÉNIOR ⇒ DESIGNER
 Retrato interactivo. Muestra mis tres áreas de trabajo. ⇒ Interactive portrait. Shows my three areas of work.
@@ -162,7 +163,7 @@ Packaging Argo ⇒ Argo packaging
 Campaña 360° para el Mundial 2026: los dolores del fútbol convertidos en dos personajes con estilo de plastilina. ⇒ 360° campaign for the 2026 World Cup: the pains of football turned into two clay-style characters.
 Todo hincha sabe que el fútbol duele. Para el Mundial 2026, a ese dolor le dimos dos caras con estilo de plastilina. ⇒ “The fan’s pains”: every fan knows football hurts. For the 2026 World Cup, we gave that pain two clay-style faces.
 Spot de TV Dolores del hincha ⇒ Dolores del hincha TV spot
-Sufrino y Dolores nacieron en lápiz. Los dibujé a mano y los llevé a la plastilina con Flow y ChatGPT. Después armé el storyboard, animé en After Effects el spot, las viñetas, los zócalos y las piezas para vía pública, y diagramé los diseños de la campaña. ⇒ Sufrino and Dolores were born in pencil. I drew them by hand and took them to clay with Flow and ChatGPT. Then I put together the storyboard, animated the spot, the bumpers, the lower thirds and the out-of-home pieces in After Effects, and laid out the campaign designs.
+Sufrino y Dolores nacieron en lápiz. Los dibujé a mano y los llevé a la plastilina con Flow y ChatGPT. Después armé el storyboard, generé el spot cuadro por cuadro y lo animé en After Effects, igual que las viñetas, los zócalos y las piezas para vía pública. También diagramé los diseños de la campaña. ⇒ Sufrino and Dolores were born in pencil. I drew them by hand and took them to clay with Flow and ChatGPT. Then I put together the storyboard, generated the spot frame by frame and animated it in After Effects, along with the bumpers, the lower thirds and the out-of-home pieces. I also laid out the campaign designs.
 Hablarle al hincha sin ser sponsor oficial ⇒ Speaking to fans without being an official sponsor
 No se podían usar logos, escudos, camisetas ni imágenes del torneo o de la selección. Quedaba algo que no es de ningún sponsor: lo que le pasa por el cuerpo a un hincha durante el Mundial. ⇒ Logos, crests, jerseys and images from the tournament or the national team were off limits. That left something no sponsor owns: what goes through a fan’s body during the World Cup.
 Cada dolor del fútbol, un personaje ⇒ Every football pain, a character
@@ -177,7 +178,7 @@ Dibujé varios hinchas a mano. De ahí salieron Sufrino y Dolores. ⇒ I sketche
 Con los bocetos como base, trabajé con IA (Flow y ChatGPT) el estilo plastilina, las proporciones y las expresiones. ⇒ Starting from the sketches, I worked on the clay style, proportions and expressions with AI (Flow and ChatGPT).
 Armé la hoja de modelo y la T-pose, para que fueran los mismos en todas las piezas. ⇒ I built the model sheet and the T-pose, so they’d stay the same two people in every piece.
 Probé poses y armé una biblioteca de expresiones. ⇒ I tried out poses and put together a library of expressions.
-Los animé en After Effects y salieron a la TV, a la calle y a las redes. ⇒ I animated them in After Effects and out they went: TV, the street and social media.
+Para el spot generé cuadro por cuadro con IA y animé todo en After Effects. De ahí salieron a la TV, a la calle y a las redes. ⇒ For the spot I generated frame by frame with AI and animated everything in After Effects. From there they went out to TV, the streets and social media.
 Bocetos a lápiz de los personajes ⇒ Pencil sketches of the characters
 Sufrino en T-pose ⇒ Sufrino in T-pose
 Dolores, personaje final ⇒ Dolores, final character
@@ -324,7 +325,7 @@ Un aparato electrónico. ⇒ An electronic device.
 Una letra P. ⇒ A letter P.
 Una marca. ⇒ A brand.
 Del nombre al símbolo ⇒ From name to symbol
-Exploré varios isotipos. El directorio se quedó con el que mejor encapsulaba lo que ofrece la marca. ⇒ I explored several symbols. The board went with the one that best captured what the brand offers.
+El nombre ya estaba elegido cuando agarré el diseño. Desde ahí exploré varios isotipos, y el directorio se quedó con el que mejor encapsulaba lo que ofrece la marca. ⇒ The name had already been chosen when I took on the design. From there I explored several symbols, and the board went with the one that best captured what the brand offers.
 Animación del logo de Player ⇒ Player logo animation
 Logo animado ⇒ Animated logo
 Proceso de diseño de la identidad de Player ⇒ Player identity design process
@@ -423,7 +424,7 @@ Descargar CV ⇒ Download CV
 Mi recorrido ⇒ My journey
 Contame tu proyecto ⇒ Tell me about your project
 Escribime por mail ⇒ Email me
-Estoy disponible para proyectos. Si tenés una marca, un personaje o una campaña dando vueltas, contame. ⇒ I’m available for projects. If you have a brand, a character or a campaign on your mind, tell me about it.
+Además de la agencia, tomo proyectos por mi cuenta, de emprendimientos que recién arrancan y de empresas grandes. También trabajo a distancia, en español o en inglés. Contame qué necesitás y para cuándo, y te paso un presupuesto. ⇒ Alongside my agency job I take on my own projects, for businesses just starting out and for big companies. I also work remotely, in Spanish or English. Tell me what you need and by when, and I’ll send you a quote.
 Volver arriba ⇒ Back to top
 Día del Niño, Banco Atlas — Kevin Mancuello ⇒ Children’s Day, Banco Atlas — Kevin Mancuello
 Caso Banco Atlas, Día del Niño: animación dibujada a mano, cuadro por cuadro. KV, storyboard, ilustración y animación de Kevin Mancuello. ⇒ Banco Atlas, Children’s Day case: hand-drawn, frame-by-frame animation. KV, storyboard, illustration and animation by Kevin Mancuello.
