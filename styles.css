@@ -1883,7 +1883,7 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
     --f:calc(var(--H) - 158px - var(--n) - .93*var(--cab))}
   .hero .hero-greeting,.hero .hero-role{top:calc(80px + .4*var(--f));margin-top:0}
   .hero .hero-giant{left:0;top:calc(150px + .5*var(--f));transform:none}
-  .hero .hero-character{width:calc(var(--cab)*.853)!important;height:var(--cab)!important;top:auto!important;bottom:calc(8px + .5*var(--f))!important;
+  .hero .hero-character{width:calc(var(--cab)*.853)!important;height:var(--cab)!important;bottom:auto!important;top:calc(var(--H) - 8px - .5*var(--f) - var(--cab))!important;
     left:calc(50% - .4265*var(--cab));transform:none;transform-origin:50% 50%}
   .project-caption p,.discipline-bottom p,.about-text>p:not(.about-lead){font-size:16px!important}
   .works-section .watch-link,.discipline-bottom a,.services-case{min-height:44px;display:inline-flex;align-items:center}
@@ -1912,7 +1912,12 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
   .main-nav.is-open a{opacity:1;translate:0 0;transition:opacity .3s calc(.1s + var(--i,0)*45ms),translate .5s cubic-bezier(.2,.7,.2,1) calc(.1s + var(--i,0)*45ms)}
   .main-nav a:nth-child(2){--i:1}.main-nav a:nth-child(3){--i:2}.main-nav a:nth-child(4){--i:3}.main-nav a:nth-child(5){--i:4}.main-nav a:nth-child(6){--i:5}
   .main-nav .idioma{margin-top:3svh;min-height:44px!important;min-width:44px;padding:0;font:600 17px var(--display);text-transform:none;letter-spacing:0;text-decoration:underline!important;text-decoration-color:var(--acid)!important;text-decoration-thickness:2px!important;text-underline-offset:6px}
-  .con-menu,.con-menu body{overflow:hidden}
+  .con-menu{overflow:hidden}
   section[id],footer[id]{scroll-margin-top:-72px}   /* sin barra fija, cada sección abre desde su borde (compensa el scroll-padding) */
 }
 @media(max-width:680px) and (prefers-reduced-motion:reduce){.main-nav,.main-nav.is-open,.main-nav a,.main-nav.is-open a{transition:none}}
+
+/* v206 — menú de la cara en pantallas verticales: la cabeza arriba y una lista, cada mano con su título al lado (ubicar() en personaje.js) */
+.con-manos{overflow:hidden}   /* solo en html: en body rompería el sticky de la portada */
+.hands-lista .hands-menu .hand span{position:absolute;transform:translateY(-50%);line-height:.98;white-space:normal;text-align:left;text-transform:uppercase;letter-spacing:-.01em;translate:-16px 0}
+.hero.hands-lista.hands-open .hands-menu .hand span{translate:0 0}
