@@ -15,7 +15,7 @@
 .ar-fijas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:24px}
 .ar-fijas img{width:auto;height:clamp(150px,17vw,260px)}
 .ar-texto{max-width:30ch;margin-top:20px;font:500 clamp(18px,1.7vw,26px)/1.25 var(--display);letter-spacing:-.02em}
-.ar.is-live{height:460vh}
+.ar.is-live{height:320vh}
 .is-live .ar-escena{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
 .is-live .ar-fijas{display:none}
 .ar canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
@@ -31,7 +31,9 @@
 .ar.is-live+.hu.is-live{margin-top:calc(clamp(28px,3.4vw,52px)*-1)}
 .hu-escena{position:relative;padding:clamp(28px,4vw,64px) var(--gut);color:#14112a}
 .hu-texto{max-width:44ch;font:500 clamp(18px,1.7vw,26px)/1.25 var(--display);letter-spacing:-.02em}
-.hu.is-live{height:280vh}
+/* apaisado: las dos cajas entran juntas y giran al pasar, sin detener la página; en vertical se ven de a una */
+.hu.is-live{height:100vh;height:100svh}
+@media(max-aspect-ratio:1/1){.hu.is-live{height:220vh}}
 .is-live .hu-escena{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
 .is-live .hu-fijas{display:none}
 .hu canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}

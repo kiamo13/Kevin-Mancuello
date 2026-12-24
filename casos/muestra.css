@@ -1,7 +1,8 @@
 /* Webs e impresos: cada pieza en grande, sobre un color tomado de ella. Títulos, grilla y barra son los del sitio (case.css). */
 .mu{position:relative;margin:0;border-radius:20px;overflow:hidden;background:var(--campo,#231f46)}
-.mu-fija{height:300vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;border-radius:0;overflow:visible}
+.mu-fija{height:200vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;border-radius:0;overflow:visible}
 .mu-escena{position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:16/9}
+.mu-suelta{margin-top:clamp(28px,3vw,48px)}
 .mu-fija .mu-escena{position:sticky;top:0;height:100vh;height:100svh;aspect-ratio:auto;padding-top:56px}
 .mu-pie{margin-top:12px;font-size:14px;line-height:1.45;opacity:.75}
 .mu-lista{display:grid;gap:clamp(28px,3.4vw,52px);margin-top:clamp(28px,3vw,48px)}

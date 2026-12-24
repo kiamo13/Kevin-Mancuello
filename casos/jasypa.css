@@ -20,7 +20,7 @@ body{--js-negro:#0b0b0c;--violet:#5a5a5e;--ink:#161617;--paper-2:#e4e4e4;backgro
 .js-leer:hover{background:var(--acid)}
 
 /* con JS: la cámara recorre la doble página, viñeta por viñeta */
-.js-paso.is-live{height:460vh}
+.js-paso.is-live{height:320vh}
 .is-live .js-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .is-live .js-lamina{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;will-change:transform}
 .is-live .js-lamina img{width:800px;height:1000px;max-width:none}
