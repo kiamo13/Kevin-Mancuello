@@ -6,6 +6,10 @@ body{--at-rojo:#9a0033;--at-sombra:#b30a41;--at-luz:#f6be42;--violet:#9a0033}
 .cs-feature .cs-feature-note{color:#ffe9ee}
 /* el video tiene el mismo rojo que la página: va sin marco */
 .cs-feature video{border-radius:0;background:var(--at-rojo)}
+.at-video{display:grid;justify-items:start;gap:16px}
+.at-ver{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--at-luz);color:#3d0015;font:500 16px var(--display);cursor:pointer}
+.at-ver:hover{background:#fff}
+.at-ver:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
 /* la linterna. Sin JS o con movimiento reducido: todos los dibujos encendidos */
 .at-paso{margin-top:clamp(56px,7vw,112px);background:var(--at-rojo);color:#fff}

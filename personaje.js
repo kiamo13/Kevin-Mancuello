@@ -310,6 +310,7 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
   // la pintura cubre la portada desde la cabeza y, al cerrar, vuelve a entrar: el nombre nunca se transparenta
   tinta.va(v?1:0,quietud?0:v?620:460,v?k=>1-Math.pow(1-k,2.2):k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,...fuente,()=>{if(!open){hero.classList.remove('hands-tintada');hero.style.removeProperty('height');}});
   hero.classList.toggle('hands-open',v);document.documentElement.classList.toggle('con-manos',v&&vertical());stage.setAttribute('aria-expanded',String(v));nav.classList.remove('is-lista');
+  hero.querySelectorAll('.hero-scroll,.hero-contact').forEach(a=>{a.inert=v});   // quedan bajo la pintura
   nav.querySelectorAll('a,button').forEach(a=>a.tabIndex=v?0:-1);
   cancelAnimationFrame(raf);raf=0;encima=-1;turno=-1;
   if(v){setTimeout(()=>{if(open)nav.classList.add('is-lista')},1050);

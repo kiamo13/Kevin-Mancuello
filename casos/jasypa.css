@@ -24,6 +24,7 @@ body{--js-negro:#0b0b0c;--violet:#5a5a5e;--ink:#161617;--paper-2:#e4e4e4;backgro
 .is-live .js-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .is-live .js-lamina{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;will-change:transform}
 .is-live .js-lamina img{width:800px;height:1000px;max-width:none}
-.is-live .js-lamina img+img{width:801px;margin-left:-1px}
+/* la segunda página pisa a la primera sin su columna de borde, que dejaba una línea en la unión */
+.is-live .js-lamina img+img{width:802px;margin-left:-2px;clip-path:inset(0 0 0 1.5px)}
 .is-live .js-leer{position:absolute;left:50%;bottom:20px;margin:0;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .is-live .js-leer.is-on{opacity:1;visibility:visible}

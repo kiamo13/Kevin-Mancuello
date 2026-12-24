@@ -1168,14 +1168,21 @@ void main(){
   const menuButton=document.querySelector('.menu-toggle');
   const nav=document.querySelector('.main-nav');
   if(menuButton&&nav){
+    // v207 — con el menú a pantalla completa, lo de atrás no recibe foco; al cerrarlo, el foco vuelve a donde estaba sin mover la página
+    const angosta=window.matchMedia('(max-width: 680px)');
+    let origen=menuButton;
+    const tapar=v=>document.querySelectorAll('main,footer').forEach(x=>{x.inert=v&&angosta.matches});
     const closeMenu=({restoreFocus=false}={})=>{
-      nav.classList.remove('is-open');document.documentElement.classList.remove('con-menu');
+      tapar(false);nav.classList.remove('is-open');document.documentElement.classList.remove('con-menu');
       menuButton.setAttribute('aria-expanded','false');
       menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');
-      if(restoreFocus)menuButton.focus();
+      if(restoreFocus)origen.focus({preventScroll:true});
     };
+    angosta.addEventListener('change',()=>{if(nav.classList.contains('is-open'))closeMenu()});
     menuButton.addEventListener('click',()=>{
-      const open=nav.classList.toggle('is-open');document.documentElement.classList.toggle('con-menu',open);
+      const foco=document.activeElement;
+      const open=nav.classList.toggle('is-open');document.documentElement.classList.toggle('con-menu',open);tapar(open);
+      if(open)origen=foco&&foco.classList.contains('avatar-mini')?foco:menuButton;
       menuButton.setAttribute('aria-expanded',String(open));
       menuButton.setAttribute('aria-label',document.documentElement.lang==='en'?(open?'Close menu':'Open menu'):(open?'Cerrar menú':'Abrir menú'));
       if(open&&window.matchMedia('(max-width: 680px)').matches){
@@ -1210,12 +1217,6 @@ void main(){
     },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
     observedSections.forEach(section=>sectionObserver.observe(section));
   }
-
-  window.addEventListener('pagehide',()=>{
-    clearTimeout(smileTimer);clearTimeout(blinkTimer);clearTimeout(blinkEnd);clearTimeout(touchRevealTimer);if(fluidRaf)cancelAnimationFrame(fluidRaf);
-    if(pupilRaf)cancelAnimationFrame(pupilRaf);
-    if(revealRaf)cancelAnimationFrame(revealRaf);
-  });
 })();
 // v183 — tarjetas de proyecto: en reposo muestran su portada quieta y entera. Con mouse o teclado cobra vida la elegida;
 // en pantallas táctiles, la que está en el centro (o las dos, si comparten fila). Nunca en modo Lite ni con movimiento reducido.
@@ -1320,6 +1321,8 @@ void main(){
   const start=()=>{video.controls=true;play.hidden=true;video.play().catch(()=>{});};
   play.addEventListener('click',()=>{start();video.focus({preventScroll:true});});
   video.addEventListener('click',()=>{if(!play.hidden)start();});
+  // v207 — al salir por completo de la pantalla se pausa, así no sigue sonando
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(!e.isIntersecting&&document.pictureInPictureElement!==video)video.pause()}).observe(video);
 })();
 
 // v135 — de la tarjeta al caso: la pieza elegida viaja hasta la portada (View Transitions; sin soporte, navega normal)

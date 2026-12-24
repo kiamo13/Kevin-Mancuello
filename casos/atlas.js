@@ -1,4 +1,14 @@
 // Atlas: el scroll mueve la linterna y la luz enciende los dibujos de la salutación. Sin JS o con movimiento reducido, están todos encendidos.
+// Portada: un botón propio en lugar de los controles del navegador, que tapaban el logo; al tocarlo aparecen
+(()=>{
+  const video=document.querySelector('.cs-feature video');if(!video)return;
+  const marco=document.createElement('div'),ver=document.createElement('button');
+  marco.className='at-video';video.before(marco);marco.append(video,ver);
+  ver.type='button';ver.className='at-ver';ver.textContent=document.documentElement.lang==='en'?'Watch with sound':'Ver con sonido';
+  video.controls=false;
+  const empezar=()=>{if(!ver.isConnected)return;ver.remove();video.controls=true;video.focus({preventScroll:true});video.play().catch(()=>{})};
+  ver.addEventListener('click',empezar);video.addEventListener('click',empezar);
+})();
 (()=>{
   const paso=document.querySelector('.at-paso');
   if(!paso||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
