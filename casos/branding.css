@@ -18,6 +18,18 @@
 .co-grid.tinta li{background:#fff!important}
 
 /* Descartes: en gris las propuestas que no siguieron, a color la elegida */
+/* Descartes: cada propuesta es un papel; los que no van caen y se apilan, y el elegido queda arriba en color */
+.pr-paso.is-live{height:520vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#dcd8cd}
+.pr-mesa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-live .pr-lista{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden} /* queda para lectores de pantalla */
+.pr-papel{position:absolute;left:0;top:0;display:grid;place-items:center;background:#fff;box-shadow:0 1px 1px rgba(40,34,20,.18),0 8px 18px -8px rgba(40,34,20,.45);will-change:transform;backface-visibility:hidden}
+.pr-papel img{position:absolute;inset:0;margin:auto;width:74%;height:66%;object-fit:contain;filter:grayscale(1) contrast(1.15)}
+.pr-papel.es-p img{width:54%;height:54%}
+.pr-papel.va{z-index:3}
+.pr-papel .color{position:absolute;inset:0;background:var(--c);clip-path:circle(var(--f,0%) at 50% 50%)}
+.pr-papel .color img{filter:none}
+.pr-papel.es-p .color img{filter:invert(1) grayscale(1) brightness(1.6);mix-blend-mode:screen}
+.pr-dice{position:absolute;z-index:4;left:var(--gut);right:var(--gut);top:96px;margin:0 auto;max-width:44ch;text-align:center;text-wrap:balance;font:500 clamp(18px,1.6vw,25px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink,#14112a);opacity:0}
 .pr-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2vw,30px);margin-top:clamp(28px,3vw,48px)}
 .pr-lista figure:first-child{grid-column:1/-1}
 .pr-lista figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
