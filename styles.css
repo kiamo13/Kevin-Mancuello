@@ -1922,3 +1922,33 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
 .con-manos{overflow:hidden}   /* solo en html: en body rompería el sticky de la portada */
 .hands-lista .hands-menu .hand span{position:absolute;transform:translateY(-50%);line-height:.98;white-space:normal;text-align:left;text-transform:uppercase;letter-spacing:-.01em;translate:-16px 0}
 .hero.hands-lista.hands-open .hands-menu .hand span{translate:0 0}
+
+/* v218 — celular: los proyectos y los servicios se pasan de costado, así la página se recorre en menos de la mitad del camino */
+@media(max-width:680px){
+  #branding-projects,#illustration-projects{flex-flow:row nowrap;gap:14px!important;margin-inline:-18px;padding:26px 18px 8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
+  #branding-projects::-webkit-scrollbar,#illustration-projects::-webkit-scrollbar{display:none}
+  #branding-projects>.project-item,#illustration-projects>.project-item{flex:0 0 86%;scroll-snap-align:start}
+  #illustration-projects>.project-item{flex-basis:76%}
+  /* Motion: Etidol a lo ancho y, debajo, las dos piezas verticales a la par */
+  #motion-projects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px!important}
+  #motion-projects>.project-item{width:auto;margin:0}
+  #motion-projects>#etidol1{grid-column:1/-1}
+  #motion-projects>#atlas1 .project-visual{width:100%;max-height:none}
+  #motion-projects>#atlas1 .project-toggle{right:14px}
+  #motion-projects>.project-item-wide{grid-column:auto;width:auto}
+  #motion-projects .motion-trio{padding:0;background:none}
+  #motion-projects .motion-trio video{border-radius:var(--km-r);max-width:none}
+  #motion-projects .motion-trio video+video{display:none}
+  #atlas1 .project-link,#todegol-motion .project-link{display:none}   /* toda la tarjeta ya es el enlace */
+  /* la cara flotante se va al bajar, para no tapar lo que se lee, y vuelve al subir */
+  .avatar-mini.is-on.is-corta:not([aria-expanded=true]){opacity:0;visibility:hidden;transform:translateY(20px) scale(.7);transition:opacity .2s,transform .2s,visibility 0s .2s}
+}
+@media(max-width:680px) and (orientation:portrait){
+  .services-paso.is-live{height:auto}
+  .is-live .services-escena{--alto:min(54svh,112vw);position:relative;height:auto;padding:0;margin-inline:calc(clamp(20px,5vw,76px)*-1)}
+  .is-live .services-muestra{position:absolute;inset:0 clamp(20px,5vw,76px) auto;height:var(--alto)}
+  .is-live .services-list{position:relative;inset:auto;z-index:2;display:flex;gap:20px;padding-inline:clamp(20px,5vw,76px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,5vw,76px);scrollbar-width:none}
+  .is-live .services-list::-webkit-scrollbar{display:none}
+  .is-live .services-list li{position:relative;inset:auto;flex:0 0 78%;padding:calc(var(--alto) + 22px) 0 0;opacity:.4;pointer-events:auto;scroll-snap-align:start;scroll-snap-stop:always}
+  .is-live .services-list li:last-child{flex-basis:100%}
+}

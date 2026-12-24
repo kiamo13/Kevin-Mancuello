@@ -34,7 +34,7 @@
       return{P,r:Math.sqrt(m.area*w*h/n/Math.PI)*1.3};
     };
     const medir=()=>{
-      const e=Math.min(2,devicePixelRatio||1);W=escena.offsetWidth;H=escena.offsetHeight;lienzo.width=W*e;lienzo.height=H*e;g.setTransform(e,0,0,e,0,0);
+      const e=Math.min(innerWidth<=680?1.5:2,devicePixelRatio||1);W=escena.offsetWidth;H=escena.offsetHeight;lienzo.width=W*e;lienzo.height=H*e;g.setTransform(e,0,0,e,0,0);
       const R=Math.min(W,H)*.09,gota=new Float32Array(TOTAL*2);
       for(let i=0;i<TOTAL;i++){const a=i*2.39996,d=R*Math.sqrt((i+.5)/TOTAL);gota[i*2]=W/2+Math.cos(a)*d;gota[i*2+1]=H/2+Math.sin(a)*d}
       estados=[{P:gota,r:R/Math.sqrt(TOTAL)*1.5}];
@@ -138,7 +138,7 @@
     const p=tope(-r.top/(r.height-innerHeight)),entra=tope(1-r.top/innerHeight),fin=tramo(p,.88,.95);
     actos.forEach(({dice,papeles},a)=>{
       const q=(p-a*.32)/.32; // cada marca ocupa un tercio: llegan, caen, queda una
-      dice.style.opacity=(a?tramo(q,.04,.14):1)*(1-(a<2?tramo(q,.9,.99):0));
+      dice.style.opacity=(a?tramo(q,.04,.14):ancho<=680?tramo(entra,.86,1):1)*(1-(a<2?tramo(q,.9,.99):0));
       papeles.forEach((o,i)=>{
         const llega=a?tramo(q,.0+i*.012,.12+i*.012):tope(entra*1.6-.3);
         let x=o.x,y=o.y,g=o.a,e=1;

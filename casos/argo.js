@@ -93,7 +93,7 @@ void main(){
     lienzo.setAttribute('role','img');lienzo.setAttribute('aria-label',fijas.getAttribute('aria-label'));lienzo.tabIndex=0;escena.prepend(lienzo);paso.classList.add('is-live');
     CAJAS.forEach(c=>{c.mano=0;c.giro=c.g[0]});
     let ancho=1,alto=1,pedido=0,vp=null,tomada=null,xPrevio=0;
-    const medir=()=>{ancho=lienzo.clientWidth;alto=lienzo.clientHeight;const k=Math.min(devicePixelRatio||1,2);lienzo.width=ancho*k;lienzo.height=alto*k;gl.viewport(0,0,lienzo.width,lienzo.height);pedir()};
+    const medir=()=>{ancho=lienzo.clientWidth;alto=lienzo.clientHeight;const k=Math.min(devicePixelRatio||1,innerWidth<=680?1.5:2);lienzo.width=ancho*k;lienzo.height=alto*k;gl.viewport(0,0,lienzo.width,lienzo.height);pedir()};
     const pintar=()=>{
       pedido=0;const r=paso.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
       const p=tope(-r.top/(r.height-innerHeight)),entra=tope(1-r.top/innerHeight),noche=tramo(p,.40,.58),pase=tramo(p,.36,.62),vertical=alto>ancho;

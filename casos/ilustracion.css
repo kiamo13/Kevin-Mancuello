@@ -91,3 +91,6 @@
   .di-muro .di-2.di-der{grid-column:span 2;grid-row:auto/span 2}
 }
 @media(prefers-reduced-motion:reduce){.di-muro img{transition:none}.di-muro figure:hover{--z:1}}
+
+/* v218 — celular: las mismas escenas con menos recorrido de dedo */
+@media(max-width:680px){.lu-paso.is-live{height:220vh}.ma-paso.is-live .ma-pista{height:210vh}.di-paso.is-live .di-pista{height:200vh}}
