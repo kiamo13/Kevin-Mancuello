@@ -413,7 +413,8 @@ const quietud=reduced||document.documentElement.classList.contains('is-lite');
   els.forEach((el,k)=>{
    const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
    const p=(vh-r.top)/(vh+r.height);                 // 0 entrando por abajo → 1 saliendo por arriba
-   el.style.translate=`${((.5-p)*(k%2?-1:1)*vw*.12).toFixed(1)}px 0`;
+   const x=(.5-p)*(k%2?-1:1)*vw*.12;
+   el.style.translate=`${(vw<=680?Math.max(0,x):x).toFixed(1)}px 0`;   // en el celular entra y queda alineado
   });
  };
  const req=()=>{if(!raf)raf=requestAnimationFrame(update)};

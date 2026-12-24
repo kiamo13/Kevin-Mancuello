@@ -51,3 +51,6 @@
 .es-pasos+.cs-grid{margin-top:var(--gap)}
 @media(max-width:860px){.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.is-live .co-grid{grid-template-rows:repeat(6,minmax(0,1fr))}.tn-paso.is-live{height:760vh}.pr-lista{grid-template-columns:minmax(0,1fr)}.pr-player{--col:20%}}
 @media(prefers-reduced-motion:reduce){.pr-tabla img{transition:none}}
+
+/* v218 — celular: las mismas escenas con menos recorrido de dedo */
+@media(max-width:680px){.tn-paso.is-live{height:480vh}.pr-paso.is-live{height:330vh}}
