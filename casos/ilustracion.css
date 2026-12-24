@@ -27,3 +27,67 @@
   .lu-leer{margin-top:16px}
 }
 @media(max-height:500px) and (orientation:landscape){.lu-texto h2{font-size:34px}.lu-texto p{margin-top:10px;font-size:16px}.lu-leer{min-height:44px;margin-top:14px}}
+
+/* Un silbido en la oscuridad: viñetas y páginas a sangre, sin marco */
+.si-pueblo{margin-top:var(--gap)}
+.cs-grid.si-pueblo figure:not(.bare):not(.card) img{border:0;border-radius:0}
+
+/* Hecho a mano: la escena empieza pegada al trazo y se aleja hasta mostrar la hoja entera. Después, tres hojas con lupa */
+.ma-paso{background:var(--paper-2)}
+.ma-escena{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(48px,6vw,96px) var(--gut)}
+.ma-texto h2{font:400 clamp(38px,4.3vw,76px)/1.06 var(--titular);letter-spacing:-.012em}
+.ma-texto p{max-width:34ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.ma-hoja{justify-self:center;width:min(100%,64svh)}
+.ma-hoja img{width:100%;box-shadow:0 1px 2px rgba(20,17,42,.3),0 30px 60px -20px rgba(20,17,42,.45)}
+.ma-paso.is-live .ma-pista{height:300vh}
+.ma-paso.is-live .ma-escena{position:sticky;top:0;height:100vh;height:100svh;padding-top:56px;padding-bottom:0;overflow:hidden}
+.is-live .ma-hoja{position:relative;z-index:1;transform-origin:0 0}
+.ma-mesa{padding:clamp(24px,3vw,48px) var(--gut) clamp(56px,7vw,112px)}
+.ma-mesa .cs-grid{margin-top:clamp(20px,2vw,32px)}
+.ma-mesa .cs-grid figure:not(.bare):not(.card) img{border:0;border-radius:0;box-shadow:0 1px 2px rgba(20,17,42,.3),0 18px 36px -14px rgba(20,17,42,.4)}
+.ma-lupa{all:unset;position:relative;display:block;width:100%;box-sizing:border-box;cursor:none}
+.ma-lupa:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+.ma-lente{position:absolute;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);--d:clamp(170px,17vw,260px);border-radius:50%;background-color:#fff;background-repeat:no-repeat;box-shadow:0 0 0 4px var(--acid),0 18px 40px rgba(20,17,42,.45);pointer-events:none;opacity:0;transition:opacity .15s;z-index:3}
+.ma-lente.is-on{opacity:1}
+@media(max-width:860px) and (orientation:portrait){
+  .ma-escena{display:flex;flex-direction:column;justify-content:center;gap:32px}
+  .ma-hoja{order:-1;width:min(100%,46svh)}
+}
+@media(prefers-reduced-motion:reduce){.ma-lente{transition:none}}
+.ma-paso+#personal{margin-top:0}
+
+/* Portada: el boceto se dibuja al entrar y se inclina; al bajar se abren las capas */
+.di-paso{margin-top:-76px;background:var(--violet);color:#fff}
+.di-escena{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;padding:calc(76px + clamp(32px,4vw,64px)) var(--gut) clamp(48px,6vw,96px)}
+.di-texto{position:relative;z-index:1}
+.di-texto h1{font:400 min(7.6vw,15svh,132px)/1.02 var(--titular);letter-spacing:-.012em}
+.di-texto h1 span{display:block;color:var(--acid)}
+.di-texto p{max-width:34ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.di-pila{--s:min(70svh,46vw);justify-self:center;width:var(--s);aspect-ratio:1}
+.di-pila>img{width:100%}
+.di-paso.is-live .di-pista{height:280vh}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){.di-paso:not(.is-live):not(.is-quieta) .di-pila{background:#fff}.di-paso:not(.is-live):not(.is-quieta) .di-pila img{visibility:hidden}}
+.di-paso.is-live .di-escena{position:sticky;top:0;height:100vh;height:100svh;padding-top:76px;padding-bottom:0;overflow:hidden}
+.is-live .di-pila{position:relative;transform-style:preserve-3d}
+.is-live .di-pila>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.di-hoja{background:color-mix(in srgb,#d01fce calc(var(--f,0)*100%),#fff)}
+.di-capa{box-shadow:0 0 0 1px rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
+
+/* Obra personal: un muro de borde a borde, sin tarjetas */
+.di-muro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0}
+#personal{padding-bottom:0}
+.di-muro figure{position:relative;margin:0;aspect-ratio:1;overflow:hidden}
+.di-muro .di-2{grid-column:span 2;grid-row:span 2}
+.di-muro .di-der{grid-column:3/5;grid-row:2/4}
+.di-muro img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.di-muro figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(hover:hover){.di-muro figure:hover{--z:1.9}}
+@media(max-width:860px) and (orientation:portrait){
+  .di-escena{display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .di-pila{--s:min(84vw,46svh);order:-1}
+  .di-texto{align-self:stretch}
+  .di-texto h1{font-size:min(11.6vw,7.4svh)}
+  .di-muro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .di-muro .di-2.di-der{grid-column:span 2;grid-row:auto/span 2}
+}
+@media(prefers-reduced-motion:reduce){.di-muro img{transition:none}.di-muro figure:hover{--z:1}}

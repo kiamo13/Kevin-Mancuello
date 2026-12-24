@@ -1,9 +1,53 @@
 /* Identidades: una misma tinta forma las seis marcas. Tipografías, grilla y barra son las del sitio (case.css). */
-.tn-paso.is-live{height:620vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#f2f2f2}
+.tn-paso .co-grid{margin-top:var(--gap)}
+.tn-paso.is-live{height:880vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#fff}
 .is-live .tn-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .is-live .tn-escena canvas{position:absolute;inset:0;width:100%;height:100%}
-.is-live .lf-grid{position:absolute;left:50%;top:calc(50% + 28px);width:min(calc(100% - var(--gut)*2),160vh);margin:0;transform:translate(-50%,-50%);background:none;box-shadow:none;border-radius:0;opacity:0}
-.is-live .lf{background:none;box-shadow:none}
-.is-live .lf figcaption{align-items:center;text-align:center}
+.is-live .lf-grid{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden} /* la escena cuenta lo mismo; queda para lectores de pantalla */
 .tn-rubro{position:absolute;inset:auto var(--gut) clamp(40px,9vh,96px);max-width:34ch;margin:0 auto;text-wrap:balance;text-align:center;font:500 clamp(20px,1.9vw,30px)/1.2 var(--display);letter-spacing:-.02em;color:#161617}
-.is-live .lf figcaption span{text-wrap:balance}
+.tn-rubro.claro{color:#fff}
+
+/* Las doce: cada una sobre un campo de su marca, sin aire entre medio. --c color del campo, --w ancho del logo */
+.co-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(var(--gut)*-1)}
+.co-grid li{display:grid;place-items:center;aspect-ratio:4/3;background:var(--c)}
+.co-grid img{width:var(--w)}
+.co-gol{background:url("../assets/casos/branding/gol-patron.webp") 50% 34%/150% no-repeat var(--c)!important}
+.is-live .co-grid{position:absolute;inset:56px 0 0;margin:0;grid-template-rows:repeat(3,minmax(0,1fr));visibility:hidden}
+.is-live .co-grid li{aspect-ratio:auto;min-height:0}
+.is-live .co-grid img{height:auto;max-height:68%;object-fit:contain}
+.co-grid.tinta li{background:#fff!important}
+
+/* Descartes: en gris las propuestas que no siguieron, a color la elegida */
+/* Descartes: cada propuesta es un papel; los que no van caen y se apilan, y el elegido queda arriba en color */
+.pr-paso.is-live{height:520vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#dcd8cd}
+.pr-mesa{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.is-live .pr-lista{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden} /* queda para lectores de pantalla */
+.pr-papel{position:absolute;left:0;top:0;display:grid;place-items:center;background:#fff;box-shadow:0 1px 1px rgba(40,34,20,.18),0 8px 18px -8px rgba(40,34,20,.45);will-change:transform;backface-visibility:hidden}
+.pr-papel img{position:absolute;inset:0;margin:auto;width:74%;height:66%;object-fit:contain;filter:grayscale(1) contrast(1.15)}
+.pr-papel.es-p img{width:54%;height:54%}
+.pr-papel.va{z-index:3}
+.pr-papel .color{position:absolute;inset:0;background:var(--c);clip-path:circle(var(--f,0%) at 50% 50%)}
+.pr-papel .color img{filter:none}
+.pr-papel.es-p .color img{filter:invert(1) grayscale(1) brightness(1.6);mix-blend-mode:screen}
+.pr-dice{position:absolute;z-index:4;left:var(--gut);right:var(--gut);top:96px;margin:0 auto;max-width:44ch;text-align:center;text-wrap:balance;font:500 clamp(18px,1.6vw,25px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink,#14112a);opacity:0}
+.pr-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2vw,30px);margin-top:clamp(28px,3vw,48px)}
+.pr-lista figure:first-child{grid-column:1/-1}
+.pr-lista figcaption{margin-top:12px;font-size:15px;line-height:1.45;color:var(--muted)}
+.pr-tabla{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:20px;overflow:hidden}
+.pr-tabla li{position:relative;flex:0 0 var(--col);aspect-ratio:var(--ar)}
+.pr-tabla img{position:absolute;inset:0;margin:auto;width:auto;max-width:66%;max-height:62%;filter:grayscale(1);opacity:.42;transition:opacity .25s,filter .25s}
+.pr-tabla li:hover img{filter:none;opacity:1}
+.pr-tabla .si img{filter:none;opacity:1}
+.pr-player{--col:10%;--ar:1}
+.pr-player img{max-width:46%;max-height:46%;opacity:.3}
+.pr-player .si{background:#f4762c}
+.pr-player .si img{filter:invert(1) brightness(1.2);mix-blend-mode:screen}
+.pr-estrella,.pr-gol{--ar:1.5;align-content:flex-start;padding-bottom:clamp(12px,2vw,28px)}
+.pr-estrella{--col:33.333%}.pr-gol{--col:25%;--ar:1.125}
+.pr-estrella .si,.pr-gol .si{flex-basis:100%;aspect-ratio:2.4}
+.pr-estrella .si img,.pr-gol .si img{max-width:58%;max-height:66%}
+.es-pasos{margin-top:clamp(28px,3vw,48px);padding:clamp(0px,1vw,16px) 0;background:#fff;border-radius:var(--r)}
+.es-pasos img{width:100%}
+.es-pasos+.cs-grid{margin-top:var(--gap)}
+@media(max-width:860px){.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.is-live .co-grid{grid-template-rows:repeat(6,minmax(0,1fr))}.tn-paso.is-live{height:760vh}.pr-lista{grid-template-columns:minmax(0,1fr)}.pr-player{--col:20%}}
+@media(prefers-reduced-motion:reduce){.pr-tabla img{transition:none}}

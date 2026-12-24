@@ -1,0 +1,79 @@
+/* Packaging en volumen: cada caja se arma con sus caras reales y gira con el scroll o al arrastrarla. Parte de .mu-caja (muestra.css); --h alto, --w ancho, --d fondo */
+.cj{--w:calc(var(--h)*var(--rw));--d:calc(var(--h)*var(--rd));--lf:1;--ll:.8;--lr:.8;--lb:.8;cursor:grab;flex:none}
+.cj:active{cursor:grabbing}
+.cj:focus-visible{outline:3px solid var(--acid);outline-offset:10px}
+.cj .c-frente{filter:brightness(var(--lf))}
+.cj .c-marca{filter:brightness(var(--ll))}
+.cj .c-lado{filter:brightness(var(--lr))}
+.cj .c-dorso{filter:brightness(var(--lb))}
+.mu-caja.cj .c-tapa{height:var(--d);margin-top:calc(var(--d)/-2)}
+.mu-caja.cj .c-solapa{width:var(--w);margin-left:calc(var(--w)/-2);filter:brightness(.94)}
+
+/* Argo: las dos líneas en un mismo piso, de día y a oscuras (argo.js) */
+.ar{margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) clamp(28px,3.4vw,52px);background:#5aa3dc}
+.ar-escena{position:relative;padding:clamp(28px,4vw,64px) var(--gut);color:#14112a}
+.ar-fijas{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:24px}
+.ar-fijas img{width:auto;height:clamp(150px,17vw,260px)}
+.ar-texto{max-width:30ch;margin-top:20px;font:500 clamp(18px,1.7vw,26px)/1.25 var(--display);letter-spacing:-.02em}
+.ar.is-live{height:460vh}
+.is-live .ar-escena{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
+.is-live .ar-fijas{display:none}
+.ar canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ar canvas:active{cursor:grabbing}
+.ar canvas:focus-visible{outline:3px solid var(--acid);outline-offset:-6px}
+.is-live .ar-texto{position:absolute;left:var(--gut);top:50%;max-width:min(24ch,24vw);margin:0;transform:translateY(-50%);pointer-events:none}
+.is-live .ar-texto:last-child{color:#fff;opacity:0}
+
+@media(max-aspect-ratio:19/10){.is-live .ar-texto{top:104px;max-width:min(60ch,64vw);transform:none}}
+
+/* Cajas de huevos, con las hileras a la vista (huevos.js) */
+.hu{margin:0 calc(var(--gut)*-1);background:#ffc05a}
+.ar.is-live+.hu.is-live{margin-top:calc(clamp(28px,3.4vw,52px)*-1)}
+.hu-escena{position:relative;padding:clamp(28px,4vw,64px) var(--gut);color:#14112a}
+.hu-texto{max-width:44ch;font:500 clamp(18px,1.7vw,26px)/1.25 var(--display);letter-spacing:-.02em}
+.hu.is-live{height:280vh}
+.is-live .hu-escena{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden}
+.is-live .hu-fijas{display:none}
+.hu canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hu canvas:active{cursor:grabbing}
+.hu canvas:focus-visible{outline:3px solid var(--acid);outline-offset:-6px}
+.is-live .hu-texto{position:absolute;left:var(--gut);right:var(--gut);top:104px;pointer-events:none}
+.hu-fijas .mu-pieza{aspect-ratio:3/4}
+.hu-fijas .mu-pieza .mu-caja{--h:min(24vw,400px)}
+.hu-fijas .mu-pieza .cj-alta{--h:min(31vw,520px);margin-top:0}
+.hu-fijas .mu-pieza .cj-ancha{--h:min(22.5vw,370px);margin-top:0}
+
+/* Portada: el plano del troquel se dobla solo al entrar; al bajar, la caja da la vuelta */
+.dz{margin-top:-76px;background:var(--plum);color:var(--paper)}
+.dz-escena{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;overflow:hidden;padding:calc(76px + clamp(32px,4vw,64px)) var(--gut) clamp(48px,6vw,96px)}
+.dz-texto{position:relative;z-index:1}
+.dz-texto h1{font:400 min(7.2vw,15svh,128px)/1.02 var(--titular);letter-spacing:-.012em}
+.dz-texto h1 span{display:block;color:var(--acid)}
+.dz-texto p{max-width:34ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.dz-caja{display:grid;place-items:center;min-width:0}
+.dz-caja>img{width:100%;border-radius:12px}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){.dz-caja>img{visibility:hidden}}
+.dz.is-live{height:260vh}
+.is-live .dz-escena{position:sticky;top:0;height:100vh;height:100svh;padding-top:76px;padding-bottom:0}
+.is-live .dz-caja>img{display:none}
+.dz-mundo{--u:min(3.9svh,2.45vw);position:relative;width:0;height:0;transform-style:preserve-3d}
+.dz-mundo *{position:absolute}
+.dz-mundo .cara{transform-style:preserve-3d;width:calc(var(--x)*var(--u));height:calc(var(--y)*var(--u))}
+.cara>.fuera,.cara>.dentro{inset:0;width:100%;height:100%;backface-visibility:hidden}
+.cara>.dentro{background:#ece4d8;transform:rotateY(180deg)}
+.dz-sombra{border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.25) 50%,transparent)}
+@media(max-width:860px) and (orientation:portrait){
+    .hu-fijas .mu-pieza{aspect-ratio:1/1}
+  .hu-fijas .mu-pieza .mu-caja{--h:60vw}
+  .hu-fijas .mu-pieza .cj-alta{--h:76vw}
+  .hu-fijas .mu-pieza .cj-ancha{--h:54vw}
+  .dz-escena{display:flex;flex-direction:column;justify-content:center;gap:0}
+  .dz-caja{order:-1;width:100%;height:52svh}
+  .dz-texto{align-self:stretch}
+  .dz-texto h1{font-size:min(14vw,8.6svh)}
+  .dz-mundo{--u:min(3.9vw,2.5svh)}
+  .is-live .ar-texto{top:100px;max-width:none;right:var(--gut);transform:none}
+}
+/* Ma Natural se mira más desde arriba: el lomo amarillo va en la tapa y los costados no llevan arte */
+.cj-ancha{transform:perspective(calc(var(--h)*5)) rotateX(-17deg) rotateY(var(--g,-32deg))}
+.cj-liso{background:#f3f1ea}

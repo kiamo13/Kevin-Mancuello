@@ -35,8 +35,8 @@ def pagina(rel):
     s=''.join(p if p.startswith(('<script','<!--')) else etiqueta(p,rel) if p.startswith('<') else texto(p,rel) for p in partes)
     s=s.replace('<html lang="es">','<html lang="en">')
     if caso:
-        s=s.replace('"../assets/','"../../assets/').replace('"../favicon.svg','"../../favicon.svg')
-        s=re.sub(r'(href|src)="([a-z]+\.(?:css|js)\?)',r'\1="../../casos/\2',s)
+        s=s.replace('"../assets/','"../../assets/').replace(', ../assets/',', ../../assets/').replace('"../favicon.svg','"../../favicon.svg')
+        s=re.sub(r'(href|src)="([a-z\d]+\.(?:css|js)\?)',r'\1="../../casos/\2',s)
     else:
         s=re.sub(r'(href|src|poster|data-poster-movil|data-boceto|data-relieve)="(assets/|favicon\.svg|styles\.css|script\.js|personaje\.js|retrato-luz\.js|servicios\.js|apertura\.js|pincel\.js|piscina\.js|sitemap\.xml)',r'\1="../\2',s)
         s=s.replace('"jobTitle": "Diseñador Visual Sénior"','"jobTitle": "Senior Visual Designer"')

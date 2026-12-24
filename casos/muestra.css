@@ -55,3 +55,11 @@
 @media(prefers-reduced-motion:reduce){
   .mu-fija{height:auto}.mu-fija .mu-escena{position:relative}
 }
+
+.mu-pie .cs-ext{margin:0;padding:0;font-size:inherit}
+/* Blue Egg: 10 × 25 × 7,5 cm */
+.mu-pieza .mu-huevo{--h:min(40vw,540px);--w:calc(var(--h)*.4);--d:calc(var(--h)*.3);margin-top:0}
+.mu-huevo .c-tapa{background:#4569a4}
+@media(max-width:860px) and (orientation:portrait){
+  .mu-pieza .mu-huevo{--h:78vw}
+}
