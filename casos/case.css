@@ -331,3 +331,4 @@ p,li,figcaption,dd,dt,h2,h3{text-wrap:pretty}
 /* lo que hice va en una frase grande, sin rótulo */
 .cs-cols>:only-child{grid-column:1/-1}
 .cs-cols>:only-child .cs-statement{max-width:40ch;font-size:clamp(24px,2.9vw,44px);line-height:1.22}
+html[lang="en"] .cs-book::after{content:"Read"}
