@@ -1887,6 +1887,7 @@ html.is-lite :is(.hero-character,.hands-menu .hand,.hands-menu .hand svg,.hands-
     left:calc(50% - .4265*var(--cab));transform:none;transform-origin:50% 50%}
   .project-caption p,.discipline-bottom p,.about-text>p:not(.about-lead){font-size:16px!important}
   .works-section .watch-link,.discipline-bottom a,.services-case{min-height:44px;display:inline-flex;align-items:center}
+  .services-case{flex-direction:column;align-items:flex-start;justify-content:center}   /* sin animación, el enlace va debajo de la imagen */
   .avatar-mini span{transform-origin:100% 50%;transition:scale .22s cubic-bezier(.3,1,.4,1),opacity .16s}
   .avatar-mini.is-corta:not([aria-expanded=true]) span{scale:0 1;opacity:0}
 }
