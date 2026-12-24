@@ -133,8 +133,6 @@ KV, storyboard, ilustración y animación ⇒ KV, storyboard, illustration and a
 Identidades y packaging — Kevin Mancuello ⇒ Identities and packaging — Kevin Mancuello
 Identidades ⇒ Identities
 y packaging ⇒ and packaging
-Cada marca, en blanco y negro ⇒ Every brand, in black and white
-Las seis sin su color, para ver qué cuenta cada símbolo cuando se queda solo. ⇒ All six without their color, to see what each symbol says when it’s left on its own.
 Logo de Player ⇒ Player logo
 Logo de Dipro ⇒ Dipro logo
 Logo de Estrella Azul ⇒ Estrella Azul logo
@@ -231,7 +229,6 @@ Leer La noche del Luisón ⇒ Read La noche del Luisón (in Spanish)
 Portada de La noche del Luisón ⇒ Cover of La noche del Luisón
 Retratos, criaturas y personajes ⇒ Portraits, creatures and characters
 Esto es lo que dibujo cuando no hay cliente. Algunos también andan por mi Instagram. ⇒ This is what I draw when there’s no client. Some of them are also out and about on my Instagram.
-Ilustración Cyborg ⇒ Cyborg illustration
 Retrato cyberpunk ⇒ Cyberpunk portrait
 Ilustración Guerrero ⇒ Warrior illustration
 Guerrero ⇒ Warrior
@@ -484,8 +481,6 @@ Doce marcas, las versiones que no quedaron, cajas y sitios web. ⇒ Twelve brand
 Selección de branding de Kevin Mancuello: doce identidades y las propuestas que quedaron en el camino, el packaging de Argo, Player, Blue Egg y Ma Natural, y dos sitios web. ⇒ A selection of branding work by Kevin Mancuello: twelve identities and the proposals left along the way, packaging for Argo, Player, Blue Egg and Ma Natural, and two websites.
 Doce identidades, sus descartes, packaging y dos sitios web. ⇒ Twelve identities, their rejects, packaging and two websites.
 Doce marcas, las versiones que no quedaron, cajas para góndola, dos sitios web y un diario para diagramar todos los días. ⇒ Twelve brands, the versions that didn’t make it, boxes for the shelf, two websites and a newspaper to lay out every single day.
-Y ahora, con su color ⇒ And now, in color
-Las mismas seis y otras seis que diseñé en estos años. ⇒ The same six, plus another six I designed over the years.
 Doce marcas en color ⇒ Twelve brands in color
 Logo de Ma Natural ⇒ Ma Natural logo
 Logo de GOL ⇒ GOL logo
@@ -512,15 +507,10 @@ Fachada, en un montaje ⇒ Building front, as a mockup
 Montaje del logo de Estrella Azul en dos remeras polo, una azul y una clara ⇒ Mockup of the Estrella Azul logo on two polo shirts, one blue and one light
 Uniforme ⇒ Uniform
 Diseñé las cajas de las lámparas Argo durante mi etapa en Electropar (2017–2020) y todavía se usan. La línea LED va en blanco, con la ficha técnica en el costado; la Vintage, en negro, para que se luzca el filamento. ⇒ I designed the Argo light bulb boxes during my time at Electropar (2017–2020) and they are still in use. The LED line is white, with the specs on the side; the Vintage line is black, so the filament stands out.
-Cajas de la línea LED de Argo, en blanco y con un color por tipo de luz ⇒ Boxes from Argo’s LED line, in white with one color per type of light
-Cajas de la línea Vintage de Argo, en negro con filamentos dorados ⇒ Boxes from Argo’s Vintage line, in black with golden filaments
 Lámparas Argo, líneas LED y Vintage, para Electropar ⇒ Argo light bulbs, LED and Vintage lines, for Electropar
 Caja de Blue Egg para doce huevos azules, con un huevo abierto en el frente ⇒ Blue Egg box for twelve blue eggs, with a cracked egg on the front
 Blue Egg, propuesta de caja para doce huevos azules ⇒ Blue Egg, proposed box for twelve blue eggs
-Caja de Ma Natural para treinta huevos camperos, de frente y acostada ⇒ Ma Natural box for thirty free-range eggs, front view and lying flat
 Ma Natural, caja para treinta huevos ⇒ Ma Natural, box for thirty eggs
-Troquel desplegado de la caja del cargador de auto de Player, con medidas y pliegues ⇒ Unfolded die line of the Player car charger box, with measurements and folds
-Cargador de auto Player, antes de doblarse. ⇒ Player car charger, before folding.
 Selección de ilustraciones de Kevin Mancuello: escenas, personajes, cómics, dibujo a mano y obra personal. ⇒ A selection of illustrations by Kevin Mancuello: scenes, characters, comics, hand drawing and personal work.
 Adelanto de un cómic que todavía no terminé, con guion de Ernesto Irrazábal. Un forastero llega a un pueblo y pregunta por el Pombero. ⇒ A preview of a comic I haven’t finished yet, with a script by Ernesto Irrazábal. A stranger comes to a town and asks about the Pombero.
 Tapa de Un silbido en la oscuridad: un montículo de piedras entre yuyos, en blanco sobre negro ⇒ Cover of Un silbido en la oscuridad: a mound of stones among weeds, white on black
@@ -541,3 +531,26 @@ Dibujo a mano: un hombre descalzo se dobla hacia atrás con una flor en la mano 
 Dibujo a mano: dos conejos se tocan el hocico, rodeados por una bestia ⇒ Hand drawing: two rabbits touch noses, surrounded by a beast
 Dibujo a mano: una criatura de piel y hueso agarra a un muchacho por la espalda ⇒ Hand drawing: a creature of skin and bone grabs a young man from behind
 Guion de «Un silbido en la oscuridad» ⇒ Script for “Un silbido en la oscuridad”
+De una sola tinta a todo color ⇒ From a single ink to full color
+Primero la tinta sola, para ver qué cuenta cada símbolo cuando nadie lo ayuda. Después entra el color. Al final se juntan doce marcas que diseñé en estos años. ⇒ Ink alone comes first, to see what each symbol says when nobody helps it. Then color walks in. At the end, twelve brands I designed over the years come together.
+Las cajas giran: arrastralas para verles el costado. ⇒ The boxes turn: drag them to see their sides.
+Caja de la dicroica LED de 6 W ⇒ Box of the 6 W LED spotlight
+Caja de la vela LED de 6 W ⇒ Box of the 6 W LED candle bulb
+Caja de la lámpara LED de 7 W ⇒ Box of the 7 W LED bulb
+Caja de la lámpara LED de 10 W ⇒ Box of the 10 W LED bulb
+Caja de la lámpara LED de 50 W ⇒ Box of the 50 W LED bulb
+Caja de la Vintage LED de 2 W ⇒ Box of the 2 W Vintage LED bulb
+Caja de la Vintage tubular de 4 W ⇒ Box of the 4 W Vintage tube bulb
+Caja de la Vintage globo de 5 W ⇒ Box of the 5 W Vintage globe bulb
+Caja de la Vintage de 8 W ⇒ Box of the 8 W Vintage bulb
+Troquel de la caja del cargador de auto de Player, con medidas y pliegues, que se dobla hasta quedar armada ⇒ Die line of the Player car charger box, with measurements and folds, which folds up into the finished box
+Cargador de auto Player, del plano a la caja. ⇒ Player car charger, from flat sheet to box.
+Caja de Ma Natural para treinta huevos camperos, verde a cuadros, con una gallina en el frente ⇒ Ma Natural box for thirty free-range eggs, in green gingham, with a hen on the front
+Acá sí hay capas ⇒ This one does have layers
+En la pantalla, un dibujo es una pila: el boceto, el color, la línea y, arriba de todo, las luces. La tecla Z ya casi no tiene letra. ⇒ On screen, a drawing is a stack: the sketch, the color, the line and, on top of it all, the lights. The Z on my keyboard has almost worn off.
+Cyborg: media cara de un hombre joven se rompe y deja ver un cráneo mecánico verde ⇒ Cyborg: half of a young man’s face breaks apart to reveal a green mechanical skull
+Retrato de perfil de un hombre de barba larga y pelo atado ⇒ Profile portrait of a man with a long beard and tied-back hair
+Retrato ⇒ Portrait
+El Pombero, con sombrero de paja y un cigarro en la mano ⇒ The Pombero, wearing a straw hat and holding a cigar
+Ilustración para la guía técnica de la FAO: un productor sonríe con una mazorca en la mano y el pulgar en alto ⇒ Illustration for the FAO technical guide: a farmer smiles, holding an ear of corn and giving a thumbs up
+Pombero ⇒ Pombero

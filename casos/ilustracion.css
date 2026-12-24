@@ -55,4 +55,36 @@
   .ma-hoja{order:-1;width:min(100%,46svh)}
 }
 @media(prefers-reduced-motion:reduce){.ma-lente{transition:none}}
-.ma-paso+#personal{margin-top:0}
+.di-paso+#personal{margin-top:0}
+
+/* Digital: el boceto se dibuja solo y la pantalla se inclina para mostrar las capas que lleva abajo */
+.di-paso{background:var(--violet);color:#fff}
+.di-escena{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(48px,6vw,96px) var(--gut)}
+.di-texto{position:relative;z-index:1}
+.di-texto h2{font:400 clamp(38px,4.3vw,76px)/1.06 var(--titular);letter-spacing:-.012em}
+.di-texto p{max-width:34ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.di-pila{--s:min(70svh,46vw);justify-self:center;width:var(--s);aspect-ratio:1}
+.di-pila>img{width:100%}
+.di-paso.is-live .di-pista{height:420vh}
+.di-paso.is-live .di-escena{position:sticky;top:0;height:100vh;height:100svh;padding-top:56px;padding-bottom:0;overflow:hidden}
+.is-live .di-pila{position:relative;transform-style:preserve-3d}
+.is-live .di-pila>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.di-hoja{background:color-mix(in srgb,#d01fce calc(var(--f,0)*100%),#fff)}
+.di-capa{box-shadow:0 0 0 1px rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
+
+/* Obra personal: un muro de borde a borde, sin tarjetas */
+.di-muro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0}
+#personal{padding-bottom:0}
+.di-muro figure{position:relative;margin:0;aspect-ratio:1;overflow:hidden}
+.di-muro .di-2{grid-column:span 2;grid-row:span 2}
+.di-muro .di-der{grid-column:3/5;grid-row:2/4}
+.di-muro img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.di-muro figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(hover:hover){.di-muro figure:hover{--z:1.9}}
+@media(max-width:860px) and (orientation:portrait){
+  .di-escena{display:flex;flex-direction:column;justify-content:center;gap:28px}
+  .di-pila{--s:min(84vw,50svh);order:-1}
+  .di-muro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .di-muro .di-2.di-der{grid-column:span 2;grid-row:auto/span 2}
+}
+@media(prefers-reduced-motion:reduce){.di-muro img{transition:none}.di-muro figure:hover{--z:1}}

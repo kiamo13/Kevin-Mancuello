@@ -1,18 +1,21 @@
 /* Identidades: una misma tinta forma las seis marcas. Tipografías, grilla y barra son las del sitio (case.css). */
-.tn-paso.is-live{height:620vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#f2f2f2}
+.tn-paso .co-grid{margin-top:var(--gap)}
+.tn-paso.is-live{height:880vh;margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#fff}
 .is-live .tn-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .is-live .tn-escena canvas{position:absolute;inset:0;width:100%;height:100%}
-.is-live .lf-grid{position:absolute;left:50%;top:calc(50% + 28px);width:min(calc(100% - var(--gut)*2),160vh);margin:0;transform:translate(-50%,-50%);background:none;box-shadow:none;border-radius:0;opacity:0}
-.is-live .lf{background:none;box-shadow:none}
-.is-live .lf figcaption{align-items:center;text-align:center}
+.is-live .lf-grid{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden} /* la escena cuenta lo mismo; queda para lectores de pantalla */
 .tn-rubro{position:absolute;inset:auto var(--gut) clamp(40px,9vh,96px);max-width:34ch;margin:0 auto;text-wrap:balance;text-align:center;font:500 clamp(20px,1.9vw,30px)/1.2 var(--display);letter-spacing:-.02em;color:#161617}
-.is-live .lf figcaption span{text-wrap:balance}
+.tn-rubro.claro{color:#fff}
 
-/* Las doce en color: cada una sobre un campo de su marca, sin aire entre medio. --c color del campo, --w ancho del logo */
-.co-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0}
+/* Las doce: cada una sobre un campo de su marca, sin aire entre medio. --c color del campo, --w ancho del logo */
+.co-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(var(--gut)*-1)}
 .co-grid li{display:grid;place-items:center;aspect-ratio:4/3;background:var(--c)}
 .co-grid img{width:var(--w)}
 .co-gol{background:url("../assets/casos/branding/gol-patron.webp") 50% 34%/150% no-repeat var(--c)!important}
+.is-live .co-grid{position:absolute;inset:56px 0 0;margin:0;grid-template-rows:repeat(3,minmax(0,1fr));visibility:hidden}
+.is-live .co-grid li{aspect-ratio:auto;min-height:0}
+.is-live .co-grid img{height:auto;max-height:68%;object-fit:contain}
+.co-grid.tinta li{background:#fff!important}
 
 /* Descartes: en gris las propuestas que no siguieron, a color la elegida */
 .pr-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,52px) clamp(18px,2vw,30px);margin-top:clamp(28px,3vw,48px)}
@@ -34,5 +37,5 @@
 .es-pasos{margin-top:clamp(28px,3vw,48px);padding:clamp(0px,1vw,16px) 0;background:#fff;border-radius:var(--r)}
 .es-pasos img{width:100%}
 .es-pasos+.cs-grid{margin-top:var(--gap)}
-@media(max-width:860px){.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-lista{grid-template-columns:minmax(0,1fr)}.pr-player{--col:20%}}
+@media(max-width:860px){.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.is-live .co-grid{grid-template-rows:repeat(6,minmax(0,1fr))}.tn-paso.is-live{height:760vh}.pr-lista{grid-template-columns:minmax(0,1fr)}.pr-player{--col:20%}}
 @media(prefers-reduced-motion:reduce){.pr-tabla img{transition:none}}

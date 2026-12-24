@@ -1,0 +1,53 @@
+/* Packaging en volumen: cada caja se arma con sus caras reales y gira con el scroll o al arrastrarla. Parte de .mu-caja (muestra.css); --h alto, --w ancho, --d fondo */
+.cj{--w:calc(var(--h)*var(--rw));--d:calc(var(--h)*var(--rd));--lf:1;--ll:.8;--lr:.8;--lb:.8;cursor:grab;flex:none}
+.cj:active{cursor:grabbing}
+.cj:focus-visible{outline:3px solid var(--acid);outline-offset:10px}
+.cj .c-frente{filter:brightness(var(--lf))}
+.cj .c-marca{filter:brightness(var(--ll))}
+.cj .c-lado{filter:brightness(var(--lr))}
+.cj .c-dorso{filter:brightness(var(--lb))}
+.mu-caja.cj .c-tapa{height:var(--d);margin-top:calc(var(--d)/-2)}
+.mu-caja.cj .c-solapa{width:var(--w);margin-left:calc(var(--w)/-2);filter:brightness(.94)}
+
+/* Argo: nueve cajas sobre el mismo estante */
+.cj-estante{--u:min(.8vw,1.6svh);display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*2.7);margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;padding:clamp(80px,8vw,140px) 0 clamp(40px,4.4vw,72px);background:linear-gradient(#5da2da 0 76%,#3b7db6 76%);overflow:hidden}
+.cj-estante .mu-caja{--h:calc(var(--u)*var(--a));margin-top:0}
+.cj-linea{display:contents}
+.cj-pie{margin-top:12px}
+
+/* Tres cajas, cada una en su color */
+.cj-trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cj-trio .mu-pieza{aspect-ratio:3/4}
+.cj-trio .mu-pieza .mu-caja{--h:min(24vw,400px)}
+.cj-trio .mu-pieza .cj-alta{--h:min(31vw,520px);margin-top:0}
+.cj-trio .mu-pieza .cj-ancha{--h:min(22.5vw,370px);margin-top:0}
+
+/* Del troquel a la caja: el plano pierde las cotas, se dobla y gira */
+.dz{margin:clamp(28px,3vw,48px) calc(var(--gut)*-1) 0;background:#fff}
+.dz-escena{position:relative;display:grid;place-items:center;overflow:hidden;padding:clamp(20px,3vw,48px) var(--gut)}
+.dz-escena>img{width:min(100%,1100px)}
+.dz.is-live{height:380vh}
+.is-live .dz-escena{position:sticky;top:0;height:100vh;height:100svh;padding:56px 0 0}
+.is-live .dz-escena>img{display:none}
+.dz-campo{position:absolute;inset:0;background:#201d3c;opacity:0}
+.dz-mundo{--u:min(4.1svh,4.3vw);position:relative;width:0;height:0;transform-style:preserve-3d}
+.dz-mundo *{position:absolute}
+.dz-mundo .cara{transform-style:preserve-3d;width:calc(var(--x)*var(--u));height:calc(var(--y)*var(--u))}
+.cara>.fuera,.cara>.dentro{inset:0;width:100%;height:100%;backface-visibility:hidden}
+.cara>.dentro{background:#ece4d8;transform:rotateY(180deg)}
+.dz-plano{pointer-events:none;max-width:none}
+.dz-sombra{border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.25) 50%,transparent)}
+@media(max-width:860px) and (orientation:portrait){
+  .cj-estante{--u:min(1.38vw,1.5svh);flex-direction:column;align-items:center;gap:52px;padding:84px 0 40px;background:#4f95cf}
+  .cj-linea{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*2.4)}
+  .cj-trio{grid-template-columns:minmax(0,1fr)}
+  .cj-trio .mu-pieza{aspect-ratio:1/1}
+  .cj-trio .mu-pieza .mu-caja{--h:60vw}
+  .cj-trio .mu-pieza .cj-alta{--h:76vw}
+  .cj-trio .mu-pieza .cj-ancha{--h:54vw}
+  .dz.is-live{height:320vh}
+}
+.mu-caja.cj .cj-dual{width:calc(var(--w)*.78);margin-left:calc(var(--w)*-.39)}
+/* Ma Natural se mira más desde arriba: el lomo amarillo va en la tapa y los costados no llevan arte */
+.cj-ancha{transform:perspective(calc(var(--h)*5)) rotateX(-17deg) rotateY(var(--g,-32deg))}
+.cj-liso{background:#f3f1ea}
