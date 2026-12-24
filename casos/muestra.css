@@ -31,8 +31,9 @@
 .mu-caja .lado{width:var(--d);margin-left:calc(var(--d)/-2)}
 .c-frente{transform:translateZ(calc(var(--d)/2))}
 .c-dorso{transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
-.c-lado{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}
-.c-marca{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+/* medio píxel de aire en los laterales: con la arista exacta, el navegador recorta mal el frente al salir de la escena */
+.c-lado{transform:rotateY(90deg) translateZ(calc(var(--w)/2 + .5px))}
+.c-marca{transform:rotateY(-90deg) translateZ(calc(var(--w)/2 + .5px))}
 .mu-caja .c-tapa{height:var(--d);margin-top:calc(var(--d)/-2);background:#f4762c;transform:rotateX(90deg) translateZ(calc(var(--h)/2 - .5px))}
 .mu-caja .c-solapa{width:calc(var(--w)*.78);height:auto;top:0;margin:0 0 0 calc(var(--w)*-.39);transform:translateY(-99%) translateZ(calc(var(--d)/-2));backface-visibility:visible}
 .mu-sombra{position:absolute;left:50%;top:50%;width:calc(var(--h)*.95);height:calc(var(--h)*.95);margin:calc(var(--h)*-.475) 0 0 calc(var(--h)*-.475);backface-visibility:visible!important;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.32) 45%,transparent);transform:rotateX(90deg) translateZ(calc(var(--h)/-2))}

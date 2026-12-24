@@ -6,6 +6,7 @@
   paso.classList.add('is-live');
   // Encuadres sobre la lámina de 1600 × 1000: x, y, ancho, alto
   const TOMAS=[[0,205,332,480],[332,100,378,340],[520,610,410,250],[1150,550,440,430]];
+  const TOPE=2; // las páginas miden 800 px de ancho: más cerca, el trazo se ablanda
   const barra=document.querySelector('.cs-top');
   let pedido=0;
   const pintar=()=>{
@@ -14,7 +15,7 @@
     if(r.top>innerHeight||r.bottom<0)return;
     const arriba=barra.offsetHeight,alto=h-arriba,angosto=w<h;
     const camara=([x,y,a,b],aire=0)=>{
-      const util=alto-aire,s=Math.min(w/a,util/b);
+      const util=alto-aire,s=Math.min(w/a,util/b,Math.max(TOPE,w/1600,util/1000));
       const lim=(centro,medio,total)=>total*s<=medio*2?total/2:Math.min(total-medio/s,Math.max(medio/s,centro));
       return{s,x:w/2-lim(x+a/2,w/2,1600)*s,y:arriba+util/2-(aire?y+b/2:lim(y+b/2,util/2,1000))*s};
     };

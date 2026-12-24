@@ -1,8 +1,10 @@
-// v80 — los casos siempre abren arriba (salvo que la dirección traiga un ancla): sin restaurar el scroll de otra visita
+// El lugar en la página lo maneja el navegador: un caso nuevo abre arriba y, al volver con «Atrás», se conserva donde estaba.
+// v207 — un video con sonido se pausa al salir por completo de la pantalla y no se reanuda solo
 (()=>{
-  if('scrollRestoration' in history)history.scrollRestoration='manual';
-  const top=()=>{if(!location.hash)window.scrollTo({top:0,left:0,behavior:'instant'});};
-  top();window.addEventListener('load',top);window.addEventListener('pageshow',top);
+  if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting})=>{if(!isIntersecting&&document.pictureInPictureElement!==v)v.pause()}));
+  // se observa recién al reproducirse: algunos casos cambian el video de la portada al tocar su botón
+  document.addEventListener('play',e=>{if(!e.target.loop)io.observe(e.target)},true);
 })();
 // Videos de las páginas de caso: los loops corren solo cuando se ven y se detienen con movimiento reducido.
 (()=>{
