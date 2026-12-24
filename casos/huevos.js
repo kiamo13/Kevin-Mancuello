@@ -83,7 +83,7 @@ ${RUIDO}void main(){
     const medir=()=>{ancho=lienzo.clientWidth;alto=lienzo.clientHeight;const k=Math.min(devicePixelRatio||1,innerWidth<=680?1.5:2);lienzo.width=ancho*k;lienzo.height=alto*k;gl.viewport(0,0,lienzo.width,lienzo.height);pedir()};
     const pintar=()=>{
       pedido=0;const r=paso.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-      const p=tope(-r.top/(r.height-innerHeight)),entra=tope(1-r.top/innerHeight),aspecto=ancho/alto,vertical=alto>ancho;
+      const p=r.height>innerHeight*1.5?tope(-r.top/(r.height-innerHeight)):tope((innerHeight*.75-r.top)/(innerHeight*1.5)),entra=tope(1-r.top/innerHeight),aspecto=ancho/alto,vertical=alto>ancho;
       const aire=vertical?86:Math.max(41,80/aspecto),visto=aire*aspecto,sobra=vertical?1:0,tan=Math.tan(8*Math.PI/180),dist=aire/(2*tan);
       const cx=sobra?-25+36*tramo(p,.42,.62):-3,{ojo,co,si,fx,fy,...lente}=camara({cx,cen:vertical?9:aire*.14,dist,baja:33*Math.PI/180,tan,aspecto});vp=lente.vp;
       let sigue=false;
