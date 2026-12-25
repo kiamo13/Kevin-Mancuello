@@ -7,7 +7,7 @@ Portfolio personal de Kevin Mancuello. Sitio estático construido en HTML, CSS y
 ## Estructura
 
 - `index.html`, `styles.css`, `script.js` y los demás `.js` de la raíz: la portada.
-- `pedido.js` y `pedido.css`: el panel «Contame tu proyecto», que arma el mensaje de WhatsApp. El código `KM1…` del final lo lee una calculadora privada: si cambia el formato, hay que cambiarla también. Los precios no van en este repo, que es público.
+- `pedido.js` y `pedido.css`: el panel «Contame tu proyecto», que arma el mensaje de WhatsApp. El código `KM1…` del final lo lee una calculadora privada: si cambia el formato, hay que cambiarla también. Los precios no van en este repo, que es público. El envío por mail queda apagado mientras `SERVICIO` esté vacío en `pedido.js`.
 - `casos/`: los ocho casos.
 - `en/`: versión en inglés. Se genera con `python3 herramientas/ingles/traducir.py`; no se edita a mano.
 - `assets/`: imágenes, videos, cómics y los CV en PDF.
