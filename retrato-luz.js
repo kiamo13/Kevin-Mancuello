@@ -1,11 +1,11 @@
 // v172 — Sobre mí: una luz violeta sigue el mouse y modela el retrato.
 // El relieve (retrato-relieve.webp: normal X, normal Y y altura, apilados) permite calcular luz, brillo y sombra por píxel.
-// En el celular la luz sigue el dedo y, al deslizar sin tocar el retrato, lo recorre sola. En modo liviano o con movimiento reducido queda la foto tal cual.
+// En el celular la luz sigue el dedo y, al deslizar sin tocar el retrato, lo recorre sola. En modo liviano se dibuja con menos píxeles; con movimiento reducido queda la foto tal cual.
 (()=>{
   const img=document.querySelector('.about-portrait[data-relieve]');
   const zone=document.getElementById('about');
   if(!img||!zone)return;
-  if(document.documentElement.classList.contains('is-lite')||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
   // Coordenadas en anchos de foto; z hacia quien mira.
   const FS=`precision highp float;varying vec2 v;uniform sampler2D foto,rel;uniform vec4 crop;uniform vec3 luz;uniform float k,asp;
@@ -34,7 +34,7 @@
     o=mix(o,1.-exp(-o*1.25),smoothstep(.35,1.,max(o.r,max(o.g,o.b)))*k);
     gl_FragColor=vec4(pow(clamp(o,0.,1.),vec3(1./2.2))*t.a,t.a);
   }`;
-  let gl,cv,loc,ready=false,starting=false,raf=0,last=0,box=null,tope=2,lentos=0;
+  let gl,cv,loc,ready=false,starting=false,raf=0,last=0,box=null,tope=document.documentElement.classList.contains('is-lite')?1:2,lentos=0;
   const to={x:.5,y:.4,k:0},now={x:.5,y:.4,k:0};
   const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
   async function start(){
