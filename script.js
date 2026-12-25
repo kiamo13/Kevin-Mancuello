@@ -26,7 +26,8 @@
   const root=document.documentElement;
   const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
   const connectionType=connection?.effectiveType||'';
-  const weakNetwork=!!(connection&&(connection.saveData||/^(slow-2g|2g)$/.test(connectionType)||(Number.isFinite(connection.downlink)&&connection.downlink<1.2)));
+  const weakNetwork=!!(connection&&(connection.saveData||/^(slow-2g|2g)$/.test(connectionType)));
+  // connection.downlink no cuenta: es una estimación que falla con datos móviles, y este modo no ahorra descargas
   const lowMemory=Number.isFinite(navigator.deviceMemory)&&navigator.deviceMemory<=2;
   const lowCpu=Number.isFinite(navigator.hardwareConcurrency)&&navigator.hardwareConcurrency<=2;
   const systemReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
