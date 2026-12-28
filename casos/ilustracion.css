@@ -94,3 +94,6 @@
 
 /* v218 — celular: las mismas escenas con menos recorrido de dedo */
 @media(max-width:680px){.lu-paso.is-live{height:220vh}.ma-paso.is-live .ma-pista{height:210vh}.di-paso.is-live .di-pista{height:200vh}}
+
+/* v220 — la hoja y las capas de la portada con la misma esquina que las demás piezas; va en cada capa porque un overflow en .di-pila aplanaría el 3D */
+.di-pila,.di-pila>*{border-radius:var(--r)}

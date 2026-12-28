@@ -1954,3 +1954,19 @@ html.is-lite .about-halo{transition:opacity .6s!important}
   .is-live .services-list li{position:relative;inset:auto;flex:0 0 78%;padding:calc(var(--alto) + 22px) 0 0;opacity:.4;pointer-events:auto;scroll-snap-align:start;scroll-snap-stop:always}
   .is-live .services-list li:last-child{flex-basis:100%}
 }
+
+/* v220 — áreas táctiles de 44 px en el menú y «Ver el reel», y Mi recorrido en pantallas verticales */
+.skip-link{min-height:44px;box-sizing:border-box}
+@media(min-width:681px){
+  /* los nombres cortos (Reel, EN) responden en 44 px de ancho sin mover la barra */
+  .main-nav a{position:relative;display:inline-flex;align-items:center}
+  .main-nav a::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:max(100%,44px);transform:translateX(-50%)}
+  .works-section .watch-link{min-height:44px;display:inline-flex;align-items:center}
+}
+/* la descripción cuelga de la línea, siempre a la misma altura, en vez de quedar al pie de la pantalla */
+@media(min-width:681px) and (orientation:portrait){
+  .journey{--paso-alto:40svh;--paso-arriba:clamp(118px,16svh,150px)}
+  .journey-road{height:var(--paso-alto)}
+  .journey-steps li{top:var(--paso-arriba)}
+  .journey-steps p{position:absolute;left:0;top:calc(50svh + .58*var(--paso-alto) + 56px - var(--paso-arriba))}
+}
