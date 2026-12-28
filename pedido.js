@@ -21,7 +21,7 @@
    ${SERVICIO?['I','L'].map(a=>`<div class="pd-exacto" data-area="${a}" hidden>${grupo('trabajo'+a,t('¿Qué, exactamente?','Which one, exactly?'),EXACTO[a],'radio')}</div>`).join(''):''}
    ${grupo('uso',t('¿Dónde se va a ver?','Where will it be seen?'),USO,'checkbox')}
    ${grupo('cuando',t('¿Para cuándo?','When do you need it?'),CUANDO,'radio')}
-   <div class="pd-plata"><label for="pd-monto">${t('Presupuesto, si ya tenés uno','Budget, if you have one')}</label><div><select name="moneda" aria-label="${t('Moneda','Currency')}"><option value="G">Gs.</option><option value="U"${en?' selected':''}>US$</option></select><input id="pd-monto" name="monto" inputmode="numeric" autocomplete="off" maxlength="15"></div></div>
+   <div class="pd-plata"><label for="pd-monto">${t('Presupuesto estimado','Estimated budget')}</label><div><select name="moneda" aria-label="${t('Moneda','Currency')}"><option value="G">Gs.</option><option value="U"${en?' selected':''}>US$</option></select><input id="pd-monto" name="monto" inputmode="numeric" autocomplete="off" maxlength="15"></div></div>
    ${SERVICIO?`<div class="pd-datos"><label>${t('Tu nombre','Your name')}<input name="nombre" autocomplete="name" maxlength="40"></label><label>${t('Tu mail','Your email')}<input name="mail" type="email" autocomplete="email" maxlength="120"></label><input class="pd-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true"></div>`:''}
    <p class="pd-aviso" role="status"></p>
    ${SERVICIO?`<button class="pd-enviar pd-mail">${t('Recibir la respuesta por mail','Get the reply by email')}</button>`:''}
