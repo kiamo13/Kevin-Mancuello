@@ -309,7 +309,7 @@ Entre 2022 y 2025 trabajé en la identidad de Todegol, creé a Melvi y diseñé 
 Diseñé la identidad de una marca que cambiaba de nombre y creé a su robot, Melvi. ⇒ I designed the identity of a brand that was changing its name, and created its robot, Melvi.
 y Melvi ⇒ and Melvi
 Animación del logo de Todegol ⇒ Todegol logo animation
-Todegol distribuye Samsung y otras marcas de tecnología. Antes se llamaba Melvin y su logo era solo tipografía. Trabajé la identidad nueva junto con la jefa de marketing. ⇒ Todegol distributes Samsung and other tech brands. It used to be called Melvin, and its logo was just type. I worked on the new identity with the head of marketing.
+Todegol distribuye Samsung y otras marcas de tecnología. Antes se llamaba Melvin y su logo era solo tipografía. Trabajé la identidad nueva junto con la jefa de marketing. Yo presentaba la parte gráfica y muchas veces proponía campañas y dinámicas. ⇒ Todegol distributes Samsung and other tech brands. It used to be called Melvin, and its logo was just type. I worked on the new identity with the head of marketing. I presented the design work and often proposed campaigns and activations.
 Un contenedor que crece ⇒ A container that grows
 Concepto del logo de Todegol: el contenedor ⇒ Todegol logo concept: the container
 Normalización del logo de Todegol ⇒ Todegol logo construction
@@ -476,6 +476,7 @@ Pasá el cursor o tocá un dibujo para verle el trazo de cerca. ⇒ Move the cur
 Dibujo a mano: un hombre descalzo se dobla hacia atrás con una flor en la mano ⇒ Hand drawing: a barefoot man bends backwards with a flower in his hand
 Dibujo a mano: dos conejos se tocan el hocico, rodeados por una bestia ⇒ Hand drawing: two rabbits touch noses, surrounded by a beast
 Dibujo a mano: una criatura de piel y hueso agarra a un muchacho por la espalda ⇒ Hand drawing: a creature of skin and bone grabs a young man from behind
+Guion de «1%» ⇒ Script for “1%”
 Guion de «Un silbido en la oscuridad» ⇒ Script for “Un silbido en la oscuridad”
 Doce marcas ⇒ Twelve brands
 Caja de Ma Natural para treinta huevos camperos, verde a cuadros, con una gallina en el frente ⇒ Ma Natural box for thirty free-range eggs, in green gingham, with a hen on the front
@@ -488,7 +489,7 @@ Pombero ⇒ Pombero
 El Luisón aúlla en cuclillas sobre un hombre caído ⇒ The Luisón howls, crouching over a fallen man
 El Luisón, con las fauces abiertas, levanta a un hombre del brazo ⇒ The Luisón, jaws wide open, lifts a man by the arm
 El Luisón ⇒ The Luisón
-Del Pombero se dice que es petiso, peludo y dueño de la noche. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y tabaco. ⇒ They say the Pombero is short, hairy and owns the night. Never say his name, never answer his whistle, and it helps to leave him some cane liquor and tobacco.
+«Es el hijo de la noche, el merodeador incansable, devorado por una curiosidad terrible», escribió Rafael Barrett sobre el Pombero en 1907. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y tabaco. ⇒ “He is the son of the night, the tireless prowler, devoured by a terrible curiosity,” Rafael Barrett wrote of the Pombero in 1907. Never say his name, never answer his whistle, and it helps to leave him some cane liquor and tobacco.
 En este cómic, que todavía no terminé, un forastero llega a un pueblo y pregunta por él. El guion es de Ernesto Irrazábal. ⇒ In this comic, which I haven’t finished yet, a stranger arrives in a village and asks about him. Written by Ernesto Irrazábal.
 Troquel de la caja del cargador de auto de Player, que se dobla hasta quedar armada ⇒ Die line of the Player car charger box, which folds up into the finished box
 Detrás de un logo hay varios que no llegaron. Acá caen treinta y dos y quedan tres. ⇒ Behind every logo there are several that didn’t make it. Here thirty-two fall and three stay.
@@ -505,7 +506,7 @@ Para el Día del Padre hice el key visual y las ilustraciones. También diseñé
 Un cómic en cuatro entregas de diez páginas, en blanco y negro, con encuadres de cine de terror. ⇒ A comic in four ten-page episodes, in black and white, framed like a horror film.
 La idea es de Sinestesia Publicidad. Yo diseñé los personajes y definí cómo contar cada escena en cuatro carruseles. ⇒ The idea is Sinestesia Publicidad’s. I designed the characters and decided how to tell each scene across four carousels.
 Para Todegol, en 2022. ⇒ For Todegol, in 2022.
-Dibujé veinte símbolos. El directorio eligió el que mejor encapsula lo que ofrece la marca. ⇒ I drew twenty symbols. The board chose the one that best captures what the brand offers.
+Dibujé veinte símbolos y recomendé este. Es una P y un auricular, pero podría ser cualquier accesorio de celular. El directorio lo eligió. ⇒ I drew twenty symbols and recommended this one. It’s a P and an earphone, but it could be any phone accessory. The board chose it.
 Primero los prototipos y después el packaging final, que hoy está en góndola. ⇒ First the prototypes, then the final packaging, now on the shelf.
 Sufrino y Dolores nacieron en lápiz. Los dibujé a mano, los llevé a la plastilina con Flow y ChatGPT y los animé en After Effects. ⇒ Sufrino and Dolores were born in pencil. I drew them by hand, took them to clay with Flow and ChatGPT and animated them in After Effects.
 No se podían usar logos, escudos, camisetas ni imágenes del torneo o de la selección. Quedaba algo que no es de ningún sponsor: lo que le pasa por el cuerpo a un hincha. ⇒ Logos, crests, jerseys and images from the tournament or the national team were off limits. That left something no sponsor owns: what goes through a fan’s body.
@@ -513,7 +514,7 @@ Sufrino y Dolores se reparten los nervios, el sufrimiento y los festejos. Etidol
 Con los bocetos como base, trabajé el estilo plastilina con IA y armé una hoja de modelo, para que fueran los mismos en todas las piezas. ⇒ Starting from the sketches, I worked on the clay style with AI and built a model sheet, so they would be the same characters in every piece.
 Para el spot generé cuadro por cuadro y animé todo en After Effects. ⇒ For the spot I generated frame by frame and animated everything in After Effects.
 Además del spot, animé las viñetas, los zócalos y las pantallas, y diagramé los diseños de la campaña. ⇒ Besides the spot, I animated the bumpers, lower thirds and outdoor screens, and laid out the campaign’s designs.
-El shopping cumplía 15 años y la marca estaba por estrenar identidad. El sistema tenía que festejar y, a la vez, hacer de puente hacia la marca nueva. ⇒ The mall was turning 15 and the brand was about to change its identity. The system had to celebrate and, at the same time, be a bridge to the new brand.
+El shopping cumplía 15 años y la marca estaba por estrenar identidad. El sistema tenía que festejar y, a la vez, hacer de puente hacia la marca nueva. Defendí todo lo visual frente al cliente: colores, grafismos, fotografía y animaciones. ⇒ The mall was turning 15 and the brand was about to change its identity. The system had to celebrate and, at the same time, be a bridge to the new brand. I made the case to the client for everything visual: colors, graphics, photography and animation.
 Cada forma habla de algo que pasa en el shopping: la magia, las ideas, la innovación, los juegos. ⇒ Each shape speaks of something that happens at the mall: magic, ideas, innovation, play.
 El 15 va escrito a mano y hace pareja con DM Sans. Diseñé el sello, las formas y las piezas gráficas, y dirigí las fotos, generadas con IA, para que todas tuvieran la misma luz cálida. ⇒ The 15 is handwritten and pairs up with DM Sans. I designed the seal, the shapes and the graphic pieces, and directed the AI-generated photos so they all shared the same warm light.
 Terminado el aniversario, la línea siguió en Marianoff, fin de año, Navidad y Día de Reyes. ⇒ Once the anniversary was over, the line carried on through Marianoff, year-end, Christmas and Three Kings’ Day.
@@ -525,6 +526,6 @@ De la estrella se desprende una nave, y su estela funciona como línea gráfica 
 Una de las puntas se separa, sale como nave y deja la estela que después recorre toda la marca. ⇒ One of the points breaks away, leaves as a ship and trails the line that later runs through the whole brand.
 Diseñé las cajas de las lámparas Argo durante mi etapa en Electropar (2017–2020). Podés arrastrarlas para que giren. ⇒ I designed the Argo light bulb boxes during my time at Electropar (2017–2020). Drag them to make them turn.
 Diseñé los sitios de Dipro y Todegol, desde el prototipo hasta dejarlos andando en WordPress. ⇒ I designed the Dipro and Todegol websites, from the prototype to having them running on WordPress.
-1% es el cómic de Halloween que hice para Player, sobre una cita a las 22:30 y un celular sin batería. «La noche del Luisón» es un cuento propio. ⇒ 1% is the Halloween comic I made for Player, about a date at 10:30 p.m. and a phone with no battery. “La noche del Luisón” is a story of my own, about the werewolf-like creature of Guaraní legend. The comics are in Spanish.
+1% es el cómic de Halloween que dibujé para Player, sobre una cita a las 22:30 y un celular sin batería, con guion de Nicolás Escoz. «La noche del Luisón» es un cuento propio. ⇒ 1% is the Halloween comic I drew for Player, about a date at 10:30 p.m. and a phone with no battery, with a script by Nicolás Escoz. “La noche del Luisón” is a story of my own, about the werewolf-like creature of Guaraní legend. The comics are in Spanish.
 Esto es lo que dibujo para mí. ⇒ This is what I draw for myself.
 Empecé en 2015, diagramando un diario, y de ahí no me detuve: hice packaging, cómics y la identidad de varias marcas. Hoy soy diseñador visual sénior en Periferia Comunicación. Uso IA generativa para explorar y producir más rápido. El criterio lo pongo yo. ⇒ I started in 2015, laying out a newspaper, and I haven’t stopped since: packaging, comics and the identity of several brands. Today I’m a senior visual designer at Periferia Comunicación. I use generative AI to explore and produce faster. The judgment is mine.
