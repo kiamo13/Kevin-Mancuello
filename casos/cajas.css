@@ -45,13 +45,35 @@
 .hu-fijas .mu-pieza .cj-alta{--h:min(31vw,520px);margin-top:0}
 .hu-fijas .mu-pieza .cj-ancha{--h:min(22.5vw,370px);margin-top:0}
 
-/* Portada: el plano del troquel se dobla solo al entrar; al bajar, la caja da la vuelta */
-.dz{margin-top:-76px;background:var(--plum);color:var(--paper)}
+/* v222 — Portada: la cinemática de Argo Vintage. El video va corrido a la derecha y su borde se funde con el fondo, para que el título quede sobre lo oscuro */
+.ap{--alto:min(100svh - 76px,54vw);position:relative;overflow:hidden;display:flex;align-items:center;margin-top:-76px;padding-top:76px;min-height:calc(var(--alto) + 76px);box-sizing:border-box;background:#120706;color:var(--paper)}
+.ap-cine{position:absolute;top:76px;right:calc(var(--alto)*-.25);height:var(--alto);aspect-ratio:16/9;background:url("../assets/video/argo_vintage_h_poster.webp") 0 0/100% 100%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 21%);mask:linear-gradient(90deg,transparent 2%,#000 21%)}
+.ap-cine video{display:block;width:100%;height:100%;object-fit:cover}
+.ap-texto{position:relative;z-index:1;padding:32px 0 32px var(--gut)}
+.ap-texto h1{font:400 min(5.2vw,11svh,112px)/1.08 var(--titular);letter-spacing:-.012em}
+.ap-texto h1 span{display:block;color:var(--acid)}
+.ap-texto p{max-width:27ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(17px,1.4vw,22px);line-height:1.45}
+@media(prefers-reduced-motion:reduce){.ap-cine video{display:none}}
+@media(max-width:860px) and (orientation:portrait){
+  .ap{display:block;min-height:0}
+  .ap-cine{position:relative;top:0;right:auto;width:100%;height:auto;-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
+  .ap-texto{padding:4px var(--gut) 48px}
+  .ap-texto h1{font-size:min(10.6vw,8.6svh)}
+  .ap-texto p{max-width:34ch}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+  .ap-cine{height:min(151vw,74svh);aspect-ratio:auto;background:url("../assets/video/argo_vintage_v_poster.webp") 50% 64%/cover}
+  .ap-cine video{object-position:50% 64%}
+}
+
+/* El plano del troquel se dobla solo al aparecer; al bajar, la caja da la vuelta */
+.dz{background:var(--plum);color:var(--paper)}
 .dz-escena{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);align-items:center;overflow:hidden;padding:calc(76px + clamp(32px,4vw,64px)) var(--gut) clamp(48px,6vw,96px)}
 .dz-texto{position:relative;z-index:1}
-.dz-texto h1{font:400 min(7.2vw,15svh,128px)/1.02 var(--titular);letter-spacing:-.012em}
-.dz-texto h1 span{display:block;color:var(--acid)}
+.dz-texto h2{font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
 .dz-texto p{max-width:34ch;margin-top:clamp(18px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45}
+.dz-texto .cs-inline{color:var(--acid)}
 .dz-caja{display:grid;place-items:center;min-width:0}
 .dz-caja>img{width:100%;border-radius:12px}
 @media(scripting:enabled) and (prefers-reduced-motion:no-preference){.dz-caja>img{visibility:hidden}}
@@ -72,7 +94,6 @@
   .dz-escena{display:flex;flex-direction:column;justify-content:center;gap:0}
   .dz-caja{order:-1;width:100%;height:52svh}
   .dz-texto{align-self:stretch}
-  .dz-texto h1{font-size:min(14vw,8.6svh)}
   .dz-mundo{--u:min(3.9vw,2.5svh)}
   .is-live .ar-texto{top:100px;max-width:none;right:var(--gut);transform:none}
 }

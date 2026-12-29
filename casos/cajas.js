@@ -61,7 +61,7 @@
   const luces=[[frente,0],[marca,-90],[lado,90],[dorso,180],[pega,180]].map(([c,a])=>[c.querySelector('.fuera'),a]);
   let pedido2=0,inicio=0;
   const doblar=ahora=>{
-    pedido2=0;if(!inicio)inicio=ahora;const seg=(ahora-inicio)/1000,solo=.07+.47*tope(seg/4.2); // se arma sola; la vuelta la da el scroll
+    pedido2=0;if(!inicio&&paso.getBoundingClientRect().top>innerHeight*.45)return;if(!inicio)inicio=ahora;const seg=(ahora-inicio)/1000,solo=.07+.47*tope(seg/4.2); // se arma sola; la vuelta la da el scroll
     if(seg<4.2)pedir2();
     const r=paso.getBoundingClientRect();if(r.bottom<0)return;
     const p=solo+(1-solo)*tope(-r.top/(r.height-innerHeight)),k=tramo(p,.14,.44),t=tramo(p,.36,.52),gira=tramo(p,.12,.4),vuelta=tramo(p,.5,.96),f=v=>`${(v*90).toFixed(2)}deg`;
