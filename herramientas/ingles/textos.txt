@@ -14,9 +14,9 @@ ILUSTRACIÓN ⇒ ILLUSTRATION
 Y ANIMACIÓN ⇒ AND ANIMATION
 DISEÑADOR ⇒ SENIOR VISUAL
 VISUAL SÉNIOR ⇒ DESIGNER
-Retrato interactivo. Muestra mis tres áreas de trabajo. ⇒ Interactive portrait. Shows my three areas of work.
+Ver proyectos por área ⇒ See work by area
 Clientes ⇒ Clients
-Clientes (tocá o presioná Enter para pausar el desplazamiento) ⇒ Clients (tap or press Enter to pause the scrolling)
+Logos de clientes. Enter pausa o reanuda la cinta. ⇒ Client logos. Enter pauses or resumes the strip.
 PROYECTOS ⇒ WORK
 Más de diez años de marcas, personajes y cosas que se mueven. ⇒ More than ten years of brands, characters and things that move.
 & DISEÑO ⇒ & DESIGN
@@ -24,17 +24,17 @@ Marcas que salen del manual y terminan en una caja, un exhibidor, el feed o la w
 Sello de 15 años de Shopping Mariano aplicado en papelería, termo y bolsa ⇒ Shopping Mariano’s 15th anniversary seal on stationery, a bottle and a tote bag
 Un 15 escrito a mano, quince formas y una campaña que duró hasta Día de Reyes. ⇒ A handwritten 15, fifteen shapes and a campaign that lasted until Three Kings’ Day.
 Packaging de la línea de cargadores Player ⇒ Packaging for the Player charger line
-Le diseñé la cara, la caja y el exhibidor. Hoy se vende en supermercados. ⇒ I designed its face, its box and its display. Today it’s sold in supermarkets.
+Diseñé el símbolo, la caja y el exhibidor. Hoy se vende en supermercados. ⇒ I designed the symbol, the box and the display. Today it’s sold in supermarkets.
 Ver el caso Player ⇒ View the Player case
 Melvi, el robot de Todegol, gira y saluda ⇒ Melvi, Todegol’s robot, spins and waves
-Tres años con la marca y un robot que pasó del lápiz al 3D. ⇒ Three years with the brand and a robot that went from pencil to 3D.
+Su identidad y Melvi, un robot que llevé del lápiz al 3D. ⇒ Its identity and Melvi, a robot I took from pencil to 3D.
 Ver el caso Todegol ⇒ View the Todegol case
 Logofolio: Player, Dipro, Estrella Azul, Emecon, Proactiva y Todegol en negro ⇒ Logofolio: Player, Dipro, Estrella Azul, Emecon, Proactiva and Todegol in black
 Identidades y packaging ⇒ Identities and packaging
 Ver la selección de branding ⇒ View the branding selection
 Personajes y campañas en movimiento, del storyboard a la última pieza. ⇒ Characters and campaigns in motion, from the storyboard to the very last piece.
 Sufrino y Dolores, personajes en plastilina de la campaña Dolores del hincha ⇒ Sufrino and Dolores, the clay-style characters of the Dolores del hincha campaign
-Los nervios del Mundial 2026, en dos hinchas con estilo de plastilina. Nominado a los 5Días Impact Awards. ⇒ 2026 World Cup nerves, in two clay-style fans. Nominated for the 5Días Impact Awards.
+Dos hinchas con estilo de plastilina que dibujé y animé para el Mundial 2026. Campaña nominada a los 5Días Impact Awards. ⇒ Two clay-style fans I drew and animated for the 2026 World Cup. The campaign was nominated for the 5Días Impact Awards.
 Fotograma de la animación del Día del Niño de Banco Atlas ⇒ Frame from Banco Atlas’s Children’s Day animation
 Una linterna, una manta y un cohete, dibujados a mano cuadro por cuadro. ⇒ A flashlight, a blanket and a rocket, drawn by hand frame by frame.
 Animación del Día de la Amistad para Todegol ⇒ Friendship Day animation for Todegol
@@ -45,15 +45,15 @@ Ver las animaciones de Todegol ⇒ View the Todegol animations
 Cómics, personajes y escenas. Unos por encargo y otros por ganas de dibujar. ⇒ Comics, characters and scenes. Some commissioned, some just because I felt like drawing.
 Portada de una entrega del cómic Jasypa para Credisimple ⇒ Cover of an episode of the Jasypa comic for Credisimple
 Tres amigos, un tesoro enterrado y alguien que los sigue. Shortlist en 3 categorías del Premio Tatakua 2022. ⇒ Three friends, a buried treasure and someone on their trail. Shortlisted in 3 categories at the 2022 Premio Tatakua.
-Ilustración San Juan Ára ⇒ San Juan Ára illustration
+Fiesta de San Juan de noche: una cocinera da vuelta la comida en el aire frente a un joven y una anciana ⇒ San Juan festival at night: a cook tosses food in a pan in front of a young man and an old woman
 Selección de ilustraciones ⇒ Selected illustrations
 San Juan, el tereré y la vida en la chacra, para Cedecon, Aseguradora del Este, Todegol y FAO. ⇒ San Juan bonfires, tereré and life on the farm, for Cedecon, Aseguradora del Este, Todegol and FAO.
 Ver la selección de ilustraciones ⇒ View the selected illustrations
 Retrato ilustrado Cyborg, obra personal ⇒ Cyborg, illustrated portrait, personal work
 Ilustración personal ⇒ Personal illustration
-Retratos, criaturas y personajes que nadie me pidió. ⇒ Portraits, creatures and characters nobody asked me for.
+Retratos, criaturas y personajes propios. ⇒ Portraits, creatures and characters of my own.
 Ver la ilustración personal ⇒ View the personal illustration
-Diseño, dibujo y animo. Me gusta entrar cuando todo es una idea suelta y quedarme hasta la última pieza. ⇒ I design, draw and animate. I like to come in when it’s all still a loose idea and stay until the very last piece.
+Diseño, dibujo y animo. Entro cuando todo es una idea suelta y me quedo hasta la última pieza. ⇒ I design, draw and animate. I come in when it’s all still a loose idea and stay until the very last piece.
 Herramientas ⇒ Tools
 Retrato de Kevin Mancuello ⇒ Portrait of Kevin Mancuello
 Cursé Diseño Gráfico en la Universidad Columbia del Paraguay. ⇒ Studied Graphic Design at Universidad Columbia del Paraguay.
@@ -72,12 +72,12 @@ QUÉ HAGO ⇒ WHAT I DO
 Identidad visual ⇒ Visual identity
 Le busco una idea al símbolo y después la llevo a la caja, el exhibidor, las redes y la web. ⇒ I find the idea behind the symbol, then take it to the box, the display, social media and the web.
 Motion y animación ⇒ Motion and animation
-Hago que las cosas se muevan, en campañas y redes. Con After Effects o dibujando cuadro por cuadro. ⇒ I make things move, for campaigns and social media. In After Effects or drawing frame by frame.
+Animo personajes y campañas, en After Effects o dibujando cuadro por cuadro. ⇒ I animate characters and campaigns, in After Effects or drawing frame by frame.
 Ilustración y personajes ⇒ Illustration and characters
 Diseño personajes para marcas y hago cómics e ilustraciones por encargo, del primer garabato al arte final. ⇒ I design brand characters and make commissioned comics and illustrations, from the first scribble to the final art.
 Ilustración ⇒ Illustration
 Campañas y redes ⇒ Campaigns and social media
-Key visuals que aguantan el viaje completo, desde una pantalla en la calle hasta una story en el celular. ⇒ Key visuals that survive the whole trip, from a screen on the street to a story on your phone.
+Diseño el key visual y cuido que funcione igual de bien en una pantalla de la calle y en una story. ⇒ I design the key visual and make sure it works just as well on a street screen as in a story.
 Hablemos por WhatsApp ⇒ Let’s talk on WhatsApp
 HABLEMOS ⇒ LET’S TALK
 WhatsApp 0981 923 361 ⇒ WhatsApp +595 981 923 361
@@ -86,7 +86,7 @@ Saltar al caso ⇒ Skip to the case
 Cliente ⇒ Client
 Agencia ⇒ Agency
 Créditos ⇒ Credits
-¿Tenés una idea dando vueltas? ⇒ Got an idea on your mind?
+Contame tu proyecto ⇒ Tell me about your project
 Siguiente caso ⇒ Next case
 Proceso ⇒ Process
 # atlas
@@ -101,7 +101,7 @@ Lo que enseña un juego ⇒ What a game teaches
 «Una linterna ilumina un universo» ⇒ “A flashlight lights up a universe”
 Los objetos de la salutación, con su trazo original. ⇒ The objects from the greeting, in their original line.
 Dibujos de línea amarilla: varita, manta, bloques, cohete y estrellas ⇒ Yellow line drawings: wand, blanket, blocks, rocket and stars
-Del storyboard al trazo ⇒ From storyboard to line
+Storyboard y bocetos ⇒ Storyboard and sketches
 Siete cuadros para ordenar la historia antes de moverla. ⇒ Seven frames to get the story straight before making it move.
 Storyboard, cuadro 1: un juego es mucho más que un momento divertido ⇒ Storyboard, frame 1: a game is much more than a fun moment
 Storyboard, cuadro 2: es aprender a elegir ⇒ Storyboard, frame 2: it’s learning to choose
@@ -136,16 +136,16 @@ Logo de Proactiva ⇒ Proactiva logo
 Logo de Todegol ⇒ Todegol logo
 Un aparato electrónico simplificado hasta quedar en la P del nombre. ⇒ An electronic device stripped down until only the P of its name was left.
 Un cable que pega una vuelta antes de enchufarse. ⇒ A cable that takes a loop before plugging itself in.
-Una E con vocación de edificio, parada frente al atardecer. ⇒ An E that always wanted to be a building, standing against the sunset.
+Un edificio que se forma de una E, con un atardecer de fondo. ⇒ A building formed by an E, with a sunset behind it.
 Una flecha que apunta a su objetivo y, de paso, forma la A. ⇒ An arrow aimed at its target, forming the A along the way.
-El nombre empuja desde adentro y al contenedor no le queda otra que curvarse. ⇒ The name pushes from inside and the container has no choice but to curve.
-De la marca a la góndola ⇒ From brand to shelf
 Cuatro lámparas Argo Vintage se prenden de a una sobre sus cajas negras ⇒ Four Argo Vintage bulbs light up one by one above their black boxes
-Toda caja empieza plana. Esta es la del cargador de auto de Player. ⇒ Every box starts out flat. This one is for Player’s car charger.
-Argo, de día y de noche ⇒ Argo, by day and by night
+Toda caja empieza plana ⇒ Every box starts out flat
+Esta es la del cargador de auto de Player. ⇒ This one is for Player’s car charger.
+El nombre crece y curva el contenedor que lo encierra. ⇒ The name grows and curves the container around it.
+Las cajas ⇒ The boxes
 La marca, llevada al sitio ⇒ The brand, brought to the web
 Diario y revista ⇒ Newspaper and magazine
-Entre 2015 y 2017 trabajé en la diagramación de Diario Extra, al ritmo de un diario: todos los días, de nuevo. También hice varias ediciones mensuales de la revista Promed. ⇒ Between 2015 and 2017 I worked on the layout of Diario Extra, at the pace of a daily: every day, all over again. I also did several monthly issues of Promed magazine.
+Entre 2015 y 2017 diagramé Diario Extra, con cierre todos los días. También hice varias ediciones mensuales de la revista Promed. ⇒ Between 2015 and 2017 I laid out Diario Extra, on a daily deadline. I also did several monthly issues of Promed magazine.
 Doble página del diario Extra y tapa del periódico ⇒ Extra newspaper spread and front page
 Tapas de la revista Promed, Medicina Prepaga ⇒ Covers of Promed, Medicina Prepaga magazine
 Identidades, packaging, web y editorial ⇒ Identities, packaging, web and editorial
@@ -170,8 +170,8 @@ Dolores en otra pose ⇒ Dolores in another pose
 En pantalla y en la calle ⇒ On screen and on the street
 Viñeta de TV: un personaje en mapa de calor, «Porque hay jugadas que se sienten en todo el cuerpo» ⇒ TV bumper: a character as a heat map, “Because some plays are felt all over the body”
 Viñeta de TV: los dos personajes festejando con la bandera, «Porque hay dolores que solo siente un hincha» ⇒ TV bumper: the two characters celebrating with the flag, “Because some pains only a fan can feel”
-Pieza digital horizontal ⇒ Horizontal digital piece
-Story vertical ⇒ Vertical story
+Pieza digital: la caja de Etidol y la frase «Este mes, viví tu pasión sin akãrasy» ⇒ Digital piece: the Etidol box and the line “This month, live your passion without the headache”
+Story: la caja de Etidol, con Sufrino y Dolores en un sillón frente al televisor ⇒ Story: the Etidol box, with Sufrino and Dolores on an armchair in front of the TV
 Dónde se vio ⇒ Where it ran
 TV abierta ⇒ Broadcast TV
 Redes sociales ⇒ Social media
@@ -187,14 +187,14 @@ del boceto al color ⇒ from sketch to color
 Escenas para marcas, cómics para leer de noche y criaturas que dibujo por mi cuenta. ⇒ Scenes for brands, comics to read at night and creatures I draw on my own.
 Escenas y personajes ⇒ Scenes and characters
 San Juan, el tereré, un héroe a caballo: el calendario paraguayo da para dibujar. Son encargos para Cedecon y Aseguradora del Este, con Sinestesia Publicidad, y para Todegol y FAO. ⇒ San Juan, tereré, a hero on horseback: the Paraguayan calendar gives you plenty to draw. These are commissions for Cedecon and Aseguradora del Este, with Sinestesia Publicidad, and for Todegol and FAO.
-Ilustración Tereré ⇒ Tereré illustration
-Ilustración Héroes de la patria ⇒ Heroes of the homeland illustration
+Una mano sirve agua con hielo de una jarra y otra sostiene la guampa ⇒ One hand pours iced water from a pitcher while another holds the tereré cup
+Un militar a caballo levanta la espada ⇒ A soldier on horseback raises his sword
 Héroes de la patria ⇒ Heroes of the homeland
-Ilustración 8 de marzo ⇒ March 8 illustration
+Un billete de veinte mil con el retrato de una mujer de anteojos ⇒ A twenty-thousand banknote with the portrait of a woman in glasses
 8 de marzo ⇒ March 8
-Ilustración Conquistando espacios ⇒ Conquering spaces illustration
+Tres mujeres en globos de diálogo: una con auriculares, otra con casco y planos, y otra con uniforme de salud y una carpeta ⇒ Three women in speech bubbles: one with a headset, one with a hard hat and blueprints, and one in scrubs with a folder
 Conquistando espacios ⇒ Conquering spaces
-Ilustración Feliz día del Niño para Todegol ⇒ Happy Children’s Day illustration for Todegol
+Un chico viaja en cohete entre nubes, estrellas y juguetes ⇒ A kid rides a rocket among clouds, stars and toys
 Guía técnica para pequeños productores ⇒ Technical guide for small-scale farmers
 Para esta guía de la FAO dibujé el trabajo en la chacra: cortar una rama, secar las semillas, cocinar. ⇒ For this FAO guide I drew work on the farm: cutting a branch, drying the seeds, cooking.
 Bocetos a lápiz de los personajes de la guía de la FAO ⇒ Pencil sketches of the characters in the FAO guide
@@ -214,13 +214,13 @@ Leer La noche del Luisón ⇒ Read La noche del Luisón (in Spanish)
 Portada de La noche del Luisón ⇒ Cover of La noche del Luisón
 Retratos, criaturas y personajes ⇒ Portraits, creatures and characters
 Retrato cyberpunk ⇒ Cyberpunk portrait
-Ilustración Guerrero ⇒ Warrior illustration
+Un guerrero de perfil sostiene en alto una espada con dos huesos cruzados en la empuñadura ⇒ A warrior in profile holds up a sword with two crossed bones at the hilt
 Guerrero ⇒ Warrior
-Ilustración Peligro ⇒ Danger illustration
+Un hombre de sonrisa siniestra empuña un cuchillo, con edificios detrás ⇒ A man with a sinister grin holds a knife, with buildings behind him
 Peligro ⇒ Danger
-Ilustración Elephant in my room ⇒ Elephant in my room illustration
-Ilustración Catching his prey ⇒ Catching his prey illustration
-Ilustración Rage ⇒ Rage illustration
+Un hombre dibuja en una tableta con un elefante enorme y oscuro encima ⇒ A man draws on a tablet with a huge, dark elephant looming over him
+El Luisón, trepado a una estatua, con la luna llena detrás ⇒ The Luisón, perched on a statue, with a full moon behind him
+Un hombre musculoso, de perfil, con la mano crispada ⇒ A muscular man in profile, his hand clenched like a claw
 Dónde verla ⇒ Where to see it
 # jasypa
 Caso Jasypa: cómic de terror por entregas para Credisimple, sobre la leyenda paraguaya de la plata yvyguy. Storyboard, personajes e ilustración de Kevin Mancuello. ⇒ Jasypa case: a serialized horror comic for Credisimple about the Paraguayan legend of plata yvyguy. Storyboard, characters and illustration by Kevin Mancuello.
@@ -228,7 +228,7 @@ Un cómic de terror por entregas sobre la leyenda de la plata yvyguy. Shortlist 
 Tres amigos salen de noche a buscar plata yvyguy, el tesoro enterrado de la leyenda paraguaya. No están solos. ⇒ Three friends go out at night looking for plata yvyguy, the buried treasure of Paraguayan legend. They are not alone.
 Portada de una entrega de Jasypa ⇒ Cover of an episode of Jasypa
 Para leer en el feed ⇒ Made to be read in the feed
-Cada entrega salió como carrusel. Tocá una tapa y leela completa acá. ⇒ Each episode came out as a carousel. Tap a cover and read it in full here (in Spanish).
+Cada entrega salió como carrusel. Tocá una tapa para leerla. ⇒ Each episode came out as a carousel. Tap a cover to read it (in Spanish).
 Leer Jasypa, entrega 1 ⇒ Read Jasypa, episode 1 (in Spanish)
 Jasypa, entrega 1 ⇒ Jasypa, episode 1
 Entrega 1 ⇒ Episode 1
@@ -246,12 +246,12 @@ Página de la entrega 2: la cara de un hombre que se ríe, en primer plano, mien
 Página siguiente: una figura con sombrero y capa estira la mano hacia los personajes ⇒ Next page: a figure in a hat and cape reaches out toward the characters
 Terror para hablar de plata ⇒ Horror to talk about money
 Quedarse sin plata ya es una historia de terror. La agencia propuso contarla así, con Credisimple como salida. ⇒ Running out of money is already a horror story. The agency proposed telling it as one, with Credisimple as the way out.
-Del boceto a la viñeta ⇒ From sketch to panel
+Personajes, storyboard y viñetas ⇒ Characters, storyboard and panels
 Primero los personajes en lápiz, después el storyboard de cada escena y recién ahí las viñetas finales. ⇒ First the characters in pencil, then a storyboard for each scene, and only then the final panels.
 Concept art a lápiz de la protagonista de Jasypa: una mujer con anteojos, remera y jeans rotos, con una pala y unas flechas ⇒ Pencil concept art of Jasypa’s protagonist: a woman in glasses, a T-shirt and ripped jeans, with a shovel and some arrows
 La protagonista, todavía en lápiz ⇒ The protagonist, still in pencil
-Boceto a lápiz del personaje ⇒ Pencil sketch of the character
-Viñeta de Jasypa ⇒ Panel from Jasypa
+Boceto a lápiz de otro personaje: un hombre con mochila y una pala al hombro ⇒ Pencil sketch of another character: a man with a backpack and a shovel over his shoulder
+Primer plano de la protagonista, que dice: «Vamos a buscar plata yvyguy» ⇒ Close-up of the protagonist, saying: “Let’s go find plata yvyguy”
 Premisa ⇒ Premise
 Storyboard, personajes, ilustración y diseño gráfico ⇒ Storyboard, characters, illustration and graphic design
 # mariano
@@ -269,8 +269,8 @@ El KV armándose con las formas ⇒ The KV being built from the shapes
 El KV se arma con las formas ⇒ The KV builds itself from the shapes
 KV en tríptico ⇒ KV as a triptych
 Storyboard a lápiz de las piezas del aniversario: una pareja con un regalo, un chico con auriculares y una pareja mayor en el shopping ⇒ Pencil storyboard of the anniversary pieces: a couple with a gift, a boy with headphones and an older couple at the mall
-Storyboard a lápiz de las escenas ⇒ Pencil storyboard of the scenes
-En todas partes, hasta fin de año ⇒ Everywhere, through the end of the year
+Storyboard a lápiz ⇒ Pencil storyboard
+En todas partes, hasta Día de Reyes ⇒ Everywhere, through Three Kings’ Day
 Fin de año con el sello de 15 años ⇒ Year-end piece with the 15th anniversary seal
 Fin de año ⇒ Year-end
 Navidad, pieza con familia ⇒ Christmas, piece with a family
@@ -283,7 +283,7 @@ Diseño, sistema visual, dirección de imagen con IA y animación ⇒ Design, vi
 Caso Player: desarrollo de marca para una línea de accesorios tecnológicos, de la identidad a la góndola. Diseño de Kevin Mancuello. ⇒ Player case: brand development for a line of tech accessories, from identity to shelf. Design by Kevin Mancuello.
 Desarrollo de marca para una línea de accesorios tecnológicos: de la identidad a la góndola. ⇒ Brand development for a line of tech accessories: from identity to shelf.
 a la góndola ⇒ on the shelf
-Player es una línea de accesorios tecnológicos que llegó con el nombre puesto. Le diseñé la cara, la caja y el exhibidor, y hoy se vende en supermercados. ⇒ Player is a line of tech accessories that came with its name already on. I designed its face, its box and its display, and today it’s sold in supermarkets.
+Player es una línea de accesorios tecnológicos. El nombre ya estaba; yo diseñé la identidad, la caja y el exhibidor. Hoy se vende en supermercados. ⇒ Player is a line of tech accessories. The name was already set; I designed the identity, the box and the display. Today it’s sold in supermarkets.
 Identidad, packaging, exhibidor, redes y web ⇒ Identity, packaging, display, social media and web
 Packaging de la línea Player ⇒ Packaging for the Player line
 Simplifiqué un aparato electrónico hasta que apareció la P. El producto y la inicial quedaron en una sola forma. ⇒ I stripped an electronic device down until the P showed up. Product and initial ended up in a single shape.
@@ -294,11 +294,11 @@ Una marca. ⇒ A brand.
 Del nombre al símbolo ⇒ From name to symbol
 Animación del logo de Player ⇒ Player logo animation
 Proceso de diseño de la identidad de Player ⇒ Player identity design process
-Proceso de diseño de la identidad ⇒ Identity design process
+Proceso de diseño ⇒ Design process
 Una caja por producto ⇒ A box for every product
 Prototipos de packaging de Player ⇒ Player packaging prototypes
-De la góndola a la web ⇒ From shelf to web
-El exhibidor para los puntos de venta y la misma línea, ya sin estante, en la web de Todegol. ⇒ The point-of-sale display and the same line, this time without a shelf, on Todegol’s website.
+Exhibidor y web ⇒ Display and web
+Diseñé el exhibidor para los puntos de venta y la sección de la línea en la web de Todegol. ⇒ I designed the point-of-sale display and the line’s section on Todegol’s website.
 La marca en redes ⇒ The brand on social media
 Gráficas de producto en el naranja de la marca y dos páginas de 1%, el cómic de Halloween sobre un celular sin batería. Se lee completo en ⇒ Product graphics in the brand’s orange and two pages from 1%, the Halloween comic about a phone with no battery. Read it in full under
 Gráfica del cargador dual de 20W de Player ⇒ Graphic for Player’s 20W dual charger
@@ -309,10 +309,10 @@ Página de cómic en tinta: persecución en auto con el celular ⇒ Inked comic 
 # todegol
 Caso Todegol: identidad, Melvi (el robot de la marca en ilustración, vector y 3D), campañas y web. Diseño de Kevin Mancuello, 2022–2025. ⇒ Todegol case: identity, Melvi (the brand’s robot in illustration, vector and 3D), campaigns and web. Design by Kevin Mancuello, 2022–2025.
 Entre 2022 y 2025 trabajé en la identidad de Todegol, creé a Melvi y diseñé campañas, piezas para redes y el sitio web. ⇒ Between 2022 and 2025 I worked on Todegol’s identity, created Melvi and designed campaigns, social media pieces and the website.
-Una marca que cambió de nombre y un robot que empezó en lápiz y terminó saludando en 3D. ⇒ A brand that changed its name and a robot that started in pencil and ended up waving in 3D.
+Diseñé la identidad de una marca que cambiaba de nombre y creé a su robot, Melvi. ⇒ I designed the identity of a brand that was changing its name, and created its robot, Melvi.
 y Melvi ⇒ and Melvi
 Animación del logo de Todegol ⇒ Todegol logo animation
-Todegol distribuye Samsung y otras marcas de tecnología. Antes se llamaba Melvin y su logo era solo tipografía. Trabajé con la jefa de marketing: diseñé la identidad nueva y creé a Melvi, el robot que se quedó a vivir en la marca. ⇒ Todegol distributes Samsung and other tech brands. It used to be called Melvin, and its logo was just type. I worked with the head of marketing: I designed the new identity and created Melvi, the robot that moved into the brand for good.
+Todegol distribuye Samsung y otras marcas de tecnología. Antes se llamaba Melvin y su logo era solo tipografía. Trabajé la identidad nueva junto con la jefa de marketing. Durante cerca de un año fui todo el departamento de marketing: creé las campañas, los textos y las dinámicas, además de la gráfica. ⇒ Todegol distributes Samsung and other tech brands. It used to be called Melvin, and its logo was just type. I worked on the new identity with the head of marketing. For about a year I was the whole marketing department: I created the campaigns, the copy and the activations, as well as the design.
 Un contenedor que crece ⇒ A container that grows
 Concepto del logo de Todegol: el contenedor ⇒ Todegol logo concept: the container
 Normalización del logo de Todegol ⇒ Todegol logo construction
@@ -338,7 +338,7 @@ Sticker de Melvi tomando café ⇒ Melvi sticker drinking coffee
 Sticker de Melvi bailando ⇒ Melvi sticker dancing
 Sticker de Melvi sorprendido ⇒ Melvi sticker, surprised
 Sticker de Melvi sin batería ⇒ Melvi sticker, out of battery
-Tres fechas de la marca, dibujadas cuadro por cuadro y en vertical, para verlas con el celular en la mano. ⇒ Three of the brand’s dates, drawn frame by frame and in vertical, to watch with your phone in hand.
+Tres fechas de la marca, en vertical, para verlas con el celular en la mano. ⇒ Three of the brand’s dates, in vertical, to watch with your phone in hand.
 Día de la Amistad ⇒ Friendship Day
 Día de la Madre ⇒ Mother’s Day
 Día de la Primavera y la Juventud ⇒ Spring and Youth Day
@@ -354,7 +354,7 @@ Día de la Amistad: para esa amiga que está a las prisas ⇒ Friendship Day: fo
 Mes de mamá: lavasecarropas ⇒ Mom’s Month: washer-dryer
 Mes de mamá: microondas ⇒ Mom’s Month: microwave
 Mes de mamá: heladera Top Mount ⇒ Mom’s Month: Top Mount refrigerator
-Del Día del Padre a todegol.com ⇒ From Father’s Day to todegol.com
+Día del Padre, catálogo y web ⇒ Father’s Day, catalog and website
 KV de Día del Padre ⇒ Father’s Day KV
 Catálogo general de Todegol ⇒ Todegol general catalog
 Catálogo general ⇒ General catalog
@@ -384,14 +384,14 @@ Descargar CV ⇒ Download CV
 Mi recorrido ⇒ My journey
 Contame tu proyecto ⇒ Tell me about your project
 Escribime por mail ⇒ Email me
-Además de la agencia, tomo algunos proyectos por mi cuenta, acá o a distancia. Si tenés una marca, un personaje o una campaña dando vueltas, contame. ⇒ Alongside my agency job I take on a few projects of my own, in Paraguay or remotely. If you have a brand, a character or a campaign on your mind, tell me about it.
+Tomo pocos proyectos por mi cuenta, y los cuido mucho. ⇒ I take on only a few independent projects, and I look after each one.
 Volver arriba ⇒ Back to top
 Día del Niño, Banco Atlas — Kevin Mancuello ⇒ Children’s Day, Banco Atlas — Kevin Mancuello
 Caso Banco Atlas, Día del Niño: animación dibujada a mano, cuadro por cuadro. KV, storyboard, ilustración y animación de Kevin Mancuello. ⇒ Banco Atlas, Children’s Day case: hand-drawn, frame-by-frame animation. KV, storyboard, illustration and animation by Kevin Mancuello.
 Siguiente → ⇒ Next →
 Para Banco Atlas, con Periferia Comunicación, en 2026. ⇒ For Banco Atlas, with Periferia Comunicación, in 2026.
 Diagramación de Diario Extra ⇒ Diario Extra layout
-Ediciones mensuales de la revista Promed ⇒ Monthly issues of Promed magazine
+Revista Promed ⇒ Promed magazine
 Caso Etidol, Dolores del hincha: campaña 360° para el Mundial 2026 con dos personajes en estilo plastilina. Dirección visual, personajes, storyboard y animación de Kevin Mancuello. ⇒ Etidol, Dolores del hincha case: a 360° campaign for the 2026 World Cup with two clay-style characters. Visual direction, characters, storyboard and animation by Kevin Mancuello.
 Para Etidol (Eticos), con Periferia Comunicación, en 2026. Fue nominada a los 5Días Impact Awards. ⇒ For Etidol (Eticos), with Periferia Comunicación, in 2026. Nominated for the 5Días Impact Awards.
 Bocetos a mano ⇒ Hand sketches
@@ -407,12 +407,12 @@ Ver en Instagram @kmancuello ⇒ View on Instagram @kmancuello
 Behance e Instagram (@kmancuello) ⇒ Behance and Instagram (@kmancuello)
 Para Credisimple, con Sinestesia Publicidad, en 2021. Llegó al shortlist del Premio Tatakua 2022. ⇒ For Credisimple, with Sinestesia Publicidad, in 2021. Shortlisted at the 2022 Premio Tatakua.
 Ver el proyecto en Behance ⇒ View the project on Behance
-Leer la entrega 2 ⇒ Read episode 2
+Leer la entrega 2 ⇒ Read episode 2 (in Spanish)
 Shopping Mariano, 15 años — Kevin Mancuello ⇒ Shopping Mariano, 15 years — Kevin Mancuello
 Caso Shopping Mariano, 15 años: key visual del aniversario y sus aplicaciones, en Periferia Comunicación. Diseño de Kevin Mancuello. ⇒ Shopping Mariano, 15 years case: anniversary key visual and its applications, at Periferia Comunicación. Design by Kevin Mancuello.
 Para Shopping Mariano, con Periferia Comunicación, entre 2025 y 2026. ⇒ For Shopping Mariano, with Periferia Comunicación, between 2025 and 2026.
 Ver el feed en Instagram (@player.py) ⇒ View the feed on Instagram (@player.py)
-Fui su diseñador visual sénior entre 2022 y 2025, con identidad, ilustración, 3D, motion y web. ⇒ I was its senior visual designer from 2022 to 2025, across identity, illustration, 3D, motion and web.
+Fui su diseñador visual sénior entre 2022 y 2025. ⇒ I was its senior visual designer from 2022 to 2025.
 Ver el feed en Instagram (@todegolpy) ⇒ View the feed on Instagram (@todegolpy)
 Ver todegol.com ⇒ Visit todegol.com
 KV e ilustraciones del Día del Padre ⇒ Father’s Day KV and illustrations
@@ -427,16 +427,15 @@ Leer el cómic ⇒ Read the comic (in Spanish)
 Dorso de la caja, con las especificaciones ⇒ Back of the box, with the specifications
 Caja del cargador dual de 20W de Player ⇒ Box of the Player 20W dual charger
 Página de inicio del sitio de Dipro, versión 2023 ⇒ Home page of the Dipro website, 2023 version
-Sitio de Dipro, versión 2023 ⇒ Dipro website, 2023 version
+Dipro, versión 2023 ⇒ Dipro, 2023 version
 Página de inicio de todegol.com, completa ⇒ Full todegol.com home page
 La misma página de todegol.com en un celular ⇒ The same todegol.com page on a phone
-Página de inicio de todegol.com, en computadora y en celular ⇒ todegol.com home page, on desktop and on mobile
 Prototipos de los envases ⇒ Packaging prototypes
 Exhibidor de Player para puntos de venta, cargado con los productos de la línea ⇒ Player point-of-sale display, stocked with the product line
-Exhibidor para puntos de venta ⇒ Point-of-sale display
+Exhibidor ⇒ Display
 Banner de Player en la página de inicio de todegol.com ⇒ Player banner on the todegol.com home page
 Productos de Player en todegol.com, en un celular ⇒ Player products on todegol.com, on a phone
-Banner de Player y catálogo de la línea en todegol.com ⇒ Player banner and product range on todegol.com
+Player en todegol.com ⇒ Player on todegol.com
 Ilustración para el Día de los Héroes ⇒ Illustration for Heroes’ Day
 Doce marcas, las versiones que no quedaron, cajas y sitios web. ⇒ Twelve brands, the versions that didn’t make it, boxes and websites.
 Selección de branding de Kevin Mancuello: doce identidades y las propuestas que quedaron en el camino, el packaging de Argo, Player, Blue Egg y Ma Natural, y dos sitios web. ⇒ A selection of branding work by Kevin Mancuello: twelve identities and the proposals left along the way, packaging for Argo, Player, Blue Egg and Ma Natural, and two websites.
@@ -473,14 +472,15 @@ Página 3 de Un silbido en la oscuridad: el forastero pregunta por el Pombero en
 Viñeta del pueblo de día: el forastero mira el cerro desde el camino ⇒ Panel of the town by day: the stranger looks at the hill from the road
 Viñeta del mismo pueblo de noche: un hombre vuelve abrazado a sí mismo ⇒ Panel of the same town by night: a man comes back hugging himself
 Esto es una hoja de papel ⇒ This is a sheet of paper
-Estos dibujos están hechos a mano, línea por línea, sin capas y sin Ctrl + Z. ⇒ These drawings are made by hand, line by line, with no layers and no Ctrl + Z.
+Dibujos hechos a mano, sin capas y sin Ctrl + Z. ⇒ Drawings made by hand, with no layers and no Ctrl + Z.
 Dibujo a mano sobre papel: un hombre toma tereré sentado en un tronco, descalzo y con el balde a los pies ⇒ Hand drawing on paper: a barefoot man sits on a log drinking tereré, with the bucket at his feet
-Pasá el cursor o tocá un dibujo para verle el trazo de cerca. ⇒ Move the cursor over a drawing, or tap it, to see the line up close.
+Tocá un dibujo para ver el trazo de cerca. ⇒ Tap a drawing to see the line up close.
 Dibujo a mano: un hombre descalzo se dobla hacia atrás con una flor en la mano ⇒ Hand drawing: a barefoot man bends backwards with a flower in his hand
 Dibujo a mano: dos conejos se tocan el hocico, rodeados por una bestia ⇒ Hand drawing: two rabbits touch noses, surrounded by a beast
 Dibujo a mano: una criatura de piel y hueso agarra a un muchacho por la espalda ⇒ Hand drawing: a creature of skin and bone grabs a young man from behind
+Guion de «1%» ⇒ Script for “1%”
 Guion de «Un silbido en la oscuridad» ⇒ Script for “Un silbido en la oscuridad”
-De una sola tinta a todo color ⇒ From a single ink to full color
+Doce marcas ⇒ Twelve brands
 Caja de Ma Natural para treinta huevos camperos, verde a cuadros, con una gallina en el frente ⇒ Ma Natural box for thirty free-range eggs, in green gingham, with a hen on the front
 Cyborg: media cara de un hombre joven se rompe y deja ver un cráneo mecánico verde ⇒ Cyborg: half of a young man’s face breaks apart to reveal a green mechanical skull
 Retrato de perfil de un hombre de barba larga y pelo atado ⇒ Profile portrait of a man with a long beard and tied-back hair
@@ -491,43 +491,45 @@ Pombero ⇒ Pombero
 El Luisón aúlla en cuclillas sobre un hombre caído ⇒ The Luisón howls, crouching over a fallen man
 El Luisón, con las fauces abiertas, levanta a un hombre del brazo ⇒ The Luisón, jaws wide open, lifts a man by the arm
 El Luisón ⇒ The Luisón
-Del Pombero se dice que es petiso, peludo y dueño de la noche. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y tabaco. ⇒ They say the Pombero is short, hairy and owns the night. Never say his name, never answer his whistle, and it helps to leave him some cane liquor and tobacco.
+«Es el hijo de la noche, el merodeador incansable, devorado por una curiosidad terrible», escribió Rafael Barrett sobre el Pombero en 1907. No hay que nombrarlo ni contestarle el silbido, y conviene dejarle caña y tabaco. ⇒ “He is the son of the night, the tireless prowler, devoured by a terrible curiosity,” Rafael Barrett wrote of the Pombero in 1907. Never say his name, never answer his whistle, and it helps to leave him some cane liquor and tobacco.
 En este cómic, que todavía no terminé, un forastero llega a un pueblo y pregunta por él. El guion es de Ernesto Irrazábal. ⇒ In this comic, which I haven’t finished yet, a stranger arrives in a village and asks about him. Written by Ernesto Irrazábal.
 Troquel de la caja del cargador de auto de Player, que se dobla hasta quedar armada ⇒ Die line of the Player car charger box, which folds up into the finished box
-Detrás de un logo hay varios que no llegaron. Acá caen treinta y dos y quedan tres. ⇒ Behind every logo there are several that didn’t make it. Here thirty-two fall and three stay.
+De treinta y cinco propuestas quedaron tres. ⇒ Of thirty-five proposals, three made it.
 Nueve cajas de lámparas Argo: cinco de la línea LED, blancas, y cuatro de la línea Vintage, negras ⇒ Nine Argo light bulb boxes: five white ones from the LED line and four black ones from the Vintage line
 La LED va en blanco, con la ficha técnica en el costado. La tapa avisa de lejos: ámbar es luz cálida; celeste, luz fría. ⇒ The LED line is white, with the specs on the side. The lid tells you from afar: amber means warm light; light blue, cool light.
 La Vintage va en negro, para que se luzca el filamento. ⇒ The Vintage line is black, so the filament can show off.
 Dos cajas de huevos acostadas y con un costado a la vista: Blue Egg, con dos hileras de huevos azules, y Ma Natural, con treinta huevos camperos ⇒ Two egg boxes lying flat with one side in view: Blue Egg, with two rows of blue eggs, and Ma Natural, with thirty free-range eggs
-Blue Egg es una propuesta para doce huevos azules. Ma Natural lleva treinta camperos. Ninguno se rompió durante este scroll. ⇒ Blue Egg is a proposal for a dozen blue eggs. Ma Natural holds thirty free-range ones. None were broken during this scroll.
+Blue Egg es una propuesta para doce huevos azules. Ma Natural lleva treinta camperos. ⇒ Blue Egg is a proposal for a dozen blue eggs. Ma Natural holds thirty free-range ones.
 Ver las cajas de Player ⇒ See the Player boxes
-El nombre vive en un contenedor y empuja hasta curvarlo. De ahí salió todo el sistema gráfico. ⇒ The name lives in a container and pushes until it curves. The whole graphic system came out of that.
+El nombre crece y expande el contenedor que lo encierra. Redibujé las letras sobre esa misma curva, y de ahí salió todo el sistema gráfico. ⇒ The name grows and stretches the container around it. I redrew the letters on that same curve, and the whole graphic system came out of it.
 Melvi fue primero ilustración, después vector y al final 3D. En el camino dejó 19 stickers: uno baila, otro toma café y otro se queda sin batería. ⇒ Melvi was an illustration first, then vector and finally 3D. Along the way it left 19 stickers: one dances, one drinks coffee and one runs out of battery.
-Una marca festeja todo el año. ⇒ A brand celebrates all year round.
+Ilustraciones y piezas que hice para las fechas especiales. ⇒ Illustrations and pieces I made for special dates.
 Para el Día del Padre hice el key visual y las ilustraciones. También diseñé el catálogo general y todegol.com, desde las primeras maquetas hasta dejarlo andando. ⇒ For Father’s Day I made the key visual and the illustrations. I also designed the general catalog and todegol.com, from the first mockups to having it up and running.
 Un cómic en cuatro entregas de diez páginas, en blanco y negro, con encuadres de cine de terror. ⇒ A comic in four ten-page episodes, in black and white, framed like a horror film.
-La idea es de Sinestesia Publicidad. Yo la llevé a las viñetas y repartí el miedo en cuatro carruseles. ⇒ The idea is Sinestesia Publicidad’s. I took it into panels and spread the fear across four carousels.
+La idea es de Sinestesia Publicidad. Yo diseñé los personajes y definí cómo contar cada escena en cuatro carruseles. ⇒ The idea is Sinestesia Publicidad’s. I designed the characters and decided how to tell each scene across four carousels.
 Para Todegol, en 2022. ⇒ For Todegol, in 2022.
-Exploré varios isotipos y el directorio se quedó con el que mejor encapsulaba lo que ofrece la marca. ⇒ I explored several symbols and the board went with the one that best captured what the brand offers.
-Primero los prototipos y después el packaging final, que hoy pelea su lugar en la góndola. ⇒ First the prototypes, then the final packaging, now holding its own on the shelf.
+Dibujé veinte símbolos y recomendé este. Es una P y un auricular, pero podría ser cualquier accesorio de celular. El directorio lo eligió. ⇒ I drew twenty symbols and recommended this one. It’s a P and an earphone, but it could be any phone accessory. The board chose it.
+Primero los prototipos y después el packaging final, que hoy está en góndola. ⇒ First the prototypes, then the final packaging, now on the shelf.
 Sufrino y Dolores nacieron en lápiz. Los dibujé a mano, los llevé a la plastilina con Flow y ChatGPT y los animé en After Effects. ⇒ Sufrino and Dolores were born in pencil. I drew them by hand, took them to clay with Flow and ChatGPT and animated them in After Effects.
 No se podían usar logos, escudos, camisetas ni imágenes del torneo o de la selección. Quedaba algo que no es de ningún sponsor: lo que le pasa por el cuerpo a un hincha. ⇒ Logos, crests, jerseys and images from the tournament or the national team were off limits. That left something no sponsor owns: what goes through a fan’s body.
 Sufrino y Dolores se reparten los nervios, el sufrimiento y los festejos. Etidol entra a la cancha como el alivio. ⇒ Sufrino and Dolores split the nerves, the suffering and the celebrations between them. Etidol comes onto the pitch as the relief.
-Con los bocetos como base, trabajé el estilo plastilina y las expresiones con IA. ⇒ Starting from the sketches, I worked on the clay style and the expressions with AI.
+Con los bocetos como base, trabajé el estilo plastilina con IA y armé una hoja de modelo, para que fueran los mismos en todas las piezas. ⇒ Starting from the sketches, I worked on the clay style with AI and built a model sheet, so they would be the same characters in every piece.
 Para el spot generé cuadro por cuadro y animé todo en After Effects. ⇒ For the spot I generated frame by frame and animated everything in After Effects.
-El spot con sus viñetas y zócalos, el vallado, las pantallas y las piezas digitales. ⇒ The spot with its bumpers and lower thirds, the hoardings, the screens and the digital pieces.
-El shopping cumplía 15 años y la marca estaba por estrenar identidad. Había que soplar las velitas en plena mudanza. ⇒ The mall was turning 15 and the brand was about to change its identity. We had to blow out the candles in the middle of moving house.
+Además del spot, animé las viñetas, los zócalos y las pantallas, y diagramé los diseños de la campaña. ⇒ Besides the spot, I animated the bumpers, lower thirds and outdoor screens, and laid out the campaign’s designs.
+El shopping cumplía 15 años y la marca estaba por estrenar identidad. El sistema tenía que festejar y, a la vez, hacer de puente hacia la marca nueva. Defendí todo lo visual frente al cliente: colores, grafismos, fotografía y animaciones. ⇒ The mall was turning 15 and the brand was about to change its identity. The system had to celebrate and, at the same time, be a bridge to the new brand. I made the case to the client for everything visual: colors, graphics, photography and animation.
 Cada forma habla de algo que pasa en el shopping: la magia, las ideas, la innovación, los juegos. ⇒ Each shape speaks of something that happens at the mall: magic, ideas, innovation, play.
-El 15 va escrito a mano y hace pareja con DM Sans. Las fotos se generaron con IA bajo una misma dirección de imagen. El sello, las formas y las piezas gráficas los diseñé yo. ⇒ The 15 is handwritten and pairs up with DM Sans. The photos were AI-generated under a single image direction. The seal, the shapes and the graphic pieces I designed myself.
-Terminado el aniversario, la línea se quedó a trabajar: Marianoff, fin de año, Navidad y Día de Reyes. ⇒ Once the anniversary was over, the line stayed on the job: Marianoff, year-end, Christmas and Three Kings’ Day.
+El 15 va escrito a mano y hace pareja con DM Sans. Diseñé el sello, las formas y las piezas gráficas, y dirigí las fotos, generadas con IA, para que todas tuvieran la misma luz cálida. ⇒ The 15 is handwritten and pairs up with DM Sans. I designed the seal, the shapes and the graphic pieces, and directed the AI-generated photos so they all shared the same warm light.
+Terminado el aniversario, la línea siguió en Marianoff, fin de año, Navidad y Día de Reyes. ⇒ Once the anniversary was over, the line carried on through Marianoff, year-end, Christmas and Three Kings’ Day.
 Banco Atlas tenía beneficios en jugueterías y librerías. Había que hablar de la infancia sin que nadie sintiera que le estaban leyendo una promoción. ⇒ Banco Atlas had benefits at toy stores and bookstores. We had to talk about childhood without anyone feeling they were being read a promotion.
 Jugando se aprende a esperar, a cuidar y a elegir. Esos son los regalos de los que habla la campaña. ⇒ Playing is how you learn to wait, to care and to choose. Those are the gifts this campaign talks about.
-En los reels, las palabras caminan por líneas punteadas entre pájaros, flores, corazones y estrellas. ⇒ In the reels, the words walk along dotted lines among birds, flowers, hearts and stars.
-Primero la tinta sola, para ver qué cuenta cada símbolo cuando nadie lo ayuda. Después entra el color. ⇒ Ink alone comes first, to see what each symbol says when nobody helps it. Then color walks in.
+En los reels animé también las palabras: caminan por líneas punteadas, entre los dibujos. ⇒ In the reels I animated the words too: they walk along dotted lines, among the drawings.
+Primero en una sola tinta, para ver si cada símbolo se sostiene solo. Después entra el color. ⇒ First in a single ink, to see whether each symbol holds up on its own. Then comes the color.
 De la estrella se desprende una nave, y su estela funciona como línea gráfica de la marca. ⇒ A ship breaks away from the star, and its trail works as the brand’s graphic line.
 Una de las puntas se separa, sale como nave y deja la estela que después recorre toda la marca. ⇒ One of the points breaks away, leaves as a ship and trails the line that later runs through the whole brand.
-Diseñé las cajas de las lámparas Argo durante mi etapa en Electropar (2017–2020). Podés arrastrarlas para que giren. ⇒ I designed the Argo light bulb boxes during my time at Electropar (2017–2020). Drag them to make them turn.
-Diseñé dos sitios donde la marca tuvo que aprender a hacer scroll. ⇒ I designed two websites where the brand had to learn how to scroll.
-1% es el cómic de Halloween que hice para Player, sobre una cita a las 22:30 y un celular sin batería. «La noche del Luisón» es un cuento propio. ⇒ 1% is the Halloween comic I made for Player, about a date at 10:30 p.m. and a phone with no battery. “La noche del Luisón” is a story of my own, about the werewolf-like creature of Guaraní legend. The comics are in Spanish.
-Esto es lo que dibujo cuando no hay cliente. ⇒ This is what I draw when there’s no client.
-Empecé en 2015, diagramando un diario. Hoy soy diseñador visual sénior en Periferia Comunicación, donde paso de una identidad a una ilustración, y del 3D al motion. Uso IA generativa cuando me ayuda a explorar una idea o a producir más rápido. ⇒ I started in 2015, laying out a newspaper. Today I’m a senior visual designer at Periferia Comunicación, where I go from an identity to an illustration, and from 3D to motion. I use generative AI when it helps me explore an idea or produce faster.
+Diseñé las cajas de las lámparas Argo durante mi etapa en Electropar (2017–2020). Arrastralas para girarlas. ⇒ I designed the Argo light bulb boxes during my time at Electropar (2017–2020). Drag to turn them.
+Diseñé los sitios de Dipro y Todegol, desde el prototipo hasta dejarlos andando en WordPress. ⇒ I designed the Dipro and Todegol websites, from the prototype to having them running on WordPress.
+1% es el cómic de Halloween que dibujé para Player, sobre una cita a las 22:30 y un celular sin batería, con guion de Nicolás Escoz. «La noche del Luisón» es un cuento propio. ⇒ 1% is the Halloween comic I drew for Player, about a date at 10:30 p.m. and a phone with no battery, with a script by Nicolás Escoz. “La noche del Luisón” is a story of my own, about the werewolf-like creature of Guaraní legend. The comics are in Spanish.
+Esto es lo que dibujo para mí. ⇒ This is what I draw for myself.
+Empecé en 2015, diagramando un diario, y de ahí no me detuve: hice packaging, cómics y la identidad de varias marcas. Hoy soy diseñador visual sénior en Periferia Comunicación. Uso IA generativa para explorar y producir más rápido. El criterio lo pongo yo. ⇒ I started in 2015, laying out a newspaper, and I haven’t stopped since: packaging, comics and the identity of several brands. Today I’m a senior visual designer at Periferia Comunicación. I use generative AI to explore and produce faster. The judgment is mine.
+
+Una mujer de frente, con pelo violeta, piercings y gargantilla ⇒ A woman facing forward, with purple hair, piercings and a choker

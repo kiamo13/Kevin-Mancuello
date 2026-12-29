@@ -11,7 +11,7 @@
     const button=document.createElement('button');
     button.type='button';button.className='project-toggle';
     button.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 20l1.2-5L16.4 3.8a1.7 1.7 0 0 1 2.4 0l1.4 1.4a1.7 1.7 0 0 1 0 2.4L9 18.8zM14 6.2l3.8 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-    const label=on=>{const en=document.documentElement.lang==='en';button.title=en?(on?'See final':'See sketch'):(on?'Ver final':'Ver boceto');button.setAttribute('aria-label',(en?(on?'See the final piece of ':'See the sketch of '):(on?'Ver la pieza final de ':'Ver el boceto de '))+title);};
+    const label=on=>{const en=document.documentElement.lang==='en';button.title=en?(on?'See final piece':'See sketch'):(on?'Ver pieza final':'Ver boceto');button.setAttribute('aria-label',(en?(on?'See the final piece of ':'See the sketch of '):(on?'Ver la pieza final de ':'Ver el boceto de '))+title);};
     label(false);
     button.addEventListener('click',()=>label(visual.classList.toggle('is-boceto')));
     item.appendChild(button);
